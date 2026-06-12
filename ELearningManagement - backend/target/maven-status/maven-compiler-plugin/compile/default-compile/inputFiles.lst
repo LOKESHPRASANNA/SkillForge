@@ -1,23 +1,24 @@
-C:\Users\Prem\smart learning path\Projectbackend\ELearningManagement - backend\src\main\java\com\application\model\Enrollment.java
-C:\Users\Prem\smart learning path\Projectbackend\ELearningManagement - backend\src\main\java\com\application\controller\ProfessorController.java
-C:\Users\Prem\smart learning path\Projectbackend\ELearningManagement - backend\src\main\java\com\application\repository\ProfessorRepository.java
-C:\Users\Prem\smart learning path\Projectbackend\ELearningManagement - backend\src\main\java\com\application\services\WishlistService.java
-C:\Users\Prem\smart learning path\Projectbackend\ELearningManagement - backend\src\main\java\com\application\services\UserService.java
-C:\Users\Prem\smart learning path\Projectbackend\ELearningManagement - backend\src\main\java\com\application\controller\UserController.java
-C:\Users\Prem\smart learning path\Projectbackend\ELearningManagement - backend\src\main\java\com\application\model\Wishlist.java
-C:\Users\Prem\smart learning path\Projectbackend\ELearningManagement - backend\src\main\java\com\application\services\CourseService.java
-C:\Users\Prem\smart learning path\Projectbackend\ELearningManagement - backend\src\main\java\com\application\controller\LoginController.java
-C:\Users\Prem\smart learning path\Projectbackend\ELearningManagement - backend\src\main\java\com\application\services\EnrollmentService.java
-C:\Users\Prem\smart learning path\Projectbackend\ELearningManagement - backend\src\main\java\com\application\controller\RegistrationController.java
-C:\Users\Prem\smart learning path\Projectbackend\ELearningManagement - backend\src\main\java\com\application\model\Chapter.java
-C:\Users\Prem\smart learning path\Projectbackend\ELearningManagement - backend\src\main\java\com\application\repository\CourseRepository.java
-C:\Users\Prem\smart learning path\Projectbackend\ELearningManagement - backend\src\main\java\com\application\services\ProfessorService.java
-C:\Users\Prem\smart learning path\Projectbackend\ELearningManagement - backend\src\main\java\com\application\services\ChapterService.java
-C:\Users\Prem\smart learning path\Projectbackend\ELearningManagement - backend\src\main\java\com\application\repository\ChapterRepository.java
-C:\Users\Prem\smart learning path\Projectbackend\ELearningManagement - backend\src\main\java\com\application\repository\WishlistRepository.java
-C:\Users\Prem\smart learning path\Projectbackend\ELearningManagement - backend\src\main\java\com\application\repository\UserRepository.java
-C:\Users\Prem\smart learning path\Projectbackend\ELearningManagement - backend\src\main\java\com\application\ELearningManagementApplication.java
-C:\Users\Prem\smart learning path\Projectbackend\ELearningManagement - backend\src\main\java\com\application\model\Professor.java
-C:\Users\Prem\smart learning path\Projectbackend\ELearningManagement - backend\src\main\java\com\application\model\User.java
-C:\Users\Prem\smart learning path\Projectbackend\ELearningManagement - backend\src\main\java\com\application\model\Course.java
-C:\Users\Prem\smart learning path\Projectbackend\ELearningManagement - backend\src\main\java\com\application\repository\EnrollmentRepository.java
+D:\project\ELearningManagement - backend\src\main\java\com\application\repository\CourseRepository.java
+D:\project\ELearningManagement - backend\src\main\java\com\application\services\CourseService.java
+D:\project\ELearningManagement - backend\src\main\java\com\application\ELearningManagementApplication.java
+D:\project\ELearningManagement - backend\src\main\java\com\application\model\Enrollment.java
+D:\project\ELearningManagement - backend\src\main\java\com\application\repository\WishlistRepository.java
+D:\project\ELearningManagement - backend\src\main\java\com\application\model\User.java
+D:\project\ELearningManagement - backend\src\main\java\com\application\repository\ChapterRepository.java
+D:\project\ELearningManagement - backend\src\main\java\com\application\services\ChapterService.java
+D:\project\ELearningManagement - backend\src\main\java\com\application\services\UserService.java
+D:\project\ELearningManagement - backend\src\main\java\com\application\controller\UserController.java
+D:\project\ELearningManagement - backend\src\main\java\com\application\controller\LoginController.java
+D:\project\ELearningManagement - backend\src\main\java\com\application\services\WishlistService.java
+D:\project\ELearningManagement - backend\src\main\java\com\application\controller\ProfessorController.java
+D:\project\ELearningManagement - backend\src\main\java\com\application\model\Professor.java
+D:\project\ELearningManagement - backend\src\main\java\com\application\model\Course.java
+D:\project\ELearningManagement - backend\src\main\java\com\application\repository\UserRepository.java
+D:\project\ELearningManagement - backend\src\main\java\com\application\controller\RegistrationController.java
+D:\project\ELearningManagement - backend\src\main\java\com\application\services\ProfessorService.java
+D:\project\ELearningManagement - backend\src\main\java\com\application\repository\ProfessorRepository.java
+D:\project\ELearningManagement - backend\src\main\java\com\application\model\Chapter.java
+D:\project\ELearningManagement - backend\src\main\java\com\application\controller\AdminController.java
+D:\project\ELearningManagement - backend\src\main\java\com\application\repository\EnrollmentRepository.java
+D:\project\ELearningManagement - backend\src\main\java\com\application\model\Wishlist.java
+D:\project\ELearningManagement - backend\src\main\java\com\application\services\EnrollmentService.java

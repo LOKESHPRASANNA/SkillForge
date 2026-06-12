@@ -1,7 +1,7 @@
 {
   "name": "elearning-management",
   "version": "0.0.0",
-  "author": "Lokesh Prasanna",
+  "author": "Lokesh Prasanna M",
   "scripts": {
     "ng": "ng",
     "start": "ng serve",

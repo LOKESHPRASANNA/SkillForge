@@ -90,10 +90,15 @@ getcoursedetails(coursename : string)
   this.courselist = this.userService.getCourseListByName(coursename);
   this.enrollmentstatus = this.userService.getEnrollmentStatus(coursename,this.loggedUser,this.currRole);
   this.wishliststatus = this.userService.getWishlistStatus(coursename,this.loggedUser);
-  this.enrollmentstatus.subscribe(val=> { this.enrolledStatus = val});
-  if(this.enrolledStatus[0] === "enrolled")
-  console.log("yes");
-  console.log(this.enrolledStatus[0]);
+  this.enrollmentstatus.subscribe(val=> { 
+    this.enrolledStatus = val;
+    if(this.enrolledStatus && this.enrolledStatus[0] === "enrolled") {
+      console.log("yes");
+    }
+    if (this.enrolledStatus && this.enrolledStatus.length > 0) {
+      console.log(this.enrolledStatus[0]);
+    }
+  });
 }
 
 backToCourseList()
@@ -170,9 +175,9 @@ addToWishList(course : Course, loggedUser : string, currRole : string)
 
 visitCourse(coursename : string)
 {
-  if(this.enrolledStatus.slice(0, 1).shift() === "enrolled" || this.enrolledStatus2 === "enrolled")
+  if((this.enrolledStatus && this.enrolledStatus.slice(0, 1).shift() === "enrolled") || this.enrolledStatus2 === "enrolled")
     this._router.navigate(['/fullcourse', coursename]);
-  else if(this.enrolledStatus.slice(0, 1).shift() === "notenrolled")
+  else if(this.enrolledStatus && this.enrolledStatus.slice(0, 1).shift() === "notenrolled")
   {
      $("#alertOne").modal('show');
     //window.alert("You have not Enrolled to the course, Please Enroll it to proceed futher !!!");

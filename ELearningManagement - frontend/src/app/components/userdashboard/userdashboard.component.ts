@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import * as $ from 'jquery';
 import { Observable } from 'rxjs';
 import { AdminService } from 'src/app/services/admin.service';
 

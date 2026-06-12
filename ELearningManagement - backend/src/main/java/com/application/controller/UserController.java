@@ -20,6 +20,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.application.model.Chapter;
+import com.application.model.Course;
 import com.application.model.Enrollment;
 import com.application.model.Professor;
 import com.application.model.User;
@@ -285,7 +286,18 @@ public class UserController
 		int count = 0;
 		for(Enrollment enrollmentObj : enrollments)
 		{
-			count += Integer.parseInt(enrollmentObj.getEnrolledcount());
+			String countStr = enrollmentObj.getEnrolledcount();
+			if (countStr != null && !countStr.trim().isEmpty())
+			{
+				try
+				{
+					count += Integer.parseInt(countStr.trim());
+				}
+				catch (NumberFormatException e)
+				{
+					// Ignore invalid formats
+				}
+			}
 		}
 		List<Integer> enrollmentsCount = new ArrayList<>();
 		enrollmentsCount.add(count);
@@ -300,6 +312,55 @@ public class UserController
 		List<Integer> enrollmentsCount = new ArrayList<>();
 		enrollmentsCount.add(enrollments.size());
 		return new ResponseEntity<List<Integer>>(enrollmentsCount, HttpStatus.OK);
+	}
+	
+	@GetMapping("/youtubecourselist")
+	@CrossOrigin(origins = "http://localhost:4200")
+	public ResponseEntity<List<Course>> getYoutubeCourseList() throws Exception
+	{
+		List<Course> courses = courseService.fetchByCoursetype("Youtube");
+		return new ResponseEntity<List<Course>>(courses, HttpStatus.OK);
+	}
+	
+	@GetMapping("/websitecourselist")
+	@CrossOrigin(origins = "http://localhost:4200")
+	public ResponseEntity<List<Course>> getWebsiteCourseList() throws Exception
+	{
+		List<Course> courses = courseService.fetchByCoursetype("Website");
+		return new ResponseEntity<List<Course>>(courses, HttpStatus.OK);
+	}
+	
+	@GetMapping("/courselistbyname/{coursename}")
+	@CrossOrigin(origins = "http://localhost:4200")
+	public ResponseEntity<List<Course>> getCourseListByName(@PathVariable String coursename) throws Exception
+	{
+		Course course = courseService.fetchCourseByCoursename(coursename);
+		List<Course> courses = new ArrayList<>();
+		if (course != null)
+		{
+			courses.add(course);
+		}
+		return new ResponseEntity<List<Course>>(courses, HttpStatus.OK);
+	}
+	
+	@GetMapping("/gettotalwishlist")
+	@CrossOrigin(origins = "http://localhost:4200")
+	public ResponseEntity<List<Integer>> getTotalWishlistCount() throws Exception
+	{
+		List<Wishlist> wishlist = wishlistService.getAllLikedCourses();
+		List<Integer> count = new ArrayList<>();
+		count.add(wishlist.size());
+		return new ResponseEntity<List<Integer>>(count, HttpStatus.OK);
+	}
+	
+	@GetMapping("/gettotalchapters")
+	@CrossOrigin(origins = "http://localhost:4200")
+	public ResponseEntity<List<Integer>> getTotalChaptersCount() throws Exception
+	{
+		List<Chapter> chapters = chapterService.getAllChapters();
+		List<Integer> count = new ArrayList<>();
+		count.add(chapters.size());
+		return new ResponseEntity<List<Integer>>(count, HttpStatus.OK);
 	}
 	
 }
