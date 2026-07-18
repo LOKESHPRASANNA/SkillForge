@@ -1,5 +1,4 @@
 package com.application.repository;
-
 import com.application.model.Certificate;
 import org.springframework.data.jpa.repository.JpaRepository;
 import java.util.List;
