@@ -1,5 +1,7 @@
 export const environment = {
   production: true,
-  apiURL: "http://localhost:8080"
+  // ⚠️  Replace this URL with your actual Render backend URL after deploying.
+  // Example: "https://skillforge-backend.onrender.com"
+  apiURL: "https://skillforge-backend.onrender.com"
 };
 
