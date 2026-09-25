@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, OnDestroy } from '@angular/core';
 import { Router } from '@angular/router';
 
 @Component({
@@ -6,15 +6,30 @@ import { Router } from '@angular/router';
   templateUrl: './registrationsuccess.component.html',
   styleUrls: ['./registrationsuccess.component.css']
 })
-export class RegistrationsuccessComponent implements OnInit {
+export class RegistrationsuccessComponent implements OnInit, OnDestroy {
 
-  constructor(private router : Router) { }
+  secondsLeft = 5;
+  private intervalId: any;
 
-  ngOnInit(): void 
-  {
-    setTimeout(() => {
-      this.router.navigate(['login']);
-  }, 7000);
+  constructor(private router: Router) { }
+
+  ngOnInit(): void {
+    this.intervalId = setInterval(() => {
+      this.secondsLeft--;
+      if (this.secondsLeft <= 0) {
+        clearInterval(this.intervalId);
+        this.goToLogin();
+      }
+    }, 1000);
   }
 
+  ngOnDestroy(): void {
+    if (this.intervalId) {
+      clearInterval(this.intervalId);
+    }
+  }
+
+  goToLogin(): void {
+    this.router.navigate(['/login']);
+  }
 }

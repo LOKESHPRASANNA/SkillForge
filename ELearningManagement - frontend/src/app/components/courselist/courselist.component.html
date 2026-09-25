@@ -1,143 +1,277 @@
 <app-header></app-header>
 
-<div id="youtubecoursecard" style="margin-left: 10%; margin-right: 10%; margin-top: 5%;">
-  <div class="headtext">Courses with Youtube Videos</div>
-<owl-carousel-o  [options]="owlOptions" (dragging)="owlDragging($event)">
-  <ng-container>
-    <ng-container *ngFor="let data of youtubecourselist | async">
-      <ng-template  carouselSlide class="card" style="width: 25rem;">
-        <!--<iframe width="100%" ng-src="getSafeUrl(data.youtubeurl)" frameborder="0 " allowfullscreen></iframe>-->
-        <!--<embed height="250" width="250" [src]="data.youtubeurl">-->
-          <youtube-player style="margin-right: 5%;" [videoId]="data.youtubeurl" suggestedQuality="highres" [height]="180" [width]="300"></youtube-player>
-          <div class="card-body" id="youtubecard" (click)="getcoursedetails(data.coursename)" style="box-shadow: 2px 2px 15px 8px rgb(147, 158, 147); margin-right: 5%; margin-bottom: 10%; width: 300px; background-color: white;">
-          <h4 class="card-title text-center" style="margin-bottom: 4%;"><b>{{data.coursename}}</b></h4>
-          <h6 class="text-center" style="margin-left: auto; margin-right: auto; padding: 5px 10px 5px 10px; background-color: darkgoldenrod; border-radius: 5px; font-weight: bold; width: 55%; color: white;">{{data.courseid}}</h6>
-          <div><b style="color: darkred; font-size: large; margin-bottom: 1%;">Instructor: </b><b>{{data.instructorname}}</b></div>
-          <div><b style="color: darkred; font-size: large; margin-bottom: 1%;">Learners: </b><b>{{data.enrolledcount}} enrolled previously</b></div>
-          <div><b style="color: darkred; font-size: large; margin-bottom: 1%;">Level: </b><b>{{data.skilllevel}}</b></div>
-          <div><b style="color: darkred; font-size: large; margin-bottom: 1%;">Language: </b><b>{{data.language}}</b></div>
-          <p class="card-text"><br><b style="color: darkblue; font-size: large; margin-bottom: 1%;">{{data.description}}</b></p>
-          <!--<a [href]="data.youtubeurl" style="margin-right: 8%; margin-left: 4%" class="btn btn-primary">Enroll Now</a>-->
-          <a (click)="getcoursedetails(data.coursename)" style="margin-left: auto; margin-right: auto; border: none;" class="btn btn-primary">More Info</a>
-        </div>
-      </ng-template>
-      <!--<ng-template carouselSlide [id]="data.id">
-        <img [src]="data.src" [alt]="data.alt" [title]="data.title">
-      </ng-template>-->
-    </ng-container>
-  </ng-container>
-</owl-carousel-o>
-</div>
+<div class="main-content">
+  <!-- Toast Notification -->
+  <div *ngIf="toastMessage" class="alert"
+    [class.alert-success]="toastType === 'success'"
+    [class.alert-warning]="toastType === 'warning'"
+    [class.alert-danger]="toastType === 'error'">
+    <i class="fa"
+      [class.fa-check-circle]="toastType === 'success'"
+      [class.fa-exclamation-triangle]="toastType === 'warning'"
+      [class.fa-times-circle]="toastType === 'error'"></i>
+    <span>{{ toastMessage }}</span>
+  </div>
 
-<div id="websitecoursecard" style="margin-left: 10%; margin-right: 10%; margin-top: 5%;">
-  <div class="headtext">Courses with Website Content</div>
-<owl-carousel-o [options]="owlOptions" (dragging)="owlDragging($event)">
-  <ng-container>
-    <ng-container *ngFor="let data of websitecourselist | async">
-      <ng-template carouselSlide class="card" style="width: 18rem;">
-        <div class="card-body" id="websitecard" (click)="getcoursedetails(data.coursename)" style="box-shadow: 2px 2px 15px 8px rgb(147, 158, 147); margin-right: 5%; margin-top: 2%; margin-bottom: 10%; width: 300px; background-color: white;">
-          <img class="card-img-top" [src]="'assets/img/websitebg.png'" [alt]="data.courseid">
-          <hr>
-          <h4 class="card-title text-center" style="margin-bottom: 4%;"><b>{{data.coursename}}</b></h4>
-          <h6 class="text-center" style="margin-left: auto; margin-right: auto; padding: 5px 10px 5px 10px; background-color: darkgoldenrod; border-radius: 5px; font-weight: bold; width: 55%; color: white;">{{data.courseid}}</h6>
-          <div><b style="color: darkred; font-size: large; margin-bottom: 1%;">Instructor: </b><b>{{data.instructorname}}</b></div>
-          <div><b style="color: darkred; font-size: large; margin-bottom: 1%;">Learners: </b><b>{{data.enrolledcount}} enrolled previously</b></div>
-          <div><b style="color: darkred; font-size: large; margin-bottom: 1%;">Level: </b><b>{{data.skilllevel}}</b></div>
-          <div><b style="color: darkred; font-size: large; margin-bottom: 1%;">Language: </b><b>{{data.language}}</b></div>
-          <p class="card-text"><br><b style="color: darkblue; font-size: large; margin-bottom: 1%;">{{data.description}}</b></p>
-          <!--<a [href]="data.websiteurl" style="margin-right: 8%; margin-left: 4%" class="btn btn-primary">Enroll Now</a>-->
-          <a (click)="getcoursedetails(data.coursename)" style="margin-left: auto; margin-right: auto; border: none;" class="btn btn-primary">More Info</a>
-        </div>
-      </ng-template>
-      <!--<ng-template carouselSlide [id]="data.id">
-        <img [src]="data.src" [alt]="data.alt" [title]="data.title">
-      </ng-template>-->
-    </ng-container>
-  </ng-container>
-</owl-carousel-o>
-</div>
+  <!-- Page Header -->
+  <div class="page-header">
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+      <div>
+        <h1><i class="fa fa-graduation-cap" style="color: var(--accent-indigo);"></i> Explore Courses</h1>
+        <p>Discover courses taught by verified instructors from top universities</p>
+      </div>
+      <div class="header-actions" *ngIf="currRole === 'professor' || currRole === 'admin'">
+        <a routerLink="/addCourse" class="btn btn-primary" id="btn-create-course">
+          <i class="fa fa-plus-circle"></i> Create Course
+        </a>
+      </div>
+    </div>
+  </div>
 
-<div id="coursedetailscard" style="margin-left: 30%; margin-top: 5%;" *ngFor="let data of courselist | async">
-  <div class="card-body" style="box-shadow: 2px 2px 15px 8px rgb(147, 158, 147); margin-right: 5%; margin-bottom: 10%; padding-left: 3%; width: 520px; border-radius: 10px; background-color: white;">
-    <h4 class="card-title text-center" style="margin-bottom: 4%;"><b style="font-size: 30px;">{{data.coursename}}</b></h4>
-    <h6 class="text-center" style="margin-left: auto; margin-right: auto; padding: 5px 10px 5px 10px; background-color: darkgoldenrod; border-radius: 5px; font-weight: bold; margin-bottom: 4%; width: 40%; color: white;">{{data.courseid}}</h6>
-    <div><b style="color: darkred; font-size: large; margin-bottom: 1%;">Instructor Name : </b><b style="margin-left: 14%">{{data.instructorname}}</b></div>
-    <div><b style="color: darkred; font-size: large; margin-bottom: 1%;">Instructor Institution : </b><b style="margin-left: 6%">{{data.instructorinstitution}}</b></div>
-    <div><b style="color: darkred; font-size: large; margin-bottom: 1%;">Enrolled Date : </b><b style="margin-left: 19%">{{data.enrolleddate}}</b></div>
-    <div><b style="color: darkred; font-size: large; margin-bottom: 1%;">Learners : </b><b style="margin-left: 28%">{{data.enrolledcount}} learners enrolled previously</b></div>
-    <div><b style="color: darkred; font-size: large; margin-bottom: 1%;">Course Type : </b><b style="margin-left: 21.5%">{{data.coursetype}} contents</b></div>
-    <div><b style="color: darkred; font-size: large; margin-bottom: 1%;">Level : </b><b style="margin-left: 34%">{{data.skilllevel}}</b></div>
-    <div><b style="color: darkred; font-size: large; margin-bottom: 1%;">Language : </b><b style="margin-left: 26%">{{data.language}}</b></div>
-    <p class="card-text"><br><b style="color: darkblue; font-size: large; margin-bottom: 1%;">{{data.description}}</b></p>
-    <div *ngFor="let status of enrollmentstatus | async">
-      <div *ngIf="status === 'notenrolled'" >
-        <a *ngIf="data.coursetype === 'Youtube'" (click)="enrollcourse(data,loggedUser,currRole)" id="enrollbtn" value="Accept" style="margin-right: 8%; margin-left: 3%" class="btn btn-primary">Enroll Now</a>
-        <a *ngIf="data.coursetype === 'Youtube'" id="enrolledbtn" class="btn btn-secondary" style="display: none; margin-right: 8%; margin-left: 7%;">Enrolled</a>
+  <!-- Search & Filter Controls -->
+  <div class="controls-panel">
+    <!-- Search Bar -->
+    <div class="search-input-wrap">
+      <i class="fa fa-search search-icon"></i>
+      <input
+        type="text"
+        class="form-control search-input"
+        placeholder="Search courses, instructors, or topics..."
+        [(ngModel)]="searchTerm"
+        (ngModelChange)="onSearchChange()"
+        id="course-search-input">
+      <button *ngIf="searchTerm" class="clear-search-btn" (click)="searchTerm = ''; onSearchChange()">
+        <i class="fa fa-times"></i>
+      </button>
+    </div>
+
+    <!-- Filter Pills -->
+    <div class="filters-row">
+      <!-- Type Filter -->
+      <div class="filter-group">
+        <span class="filter-label"><i class="fa fa-filter"></i> Format:</span>
+        <div class="pill-group">
+          <button class="filter-pill" [class.active]="selectedType === 'ALL'" (click)="setTypeFilter('ALL')">All</button>
+          <button class="filter-pill" [class.active]="selectedType === 'Youtube'" (click)="setTypeFilter('Youtube')">
+            <i class="fab fa-youtube"></i> Video
+          </button>
+          <button class="filter-pill" [class.active]="selectedType === 'Website'" (click)="setTypeFilter('Website')">
+            <i class="fa fa-globe"></i> Interactive Web
+          </button>
+        </div>
       </div>
-      <div *ngIf="status === 'enrolled'" >
-        <a *ngIf="data.coursetype === 'Youtube'" style="margin-right: 8%; margin-left: 7%;" class="btn btn-secondary">Enrolled</a>
+
+      <!-- Level Filter -->
+      <div class="filter-group">
+        <span class="filter-label"><i class="fa fa-layer-group"></i> Level:</span>
+        <div class="pill-group">
+          <button class="filter-pill" [class.active]="selectedLevel === 'ALL'" (click)="setLevelFilter('ALL')">All Levels</button>
+          <button class="filter-pill" [class.active]="selectedLevel === 'Basic'" (click)="setLevelFilter('Basic')">Basic</button>
+          <button class="filter-pill" [class.active]="selectedLevel === 'Intermediate'" (click)="setLevelFilter('Intermediate')">Intermediate</button>
+          <button class="filter-pill" [class.active]="selectedLevel === 'Advanced'" (click)="setLevelFilter('Advanced')">Advanced</button>
+        </div>
       </div>
     </div>
-    <div *ngIf="data.coursetype === 'Youtube'" style="margin-top: -7.5%; margin-left: 28%;">
-      <a (click)="visitCourse(data.coursename)" style="margin-right: 2%; border: none;" class="btn btn-primary">Visit Course</a>
-      <a id="courselistbtn" (click)="backToCourseList()" style="border: none; margin-right: 2%;" class="btn btn-primary">Courselist</a>
-    </div>
-    <div *ngIf="data.coursetype === 'Website'" style="margin-top: 0%; margin-left: 10%;">
-      <a (click)="gotoURL(data.websiteurl)" style="margin-right: 8%; border: none;" class="btn btn-primary">Visit Course</a>
-      <a id="courselistbtn" (click)="backToCourseList()" style="border: none; margin-right: 2%;" class="btn btn-primary">Courselist</a>
-    </div>
-    <div *ngFor="let status of wishliststatus | async">
-      <div style="margin-top: -7.5%; margin-left: 76%;" *ngIf="status === 'notliked'" >
-        <a id="wishlistbtn" (click)="addToWishList(data,loggedUser,currRole)" style="border: none; background-color: transparent; outline: none; font-weight: bolder; border: none;"><i class="fa fa-heart-o fa-2x" style="color: red;"></i><b style="font-size: larger;"> Like</b></a>
-        <a id="likedbtn" style="display: none; margin-right: 8%; margin-left: 6%; font-weight: bolder; background-color: transparent; outline: none; border: none;"><i class="fa fa-heart fa-2x" style="color: red;"></i><b style="font-size: larger;"> Fav</b></a>
+  </div>
+
+  <!-- Loading State -->
+  <div *ngIf="isLoading" class="loading-state">
+    <div class="spinner"></div>
+    <p>Loading course catalog...</p>
+  </div>
+
+  <!-- Empty Catalog -->
+  <div *ngIf="!isLoading && filteredCourses.length === 0" class="empty-state">
+    <div class="empty-icon"><i class="fa fa-search"></i></div>
+    <h3>No courses found</h3>
+    <p *ngIf="searchTerm || selectedType !== 'ALL' || selectedLevel !== 'ALL'">
+      No courses match your current search and filter criteria. Try clearing some filters.
+    </p>
+    <p *ngIf="!searchTerm && selectedType === 'ALL' && selectedLevel === 'ALL'">
+      There are currently no courses published in the catalog.
+    </p>
+    <button *ngIf="searchTerm || selectedType !== 'ALL' || selectedLevel !== 'ALL'"
+      class="btn btn-outline mt-3"
+      (click)="searchTerm = ''; selectedType = 'ALL'; selectedLevel = 'ALL'; applyFilters()">
+      Reset All Filters
+    </button>
+  </div>
+
+  <!-- Course Cards Grid -->
+  <div *ngIf="!isLoading && filteredCourses.length > 0" class="courses-grid">
+    <div *ngFor="let course of filteredCourses" class="catalog-card" [id]="'course-card-' + course.courseid">
+      <!-- Card Media Header -->
+      <div class="card-media">
+        <div class="media-preview" [class.preview-video]="course.coursetype === 'Youtube'" [class.preview-web]="course.coursetype === 'Website'">
+          <i [class]="course.coursetype === 'Youtube' ? 'fab fa-youtube' : 'fa fa-code'"></i>
+        </div>
+        <div class="media-badges">
+          <span class="type-badge" [class.type-youtube]="course.coursetype === 'Youtube'" [class.type-web]="course.coursetype === 'Website'">
+            <i [class]="course.coursetype === 'Youtube' ? 'fab fa-youtube' : 'fa fa-globe'"></i>
+            {{ course.coursetype }}
+          </span>
+          <span class="level-badge">{{ course.skilllevel }}</span>
+        </div>
+        <button
+          type="button"
+          class="wishlist-toggle-btn"
+          [class.active]="isWishlisted(course.coursename)"
+          (click)="toggleWishlist(course)"
+          [title]="isWishlisted(course.coursename) ? 'Remove from Wishlist' : 'Add to Wishlist'">
+          <i class="fa" [class.fa-heart]="isWishlisted(course.coursename)" [class.fa-heart-o]="!isWishlisted(course.coursename)"></i>
+        </button>
       </div>
-      <div style="margin-top: -7.5%; margin-left: 76%;" *ngIf="status === 'liked'" >
-        <a style="margin-right: 8%; font-weight: bolder; background-color: transparent; outline: none; border: none;"><i class="fa fa-heart fa-2x" style="color: red;"></i><b style="font-size: larger;"> Fav</b></a>
+
+      <!-- Card Body -->
+      <div class="card-body-content">
+        <div class="course-code">#{{ course.courseid }} &bull; {{ course.language }}</div>
+        <h3 class="course-card-title" (click)="openDetails(course)">{{ course.coursename }}</h3>
+
+        <div class="instructor-row">
+          <i class="fa fa-user-tie"></i>
+          <span class="instructor-name">{{ course.instructorname }}</span>
+          <span class="institution-name" *ngIf="course.instructorinstitution">({{ course.instructorinstitution }})</span>
+        </div>
+
+        <p class="course-description">{{ course.description }}</p>
+
+        <div class="course-footer-stats">
+          <span class="stat-item"><i class="fa fa-users"></i> {{ course.enrolledcount || 0 }} learners</span>
+          <span class="stat-item" *ngIf="course.enrolleddate"><i class="fa fa-calendar-alt"></i> {{ course.enrolleddate }}</span>
+        </div>
+
+        <!-- Action Row -->
+        <div class="card-action-bar">
+          <button
+            *ngIf="!isEnrolled(course.coursename)"
+            class="btn btn-primary btn-sm flex-1"
+            (click)="enrollCourse(course)"
+            id="btn-enroll-{{ course.courseid }}">
+            <i class="fa fa-plus-circle"></i> Enroll Now
+          </button>
+
+          <button
+            *ngIf="isEnrolled(course.coursename)"
+            class="btn btn-success btn-sm flex-1"
+            (click)="visitCourse(course)"
+            id="btn-enrolled-{{ course.courseid }}">
+            <i class="fa fa-check-circle"></i> Enrolled &bull; Learn
+          </button>
+
+          <button class="btn btn-outline btn-sm" (click)="openDetails(course)" title="More Details">
+            <i class="fa fa-info-circle"></i>
+          </button>
+        </div>
       </div>
     </div>
   </div>
 </div>
 
-<div id="enrollsuccess" style="margin-left: 5%; margin-top: 3%;">
-  <div class="card-body" style="box-shadow: 2px 2px 15px 8px rgb(147, 158, 147); margin-right: 5%; margin-bottom: 10%; padding: 25px; height: 550px; width: 95%; border-radius: 10px; background-color: white;">
-    <div style="width: 100%; height: 135px; border-radius: 10px; background-color: rgb(103, 219, 219); padding: 20px;">
-      <div class="rounded-circle" style="background-color: rgb(7, 43, 43); height: 34%; width: 3.5%; align-content: center;"><i style="font-weight: bolder; margin-left: 10px; margin-top: 7px; color: white; font-size: large;" class="fa fa-check"></i></div>
-      <div style="color: black; font-weight: bolder; font-size: 25px; margin-top: -3.6%; margin-left: 5%;">Great choice, {{loggedUser}}!</div>
-      <button style="background-color: rgb(7, 43, 43); margin-left: 5%; margin-top: 15px; padding: 10px; border-radius: 10px; border: none; outline: none;"><i style="font-weight: bolder; margin-left: 10px; margin-top: 6px; color: white; font-size: large;" class="fa fa-share"></i><b style="font-weight: bold; color: white;"> Share this course</b></button>
+<!-- ==================== COURSE DETAILS MODAL ==================== -->
+<div *ngIf="showDetailsModal && selectedCourse" class="modal-backdrop-custom" (click)="closeDetails()">
+  <div class="modal-dialog-custom" (click)="$event.stopPropagation()">
+    <div class="modal-header-custom">
+      <div>
+        <span class="type-badge" [class.type-youtube]="selectedCourse.coursetype === 'Youtube'" [class.type-web]="selectedCourse.coursetype === 'Website'">
+          {{ selectedCourse.coursetype }}
+        </span>
+        <h2 class="modal-title-custom mt-2">{{ selectedCourse.coursename }}</h2>
+      </div>
+      <button class="close-btn-custom" (click)="closeDetails()">&times;</button>
     </div>
-    <br>
-    <div style="font-weight: bold; color: black; font-size: 20px;">Jump right into the course</div><br>
-    <div style="background-color: rgb(29, 28, 28); border-radius: 10px; height: 260px; color: white; padding: 30px;">
-      <youtube-player style="margin-right: 5%;" [videoId]="enrolledURL" suggestedQuality="highres" [height]="200" [width]="400"></youtube-player>
-      <div style="margin-top: -18%; margin-left: 45%;">
-        <h4 class="card-title text-left" style="margin-bottom: 2%;"><b style="font-size: 30px;">{{enrolledName}}</b></h4>
-        <h6 class="text-center" style="padding: 5px 10px 5px 10px; background-color: darkgoldenrod; border-radius: 5px; font-weight: bold; margin-bottom: 2%; width: 35%; color: white;">{{enrolledID}}</h6>
-        <div><b style="color: white; font-size: large; margin-bottom: 4%;">Instructed By : </b><b> {{enrolledInstructorName}}</b></div>
-        <div style="margin-top: 4%;">
-          <a (click)="visitCourse(enrolledName)" style="margin-right: 8%; border: none;" id="enrollsuccessbtn" class="btn btn-primary">Visit Course</a>
+
+    <div class="modal-body-custom">
+      <div class="modal-meta-grid">
+        <div class="modal-meta-item">
+          <span class="meta-label">Course ID</span>
+          <span class="meta-val">#{{ selectedCourse.courseid }}</span>
+        </div>
+        <div class="modal-meta-item">
+          <span class="meta-label">Instructor</span>
+          <span class="meta-val">{{ selectedCourse.instructorname }}</span>
+        </div>
+        <div class="modal-meta-item">
+          <span class="meta-label">Institution</span>
+          <span class="meta-val">{{ selectedCourse.instructorinstitution || 'SkillForge Academy' }}</span>
+        </div>
+        <div class="modal-meta-item">
+          <span class="meta-label">Difficulty Level</span>
+          <span class="meta-val">{{ selectedCourse.skilllevel }}</span>
+        </div>
+        <div class="modal-meta-item">
+          <span class="meta-label">Language</span>
+          <span class="meta-val">{{ selectedCourse.language }}</span>
+        </div>
+        <div class="modal-meta-item">
+          <span class="meta-label">Active Learners</span>
+          <span class="meta-val">{{ selectedCourse.enrolledcount || 0 }}</span>
         </div>
       </div>
+
+      <div class="modal-desc-section">
+        <h4>About this Course</h4>
+        <p>{{ selectedCourse.description }}</p>
+      </div>
+
+      <div *ngIf="selectedCourse.coursetype === 'Youtube' && selectedCourse.youtubeurl" class="video-preview-box">
+        <youtube-player [videoId]="selectedCourse.youtubeurl" [width]="520" [height]="280"></youtube-player>
+      </div>
+    </div>
+
+    <div class="modal-footer-custom">
+      <button class="btn btn-outline" (click)="closeDetails()">Close</button>
+      <button
+        *ngIf="!isEnrolled(selectedCourse.coursename)"
+        class="btn btn-primary"
+        (click)="enrollCourse(selectedCourse); closeDetails()">
+        <i class="fa fa-user-plus"></i> Enroll in this Course
+      </button>
+      <button
+        *ngIf="isEnrolled(selectedCourse.coursename)"
+        class="btn btn-success"
+        (click)="visitCourse(selectedCourse); closeDetails()">
+        <i class="fa fa-play-circle"></i> Continue Learning
+      </button>
     </div>
   </div>
 </div>
 
-<div class="modal fade" #alertOne id="alertOne" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
-  <div class="modal-dialog">
-    <div class="modal-content">
-      <div class="modal-header">
-        <h5 class="modal-title" id="exampleModalLabel">Course Not Enrolled ⚠️</h5>
-        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-      </div>
-      <div class="modal-body">
-        <img [src]="'assets/img/alert.gif'" style="margin-left: 35%;" width="150" height="150"><br>
-        <b style="font-weight: bold; color: red; align-content: center;">You have not yet Enrolled to this course, Please Enroll to this course to proceed futher !!!</b>
-      </div>
-      <div class="modal-footer">
-        <button type="button" class="btn btn-primary" style="cursor: pointer;" data-bs-dismiss="modal">Dismiss</button>
-      </div>
+<!-- ==================== ENROLL SUCCESS POPUP ==================== -->
+<div *ngIf="showEnrollSuccessModal && justEnrolledCourse" class="modal-backdrop-custom" (click)="showEnrollSuccessModal = false">
+  <div class="modal-dialog-custom modal-sm-custom text-center" (click)="$event.stopPropagation()">
+    <div class="success-icon-wrap">
+      <i class="fa fa-check"></i>
+    </div>
+    <h2>Enrollment Complete!</h2>
+    <p class="text-secondary mb-4">
+      You are now enrolled in <strong>{{ justEnrolledCourse.coursename }}</strong>. You can begin learning right away!
+    </p>
+    <div class="d-flex justify-content-center gap-3">
+      <button class="btn btn-outline" (click)="showEnrollSuccessModal = false">Keep Browsing</button>
+      <button class="btn btn-primary" (click)="showEnrollSuccessModal = false; visitCourse(justEnrolledCourse)">
+        <i class="fa fa-play"></i> Start Course
+      </button>
     </div>
   </div>
 </div>
 
-<br>
+<!-- ==================== NOT ENROLLED ALERT MODAL ==================== -->
+<div *ngIf="showNotEnrolledAlert && selectedCourse" class="modal-backdrop-custom" (click)="showNotEnrolledAlert = false">
+  <div class="modal-dialog-custom modal-sm-custom text-center" (click)="$event.stopPropagation()">
+    <div class="warning-icon-wrap">
+      <i class="fa fa-lock"></i>
+    </div>
+    <h2>Enrollment Required</h2>
+    <p class="text-secondary mb-4">
+      You have not yet enrolled in <strong>{{ selectedCourse.coursename }}</strong>. Enroll now to access all lessons, chapters, and materials!
+    </p>
+    <div class="d-flex justify-content-center gap-3">
+      <button class="btn btn-outline" (click)="showNotEnrolledAlert = false">Dismiss</button>
+      <button class="btn btn-primary" (click)="showNotEnrolledAlert = false; enrollCourse(selectedCourse)">
+        <i class="fa fa-check"></i> Enroll for Free
+      </button>
+    </div>
+  </div>
+</div>
+
 <app-footer></app-footer>

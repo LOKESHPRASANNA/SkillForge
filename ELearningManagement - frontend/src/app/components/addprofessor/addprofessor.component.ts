@@ -1,10 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { Professor } from 'src/app/models/professor';
-import { User } from 'src/app/models/user';
 import { AdminService } from 'src/app/services/admin.service';
-import { ProfessorService } from 'src/app/services/professor.service';
-import { RegistrationService } from 'src/app/services/registration.service';
 
 @Component({
   selector: 'app-addprofessor',
@@ -13,32 +10,32 @@ import { RegistrationService } from 'src/app/services/registration.service';
 })
 export class AddprofessorComponent implements OnInit {
 
-  user = new User();
   professor = new Professor();
-  msg = ' ';
-  
-  constructor(private _Service : AdminService, private _professorService : ProfessorService, private _router : Router) { }
+  msg = '';
+  isLoading = false;
+
+  constructor(
+    private _adminService: AdminService,
+    private _router: Router
+  ) { }
 
   ngOnInit(): void {
+    this.professor.gender = '';
   }
 
-  addProfessor()
-  {
-    this._Service.addProfessor(this.professor).subscribe(
-      data => {
-        console.log("Professor added Successfully !!!");
-        this._router.navigate(['/admindashboard']);
+  addProfessor(): void {
+    this.isLoading = true;
+    this.msg = '';
+
+    this._adminService.addProfessor(this.professor).subscribe(
+      () => {
+        this.isLoading = false;
+        this._router.navigate(['/professorlist']);
       },
       error => {
-        console.log("Process Failed");
-        console.log(error.error);
-        this.msg = "Professor with "+this.professor.email+" already exists !!!";
+        this.isLoading = false;
+        this.msg = error.error?.message || `Instructor with ${this.professor.email} already exists or operation failed.`;
       }
-    )
+    );
   }
-  registerUser()
-  {
-
-  }
-
 }

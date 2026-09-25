@@ -1,6 +1,96 @@
-<div class="sidebar-logo">
-    <div class="welcometxt" style="float: left;"><b style="color: white;">{{title}}</b></div>
-    <button class="logoutbtn" style="margin-right: 1%;" (click)="navigateHome()"><i class="fa fa-home"></i> Home</button>
-    <b class="sidebar-text" style="color: whitesmoke;"><i class="fa fa-user"></i> Welcome {{loggedUser}}</b>
-    <button class="logoutbtn" (click)="logout()"><i class="fa fa-sign-out"></i> Logout</button>
-</div>
+<header class="app-header">
+  <!-- Brand -->
+  <div class="header-brand" (click)="navigateHome()" role="button" tabindex="0" id="header-brand">
+    <div class="brand-logo">
+      <i class="fa fa-graduation-cap"></i>
+    </div>
+    <span class="brand-text">SkillForge</span>
+  </div>
+
+  <!-- Nav Links by role -->
+  <nav class="header-nav" *ngIf="isLoggedIn">
+
+    <!-- Admin nav -->
+    <ng-container *ngIf="isAdmin">
+      <a class="nav-link" [routerLink]="['/admindashboard']" routerLinkActive="active" id="nav-admin-dashboard">
+        <i class="fa fa-chart-bar"></i> Dashboard
+      </a>
+      <a class="nav-link" [routerLink]="['/approveprofessor']" routerLinkActive="active" id="nav-approve">
+        <i class="fa fa-user-check"></i> Approve
+      </a>
+      <a class="nav-link" [routerLink]="['/professorlist']" routerLinkActive="active" id="nav-professors">
+        <i class="fa fa-chalkboard-teacher"></i> Professors
+      </a>
+      <a class="nav-link" [routerLink]="['/courselist']" routerLinkActive="active" id="nav-courses">
+        <i class="fa fa-book"></i> Courses
+      </a>
+      <a class="nav-link" [routerLink]="['/userlist']" routerLinkActive="active" id="nav-users">
+        <i class="fa fa-users"></i> Users
+      </a>
+    </ng-container>
+
+    <!-- Professor nav -->
+    <ng-container *ngIf="isProfessor">
+      <a class="nav-link" [routerLink]="['/professordashboard']" routerLinkActive="active" id="nav-prof-dashboard">
+        <i class="fa fa-chart-bar"></i> Dashboard
+      </a>
+      <a class="nav-link" [routerLink]="['/addCourse']" routerLinkActive="active" id="nav-add-course">
+        <i class="fa fa-plus-circle"></i> Add Course
+      </a>
+      <a class="nav-link" [routerLink]="['/addchapter']" routerLinkActive="active" id="nav-add-chapter">
+        <i class="fa fa-book-open"></i> Add Chapter
+      </a>
+      <a class="nav-link" [routerLink]="['/mycourses']" routerLinkActive="active" id="nav-my-courses-prof">
+        <i class="fa fa-list"></i> My Courses
+      </a>
+      <a class="nav-link" [routerLink]="['/editprofessorprofile']" routerLinkActive="active" id="nav-prof-profile">
+        <i class="fa fa-user-cog"></i> Profile
+      </a>
+    </ng-container>
+
+    <!-- Student nav -->
+    <ng-container *ngIf="isUser">
+      <a class="nav-link" [routerLink]="['/userdashboard']" routerLinkActive="active" id="nav-student-dashboard">
+        <i class="fa fa-home"></i> Dashboard
+      </a>
+      <a class="nav-link" [routerLink]="['/courselist']" routerLinkActive="active" id="nav-browse-courses">
+        <i class="fa fa-search"></i> Browse
+      </a>
+      <a class="nav-link" [routerLink]="['/mycourses']" routerLinkActive="active" id="nav-my-courses">
+        <i class="fa fa-graduation-cap"></i> My Courses
+      </a>
+      <a class="nav-link" [routerLink]="['/mywishlist']" routerLinkActive="active" id="nav-wishlist">
+        <i class="fa fa-heart"></i> Wishlist
+      </a>
+      <a class="nav-link" [routerLink]="['/edituserprofile']" routerLinkActive="active" id="nav-user-profile">
+        <i class="fa fa-user-cog"></i> Profile
+      </a>
+    </ng-container>
+  </nav>
+
+  <!-- User area -->
+  <div class="header-user" *ngIf="isLoggedIn">
+    <div class="user-info">
+      <div class="user-avatar">
+        <span>{{ displayName.charAt(0).toUpperCase() }}</span>
+      </div>
+      <div class="user-details">
+        <span class="user-name">{{ displayName }}</span>
+        <span class="user-role">{{ currRole | titlecase }}</span>
+      </div>
+    </div>
+    <button class="logout-btn" (click)="logout()" id="logout-btn">
+      <i class="fa fa-sign-out-alt"></i> Logout
+    </button>
+  </div>
+
+  <!-- Not logged in -->
+  <div class="header-user" *ngIf="!isLoggedIn">
+    <a class="nav-link" [routerLink]="['/login']" id="header-login-link">
+      <i class="fa fa-sign-in-alt"></i> Login
+    </a>
+    <a class="cta-btn" [routerLink]="['/registration']" id="header-register-link">
+      <i class="fa fa-user-plus"></i> Register
+    </a>
+  </div>
+</header>

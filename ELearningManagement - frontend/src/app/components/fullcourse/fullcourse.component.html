@@ -1,187 +1,239 @@
 <app-header></app-header>
-<div class="continer">
-    <div>
-        <div style="font-weight: bolder; color: darkgreen; font-size: 35px; margin-bottom: 2%;">Welcome to
-            {{courseName}} course 👋 </div>
-        <youtube-player style="margin-right: 5%;" id="player" [videoId]="video" suggestedQuality="highres"
-            [height]="380" [width]="640"></youtube-player>
-        <div class="chapter-list" *ngFor="let chapter of chapterlist | async">
-            <div style="font-weight: bold; font-size: large; align-items: center; color: darkred;"><i
-                    class="fa fa-list"></i> Course Contents</div>
-            <div style="color: gray; font-weight: 400; font-size: small; margin-bottom: 5%;">(click on chapter name to
-                get into the videos)</div>
-            <div style="color: red; font-size: medium; font-weight: bolder; margin-top: 30%; margin-left: 5%; margin-right: 5%;"
-                *ngIf="chapter.chapter1name === ''">Currently No Chapters available for this Course. Please wait, the
-                Instructor will be adding the chapters soon here</div>
 
-            <div style="cursor: pointer;" (click)="set1()" class="chapter1" *ngIf="chapter.chapter1name !== ''">
-                <div class="box1" id="select-box"><i class="fa fa-check"></i></div>
-                <div class="name" (click)="openChapter(chapter.chapter1id)"> 1) {{chapter.chapter1name}}</div>
-                <div style="color: gray; font-weight: 600; font-size: small; margin-left: 12%;">subcontents (1/1)</div>
-            </div>
-            <hr *ngIf="chapter.chapter1name !== ''">
-
-            <div style="cursor: pointer;" (click)="set2()" class="chapter2" *ngIf="chapter.chapter2name !== ''">
-                <div class="box2" id="select-box"><i class="fa fa-check"></i></div>
-                <div class="name" (click)="openChapter(chapter.chapter2id)"> 2) {{chapter.chapter2name}}</div>
-                <div style="color: gray; font-weight: 600; font-size: small; margin-left: 12%;">subcontents (1/1)</div>
-            </div>
-            <hr *ngIf="chapter.chapter2name !== ''">
-
-            <div style="cursor: pointer;" (click)="set3()" class="chapter3" *ngIf="chapter.chapter3name !== ''">
-                <div class="box3" id="select-box"><i class="fa fa-check"></i></div>
-                <div class="name" (click)="openChapter(chapter.chapter3id)"> 3) {{chapter.chapter3name}}</div>
-                <div style="color: gray; font-weight: 600; font-size: small; margin-left: 12%;">subcontents (1/1)</div>
-            </div>
-            <hr *ngIf="chapter.chapter3name !== ''">
-
-            <div style="cursor: pointer;" (click)="set4()" class="chapter4" *ngIf="chapter.chapter4name !== ''">
-                <div class="box4" id="select-box"><i class="fa fa-check"></i></div>
-                <div class="name" (click)="openChapter(chapter.chapter4id)"> 4) {{chapter.chapter4name}}</div>
-                <div style="color: gray; font-weight: 600; font-size: small; margin-left: 12%;">subcontents (1/1)</div>
-            </div>
-            <hr *ngIf="chapter.chapter4name !== ''">
-
-            <div style="cursor: pointer;" (click)="set5()" class="chapter5" *ngIf="chapter.chapter5name !== ''">
-                <div class="box5" id="select-box"><i class="fa fa-check"></i></div>
-                <div class="name" (click)="openChapter(chapter.chapter5id)"> 5) {{chapter.chapter5name}}</div>
-                <div style="color: gray; font-weight: 600; font-size: small; margin-left: 12%;">subcontents (1/1)</div>
-            </div>
-            <hr *ngIf="chapter.chapter5name !== ''">
-
-            <div style="cursor: pointer;" (click)="set6()" class="chapter6" *ngIf="chapter.chapter6name !== ''">
-                <div class="box6" id="select-box"><i class="fa fa-check"></i></div>
-                <div class="name" (click)="openChapter(chapter.chapter6id)"> 6) {{chapter.chapter6name}}</div>
-                <div style="color: gray; font-weight: 600; font-size: small; margin-left: 12%;">subcontents (1/1)</div>
-            </div>
-            <hr *ngIf="chapter.chapter6name !== ''">
-
-            <div style="cursor: pointer;" (click)="set7()" class="chapter7" *ngIf="chapter.chapter7name !== ''">
-                <div class="box7" id="select-box"><i class="fa fa-check"></i></div>
-                <div class="name" (click)="openChapter(chapter.chapter7id)"> 7) {{chapter.chapter7name}}</div>
-                <div style="color: gray; font-weight: 600; font-size: small; margin-left: 12%;">subcontents (1/1)</div>
-            </div>
-            <hr *ngIf="chapter.chapter7name !== ''">
-
-            <div style="cursor: pointer;" (click)="set8()" class="chapter8" *ngIf="chapter.chapter8name !== ''">
-                <div class="box8" id="select-box"><i class="fa fa-check"></i></div>
-                <div class="name" (click)="openChapter(chapter.chapter8id)"> 8) {{chapter.chapter8name}}</div>
-                <div style="color: gray; font-weight: 600; font-size: small; margin-left: 12%;">subcontents (1/1)</div>
-            </div>
-            <hr *ngIf="chapter.chapter8name !== ''">
-        </div>
+<div class="player-page-container">
+  <!-- Top Breadcrumb / Title Bar -->
+  <div class="course-topbar">
+    <div class="topbar-left">
+      <a routerLink="/courselist" class="back-link">
+        <i class="fa fa-arrow-left"></i> Course Catalog
+      </a>
+      <span class="divider">/</span>
+      <span class="course-name-title">{{ courseName }}</span>
     </div>
-    <div class="sub-container">
-        <div class="sub-btns">
-            <button id="overview-btn" (click)="openOverview()" class="btn btn-info">Overview</button>
-            <button id="qa-btn" (click)="openQandA()" class="btn btn-info">Q&A</button>
-            <button id="downloads-btn" (click)="openDownloads()" class="btn btn-info">Downloads</button>
-            <button id="notes-btn" (click)="openNotes()" class="btn btn-info">Notes</button>
-            <button id="announcements-btn" (click)="openAnnouncements()" class="btn btn-info">Announcements</button>
-            <hr>
+    <div class="topbar-right">
+      <div class="progress-container">
+        <div class="progress-label">
+          <span>Course Progress</span>
+          <strong>{{ progressPercentage }}%</strong>
         </div>
-        <div id="overview" class="descriptions" *ngFor="let course of courselist | async">
-            <strong style="font-weight: bolder; font-size: 25px;">About this Course</strong>
-            <h3 class="card-title text-left" style="margin-top: 1.5%; font-weight: normal; font-size: 21px;">
-                {{course.coursename}}</h3>
-            <h6 class="text-center"
-                style="margin-left: 0; padding: 5px 20px 5px 20px; background-color: darkgoldenrod; border-radius: 5px; font-weight: bold; margin-bottom: 2%; margin-top: 1%; display: inline-block; color: white;">
-                {{course.courseid}}</h6>
-            <hr style="margin-top: 2%; margin-bottom: 2%;">
-
-            <p class="card-text"><b
-                    style="color: darkblue; font-size: large; margin-bottom: 1%;">{{course.description}}</b></p>
-            <hr style="margin-top: 2%; margin-bottom: 2%;">
-
-            <div><b style="color: darkred; font-size: large; margin-bottom: 1%;">Level : </b><b
-                    style="margin-left: 12%">{{course.skilllevel}}</b></div>
-            <div><b style="color: darkred; font-size: large; margin-bottom: 1%;">Language : </b><b
-                    style="margin-left: 7%">{{course.language}}</b></div>
-            <div><b style="color: darkred; font-size: large; margin-bottom: 1%;">Course Type : </b><b
-                    style="margin-left: 4.2%">{{course.coursetype}} contents</b></div>
-            <div><b style="color: darkred; font-size: large; margin-bottom: 1%;">Instructor : </b><b
-                    style="margin-left: 7%">{{course.instructorname}} - {{course.instructorinstitution}}</b></div>
-            <div><b style="color: darkred; font-size: large; margin-bottom: 1%;">Enrolled Date : </b><b
-                    style="margin-left: 3%">{{course.enrolleddate}}</b></div>
-            <div><b style="color: darkred; font-size: large; margin-bottom: 1%;">Learners : </b><b
-                    style="margin-left: 8.5%">{{course.enrolledcount}} learners enrolled previously</b></div>
-            <hr style="margin-top: 2%; margin-bottom: 2%;">
-
-            <div>
-                <strong style="font-size: large;">Features </strong>
-                <label style="font-weight: large; margin-left: 10%;">Available on <span
-                        style="color: blueviolet; font-weight: bold;">Android</span> and <span
-                        style="color: blueviolet; font-weight: bold;">iOS</span></label>
-            </div>
-            <hr style="margin-top: 2%; margin-bottom: 2%;">
-
-            <div>
-                <strong style="font-size: large;">Certificate </strong>
-                <label style="font-weight: large; margin-left: 10%;">Get the certificate by completing entire
-                    course</label>
-                <br>
-                <div class="certificate">Certificate</div>
-            </div>
-            <hr style="margin-top: 2%; margin-bottom: 2%;">
+        <div class="progress-track">
+          <div class="progress-fill" [style.width.%]="progressPercentage"></div>
         </div>
-        <div id="qa" style="padding-bottom: 5%;" class="descriptions">
-            <div
-                style="display: inline-block; color: white; font-weight: bolder; background-color: black; padding: 1.1%; margin-left: 66%; border-radius: 5px; cursor: pointer;">
-                <i class="fa fa-search"></i></div>
-            <input class="form-control" id="searchtxt" type="text" name="searchQA"
-                placeholder="search all course questions..." />
-            <strong id="newQA" (click)="newQuestion()"
-                style="font-size: large; font-weight: bolder; color: black; margin-bottom: 4%; cursor: pointer;">Ask a
-                New Question ?</strong>
-            <textarea type="text" id="questions" rows="4" class="form-control"
-                placeholder="ask your questions here..."></textarea>
-        </div>
-        <div id="downloads" *ngFor="let chapter of chapterlist | async" style="padding-bottom: 5%;"
-            class="descriptions">
-            <div id="downloadalert"
-                style="color: darkred; font-size: larger; display: none; font-weight: bolder; margin-top: 5%; margin-bottom: 5%; margin-right: 10%;"
-                *ngIf="chapter.chapter1name === ''">Currently No Resources available for download. Please wait, the
-                Instructor will be adding the Resources while adding the chapters soon here</div>
-            <div *ngIf="chapter.chapter1name !== ''">
-                <strong id="downloadtxt"
-                    style="font-size: large; font-weight: bolder; color: black; margin-bottom: 4%; cursor: pointer;">View
-                    and download your course related materials here ...</strong>
-                <div style="display: inline-block; width: 100%; margin-top: 5%; margin-bottom: 5%;">
-                    <button type="button" class="btn btn-warning btn-sm"
-                        style="display: inline-block; margin-right: 5%; border-radius: 10px; font-weight: bolder; font-size: large;"
-                        (click)="openDoc()">View Material</button>
-                    <button type="button" class="btn btn-success btn-sm"
-                        style="display: inline-block; border-radius: 10px; font-weight: bolder; font-size: large;"
-                        (click)="downloadPdf()">Download Resource</button>
-                </div>
-                <strong id="downloadtxt"
-                    style="font-size: large; font-weight: bolder; color: black; margin-bottom: 5%; cursor: pointer;">For
-                    more course materials, contact the Instructor or ADMIN - (Lokesh Prasanna) mlokeshprasanna@gmail.com
-                    / whatsapp to 9698382306</strong>
-            </div>
-        </div>
-        <div id="notes" style="padding-bottom: 5%;" class="descriptions">
-            <div
-                style="display: inline-block; color: white; font-weight: bolder; background-color: black; padding: 1.1%; margin-left: 66%; border-radius: 5px; cursor: pointer;">
-                <i class="fa fa-search"></i></div>
-            <input class="form-control" id="searchtxt" type="text" name="searchNotes"
-                placeholder="search course notes here..." />
-            <strong id="newNotes" (click)="newNotes()"
-                style="font-size: large; font-weight: bolder; color: black; margin-bottom: 4%; cursor: pointer;">Create
-                new Note <i style="color: black; font-size: 18px;" class="fa fa-plus-circle"></i></strong>
-            <textarea type="text" id="notestxt" rows="2" class="form-control"
-                placeholder="add your new notes here..."></textarea>
-            <br><br><strong style="margin-top: 3%; font-weight: normal;">Click the "Create new note" or the "+" button
-                to make your first note.</strong>
-        </div>
-        <div id="announcements" style="display: inline-block; padding: 10%;" class="descriptions">
-            <strong style="font-weight: bolder; font-size: 28px; margin-left: 12%;">No announcements posted yet</strong>
-            <br>
-            <strong style="font-weight: normal; font-size: 18px;">The instructor hasn’t added any announcements to this
-                course yet. Announcements are used to inform you of updates or additions to the course.</strong>
-        </div>
+      </div>
     </div>
+  </div>
+
+  <!-- Theater Layout: Video + Playlist -->
+  <div class="course-layout">
+    <!-- Left Column: Video & Tabs -->
+    <div class="player-main-col">
+      <!-- Video Player Wrapper -->
+      <div class="video-container">
+        <youtube-player
+          *ngIf="video"
+          [videoId]="video"
+          suggestedQuality="highres"
+          [height]="440"
+          [width]="740">
+        </youtube-player>
+        <div *ngIf="!video" class="no-video-placeholder">
+          <i class="fa fa-play-circle"></i>
+          <p>Select a chapter from the playlist to begin playback</p>
+        </div>
+      </div>
+
+      <!-- Current Lesson Info -->
+      <div class="current-lesson-header" *ngIf="chapterList.length > 0">
+        <h2>{{ activeChapterIndex + 1 }}. {{ chapterList[activeChapterIndex]?.name }}</h2>
+        <span class="badge badge-outline">Lesson {{ activeChapterIndex + 1 }} of {{ chapterList.length }}</span>
+      </div>
+
+      <!-- Lesson Tabs Nav -->
+      <div class="lesson-tabs">
+        <button class="lesson-tab" [class.active]="activeTab === 'overview'" (click)="setTab('overview')">
+          <i class="fa fa-info-circle"></i> Overview
+        </button>
+        <button class="lesson-tab" [class.active]="activeTab === 'notes'" (click)="setTab('notes')">
+          <i class="fa fa-sticky-note"></i> My Notes ({{ notes.length }})
+        </button>
+        <button class="lesson-tab" [class.active]="activeTab === 'qa'" (click)="setTab('qa')">
+          <i class="fa fa-comments"></i> Q&A ({{ questions.length }})
+        </button>
+        <button class="lesson-tab" [class.active]="activeTab === 'downloads'" (click)="setTab('downloads')">
+          <i class="fa fa-folder-open"></i> Resources
+        </button>
+        <button class="lesson-tab" [class.active]="activeTab === 'announcements'" (click)="setTab('announcements')">
+          <i class="fa fa-bullhorn"></i> Announcements
+        </button>
+      </div>
+
+      <!-- Tab Content: Overview -->
+      <div *ngIf="activeTab === 'overview'" class="tab-pane-content">
+        <div *ngIf="course" class="overview-section">
+          <h3>About this Course</h3>
+          <p class="overview-desc">{{ course.description }}</p>
+
+          <div class="course-meta-cards">
+            <div class="meta-box">
+              <span class="meta-box-label">Instructor</span>
+              <span class="meta-box-val">{{ course.instructorname }}</span>
+            </div>
+            <div class="meta-box">
+              <span class="meta-box-label">Institution</span>
+              <span class="meta-box-val">{{ course.instructorinstitution || 'SkillForge Academy' }}</span>
+            </div>
+            <div class="meta-box">
+              <span class="meta-box-label">Difficulty</span>
+              <span class="meta-box-val">{{ course.skilllevel }}</span>
+            </div>
+            <div class="meta-box">
+              <span class="meta-box-label">Language</span>
+              <span class="meta-box-val">{{ course.language }}</span>
+            </div>
+            <div class="meta-box">
+              <span class="meta-box-label">Learners</span>
+              <span class="meta-box-val">{{ course.enrolledcount || 0 }} enrolled</span>
+            </div>
+            <div class="meta-box">
+              <span class="meta-box-label">Format</span>
+              <span class="meta-box-val">{{ course.coursetype }}</span>
+            </div>
+          </div>
+
+          <div class="certificate-banner">
+            <i class="fa fa-certificate cert-icon"></i>
+            <div>
+              <h4>SkillForge Course Certificate</h4>
+              <p>Complete all chapter modules and lessons in this curriculum to unlock your verified course certificate.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab Content: Notes -->
+      <div *ngIf="activeTab === 'notes'" class="tab-pane-content">
+        <div class="notes-composer">
+          <textarea
+            class="form-control"
+            rows="3"
+            placeholder="Type your notes for this chapter..."
+            [(ngModel)]="newNoteText"></textarea>
+          <div class="d-flex justify-content-end mt-2">
+            <button class="btn btn-primary btn-sm" (click)="saveNote()" [disabled]="!newNoteText.trim()">
+              <i class="fa fa-save"></i> Save Note
+            </button>
+          </div>
+        </div>
+
+        <div class="notes-list mt-4">
+          <div *ngIf="notes.length === 0" class="empty-inline-state">
+            <i class="fa fa-pencil-alt"></i>
+            <p>You haven't added any notes yet. Write key takeaways above!</p>
+          </div>
+          <div *ngFor="let note of notes" class="note-card">
+            <div class="note-header">
+              <span class="note-time"><i class="fa fa-clock"></i> {{ note.timestamp }}</span>
+              <button class="note-del-btn" (click)="deleteNote(note.id)" title="Delete note">
+                <i class="fa fa-trash-alt"></i>
+              </button>
+            </div>
+            <div class="note-text">{{ note.text }}</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab Content: Q&A -->
+      <div *ngIf="activeTab === 'qa'" class="tab-pane-content">
+        <div class="qa-composer">
+          <textarea
+            class="form-control"
+            rows="3"
+            placeholder="Ask a question about this chapter or topic..."
+            [(ngModel)]="newQuestionText"></textarea>
+          <div class="d-flex justify-content-end mt-2">
+            <button class="btn btn-primary btn-sm" (click)="postQuestion()" [disabled]="!newQuestionText.trim()">
+              <i class="fa fa-paper-plane"></i> Post Question
+            </button>
+          </div>
+        </div>
+
+        <div class="questions-list mt-4">
+          <div *ngFor="let q of questions" class="question-card">
+            <div class="question-author-row">
+              <div class="qa-avatar">{{ q.author.charAt(0).toUpperCase() }}</div>
+              <div class="qa-meta">
+                <strong class="qa-author">{{ q.author }}</strong>
+                <span class="qa-date">{{ q.timestamp }}</span>
+              </div>
+            </div>
+            <div class="question-body">{{ q.question }}</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab Content: Downloads -->
+      <div *ngIf="activeTab === 'downloads'" class="tab-pane-content">
+        <div class="resources-container">
+          <div class="resource-item">
+            <div class="resource-info">
+              <i class="fa fa-file-pdf resource-icon"></i>
+              <div>
+                <h5>Course Syllabus & Lecture Notes</h5>
+                <p>Complete downloadable PDF companion with chapter references and key code summaries.</p>
+              </div>
+            </div>
+            <button class="btn btn-outline btn-sm" (click)="downloadResource()">
+              <i class="fa fa-download"></i> Download Resource
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab Content: Announcements -->
+      <div *ngIf="activeTab === 'announcements'" class="tab-pane-content">
+        <div class="empty-inline-state">
+          <i class="fa fa-bullhorn"></i>
+          <h4>No announcements yet</h4>
+          <p>The instructor has not posted any announcements for this course yet.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Column: Course Playlist Drawer -->
+    <div class="playlist-sidebar">
+      <div class="playlist-header">
+        <div class="playlist-title">
+          <i class="fa fa-list-ul"></i>
+          <span>Curriculum Playlist</span>
+        </div>
+        <span class="badge badge-outline">{{ chapterList.length }} Lessons</span>
+      </div>
+
+      <div *ngIf="chapterList.length === 0" class="empty-playlist">
+        <i class="fa fa-hourglass-half"></i>
+        <p>No chapters uploaded yet. The instructor will add lesson modules soon.</p>
+      </div>
+
+      <div class="chapters-scroll-list">
+        <div
+          *ngFor="let ch of chapterList; let i = index"
+          class="chapter-item"
+          [class.active]="activeChapterIndex === i"
+          (click)="selectChapter(ch, i)">
+          <div class="chapter-check" [class.checked]="ch.completed">
+            <i class="fa fa-check" *ngIf="ch.completed"></i>
+            <span *ngIf="!ch.completed">{{ i + 1 }}</span>
+          </div>
+          <div class="chapter-info">
+            <div class="chapter-title">{{ ch.name }}</div>
+            <div class="chapter-meta">
+              <span><i class="fab fa-youtube"></i> Video Lesson</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
 </div>
 
-<br><br>
 <app-footer></app-footer>

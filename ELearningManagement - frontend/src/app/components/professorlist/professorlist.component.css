@@ -1,142 +1,194 @@
-@import url('https://fonts.googleapis.com/css2?family=Aladin&family=Merienda+One&family=Staatliches&display=swap');
+.search-wrap {
+  position: relative;
+}
 
-.row
-  {
-    margin-left: 10%;
-    margin-top: 3%;
-  }
-  #bloodCards
-  {
-    margin-right: 5%;
-    margin-bottom: 5%;
-    border-radius: 15px;
-    padding: 0px;
-    width: 40%;
-    height: 60%;
-    transition: transform .2s;
-    box-shadow: 5px 5px 25px 8px rgb(147, 158, 147);
-  }
-  #bloodCards:hover
-  {
-    transform: scale(1.05);
-    cursor: pointer;
-  }
-.card-block
-{
-  margin-top: 2%;
-  margin-left: 10%;
+.search-icon {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted);
 }
-.text{
-  font-family: serif;
-  font-size: larger;
-  font-weight: bolder;
-  margin-bottom: 1%;
+
+.search-input {
+  padding-left: 40px;
+  height: 44px;
+  border-radius: var(--radius-md);
 }
-#searchtxt
-{
-  width: 20%;
-  float: right;
+
+.filter-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-muted);
 }
-.img-block
-{
-    width: 100.5%;
-    height: 180px;
-    border-top-left-radius: 15px;
-    border-top-right-radius: 15px;
-    background-color: rgb(17, 90, 85);
+
+.filter-pill {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border-color);
+  color: var(--text-secondary);
+  padding: 6px 12px;
+  border-radius: var(--radius-full);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition-fast);
 }
-.circle{
-    background-color: rgb(253, 255, 138);
-    margin-left: auto;
-    margin-right: auto;
-    align-content: center;
-    margin-top: 5%;
-    margin-bottom: auto;
-    border-radius: 50%;
-    width: 40%;
-    height: 80%;
+
+.filter-pill:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
 }
-.bloodimg
-{
-    margin-left: 17%;
-    margin-top: 3%;
+
+.filter-pill.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
 }
-.status-btn
-{
-    padding: 4px 30px 5px 30px;
-    background-color: darkgreen;
-    color: white;
-    border-radius: 15px;
-    text-align: center;
-    vertical-align: middle;
-    width: 240px;
-    font-weight: bold;
-    margin-top: 4%;
-    margin-left: 15%;
-    margin-bottom: 4%;
+
+.faculty-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 24px;
 }
-.status-btn1
-{
-    background-color: rgb(199, 93, 32);
-    padding: 4px 30px 5px 30px;
-    color: white;
-    vertical-align: middle;
-    border-radius: 15px;
-    width: 200px;
-    text-align: center;
-    font-weight: bold;
-    margin-top: 4%;
-    margin-left: 20%;
-    margin-bottom: 4%;
+
+.faculty-card {
+  background: var(--surface-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  transition: all var(--transition-normal);
 }
-.status-btn2
-{
-    background-color: rgb(187, 40, 40);
-    padding: 4px 30px 5px 30px;
-    color: white;
-    vertical-align: middle;
-    text-align: center;
-    border-radius: 15px;
-    width: 200px;
-    font-weight: bold;
-    margin-top: 4%;
-    margin-left: 20%;
-    margin-bottom: 4%;
+
+.faculty-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(99, 102, 241, 0.4);
+  box-shadow: var(--shadow-xl), 0 0 20px rgba(99, 102, 241, 0.1);
 }
-.heading-text
-{
-    font-weight: bolder;
-    font-size: 40px;
-    margin-top: 2%;
-    color: darkgreen;
-    font-family: 'Aladin', cursive;
-    letter-spacing: 1px;
-    margin-left: 42%;
+
+.faculty-banner {
+  height: 90px;
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.2) 0%, rgba(168, 85, 247, 0.15) 100%);
+  border-bottom: 1px solid var(--border-color);
+  padding: 12px 16px;
+  display: flex;
+  justify-content: flex-end;
 }
-.subheading-text
-{
-    font-weight: bolder;
-    font-size: 25px;
-    color: green;
-    font-family: 'Aladin', cursive;
-    letter-spacing: 1px;
-    margin-left: 35%;
-    margin-bottom: 1%;
+
+.status-badge {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: fit-content;
 }
-.date-cover{
-  border-radius: 10px;
-  background-color: rgb(10, 15, 68);
-  padding: 5px 10px 5px 10px;
-  color: white;
-  width: 30%;
-  font-weight: bolder;
+
+.badge-approved {
+  background: rgba(16, 185, 129, 0.15);
+  color: #34d399;
+  border: 1px solid rgba(16, 185, 129, 0.3);
 }
-.slotcover
-{
-  border-radius: 10px;
-  background-color: rgb(128, 44, 18);
-  padding: 5px 10px 5px 10px;
-  color: white;
-  width: 30%;
-  font-weight: bolder;
+
+.badge-pending {
+  background: rgba(245, 158, 11, 0.15);
+  color: #fbbf24;
+  border: 1px solid rgba(245, 158, 11, 0.3);
+}
+
+.badge-rejected {
+  background: rgba(239, 68, 68, 0.15);
+  color: #f87171;
+  border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+.faculty-avatar-wrap {
+  margin-top: -36px;
+  margin-left: 20px;
+  position: relative;
+  z-index: 2;
+}
+
+.faculty-avatar {
+  width: 72px;
+  height: 72px;
+  border-radius: var(--radius-full);
+  background: var(--surface-dark);
+  border: 3px solid var(--surface-card);
+  color: var(--primary-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  box-shadow: var(--shadow-md);
+}
+
+.faculty-body {
+  padding: 12px 20px 20px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.faculty-name {
+  font-size: 18px;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 4px;
+}
+
+.faculty-degree {
+  font-size: 13px;
+  color: var(--primary-light);
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.faculty-inst {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.faculty-details {
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  padding-top: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: auto;
+}
+
+.detail-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+}
+
+.detail-label {
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.detail-val {
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.badge-id {
+  font-family: monospace;
+  background: rgba(255, 255, 255, 0.05);
+  padding: 2px 6px;
+  border-radius: var(--radius-sm);
 }

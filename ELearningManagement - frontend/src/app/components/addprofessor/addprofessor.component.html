@@ -1,99 +1,185 @@
 <app-header></app-header>
 
-<div class="container register">
-    <div class="row">
-        <div class="col-md-9 register-right">
-            <div class="tab-content" id="myTabContent">
-                <div class="tab-pane fade show active" id="profile" role="tabpanel" aria-labelledby="profile-tab">
-                    <h3  class="register-heading"><i class="fa fa-user-o"></i> Add New Professor</h3>
-                    <small class="text-danger"><b>{{msg}}</b></small>
-                    <form #professorform="ngForm" (ngSubmit)="addProfessor()">
-                    <div class="row register-form">
-                        <div class="col-md-6">
-                            <div class="form-group">
-                                <label>Professor Name : <b style="color:red;">*</b></label>
-                                <input type="text" class="form-control" placeholder="enter professor name" name="professorname" [(ngModel)]="professor.professorname" required 
-                                #professorname="ngModel"
-                                [class.is-invalid]="professorname.invalid && professorname.touched">
-                               <small class="text-danger" [class.d-none]="professorname.valid || professorname.untouched"><b>required field</b></small>
-                            </div>
-                            <div class="form-group">
-                                <label>Professor email : <b style="color:red;">*</b></label>
-                                <input type="email" class="form-control" placeholder="enter email address" name="professoremail" [(ngModel)]="professor.email" required pattern="^[a-zA-Z0-9+_.-]+@[a-zA-Z0-9.-]+$"
-                                #professoremail="ngModel"
-                                [class.is-invalid]="professoremail.invalid && professoremail.touched">
-                                <div *ngIf="professoremail.errors && (professoremail.invalid && professoremail.touched)">
-                                    <small class="text-danger" *ngIf="professoremail.errors.required"><b>required field</b></small>
-                                    <small class="text-danger" *ngIf="professoremail.errors.pattern"><b>Invalid email Id</b></small>
-                                  </div>                          
-                            </div>
-                            <div class="form-group">
-                                <label>Professor Gender : <b style="color:red;">*</b></label>
-                                <input type="text" class="form-control" placeholder="please mention gender" name="professorgender" [(ngModel)]="professor.gender" required 
-                                #professorgender="ngModel"
-                                [class.is-invalid]="professorgender.invalid && professorgender.touched">
-                                <small class="text-danger" [class.d-none]="professorgender.valid || professorgender.untouched"><b>required field</b></small>
-                            </div>
-                            <div class="form-group">
-                                <label>Mobile Number : <b style="color:red;">*</b></label>
-                                <input type="tel" maxlength="10" minlength="10" class="form-control" placeholder="enter mobile number" name="professormobile" [(ngModel)]="professor.mobile" required 
-                                #professormobile="ngModel"
-                                [class.is-invalid]="professormobile.invalid && professormobile.touched">
-                               <small class="text-danger" [class.d-none]="professormobile.valid || professormobile.untouched"><b>required field</b></small>
-                            </div>
-                            <div class="form-group">
-                                <label>Password : <b style="color:red;">*</b></label>
-                                <input type="password" class="form-control" placeholder="enter password" name="pwd" [(ngModel)]="professor.password" required 
-                                #professorpassword="ngModel"
-                                [class.is-invalid]="professorpassword.invalid && professorpassword.touched">
-                                <div *ngIf="professorpassword.errors && professorpassword.invalid && professorpassword.touched">
-                                  <small class="text-danger" *ngIf="professorpassword.errors.required"><b>required field</b></small>
-                                </div>
-                                <small style="color: navy; font-size: 10px; font-weight: bold;">Please use the temporary password as "123"</small>
-                                <small style="color: gray; font-size: 10px; font-weight: bold;"> Later Professor can Login and edit his/her password</small>
-                            </div>
-                        </div>
-                        <div class="col-md-6">
-                            <div class="form-group">
-                                <label>Working Institution Name : <b style="color:red;">*</b></label>
-                                <input type="text" class="form-control" placeholder="enter institution name" name="institutionname" [(ngModel)]="professor.institutionname" required 
-                                #institutionname="ngModel"
-                                [class.is-invalid]="institutionname.invalid && institutionname.touched">
-                               <small class="text-danger" [class.d-none]="institutionname.valid || institutionname.untouched"><b>required field</b></small>
-                            </div>
-                            <div class="form-group">
-                                <label>Working Department : <b style="color:red;">*</b></label>
-                                <input type="text" class="form-control" placeholder="enter department" name="department" [(ngModel)]="professor.department" required 
-                                #department="ngModel"
-                                [class.is-invalid]="department.invalid && department.touched">
-                               <small class="text-danger" [class.d-none]="department.valid || department.untouched"><b>required field</b></small>
-                            </div>
-                            <div class="form-group">
-                                <label>Years of Experience : <b style="color:red;">*</b></label>
-                                <input type="number" class="form-control" placeholder="enter years of experience" name="experience" [(ngModel)]="professor.experience" required 
-                                #experience="ngModel"
-                                [class.is-invalid]="experience.invalid && experience.touched">
-                               <small class="text-danger" [class.d-none]="experience.valid || experience.untouched"><b>required field</b></small>
-                            </div>
-                            <div class="form-group">
-                                <label>Completed Degrees : <b style="color:red;">*</b></label>
-                                <input type="text" class="form-control" placeholder="completed degrees (seperated by , )" name="degreecompleted" [(ngModel)]="professor.degreecompleted" required 
-                                #degreecompleted="ngModel"
-                                [class.is-invalid]="degreecompleted.invalid && degreecompleted.touched">
-                               <small class="text-danger" [class.d-none]="degreecompleted.valid || degreecompleted.untouched"><b>required field</b></small>
-                               <br><small style="color: gray;">Eg: M.E Phd, M.E MPhil, B.E, Dr, etc...</small>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="checkbox" style="margin-top: -8%; margin-left: 11%; margin-bottom: 4%;">
-                        <small style="color: gray;"><input type="checkbox" class="checkbox" name="remember" required> Is he/she a certified professor <b style="color: red;">(low experienced professors can't give standard content to learners)</b></small>
-                    </div>
-                    <button [disabled]="professorform.form.invalid" type="submit" class="btnRegister"><i class="fa fa-plus"></i> Add Professor</button>
-                </form>
-                </div>
-            </div>
-        </div>
+<div class="main-content">
+  <div class="form-container-card">
+    <div class="form-header">
+      <div class="header-icon">
+        <i class="fa fa-user-plus"></i>
+      </div>
+      <div>
+        <h2>Onboard New Instructor</h2>
+        <p>Register an instructor directly into the platform with verified credentials</p>
+      </div>
     </div>
-</div>		
+
+    <!-- Error Alert -->
+    <div *ngIf="msg" class="alert alert-danger mb-4">
+      <i class="fa fa-exclamation-circle"></i>
+      <span>{{ msg }}</span>
+    </div>
+
+    <form #professorform="ngForm" (ngSubmit)="addProfessor()">
+      <div class="form-grid">
+        <!-- Professor Name -->
+        <div class="form-group">
+          <label class="form-label">Instructor Full Name <span class="required">*</span></label>
+          <input
+            type="text"
+            class="form-control"
+            placeholder="e.g. Dr. Robert Vance"
+            name="professorname"
+            [(ngModel)]="professor.professorname"
+            required
+            #professorname="ngModel"
+            [class.is-invalid]="professorname.invalid && professorname.touched">
+          <small class="error-msg" *ngIf="professorname.invalid && professorname.touched">Name is required</small>
+        </div>
+
+        <!-- Email -->
+        <div class="form-group">
+          <label class="form-label">Email Address <span class="required">*</span></label>
+          <input
+            type="email"
+            class="form-control"
+            placeholder="instructor@university.edu"
+            name="professoremail"
+            [(ngModel)]="professor.email"
+            required
+            pattern="^[a-zA-Z0-9+_.-]+@[a-zA-Z0-9.-]+$"
+            #professoremail="ngModel"
+            [class.is-invalid]="professoremail.invalid && professoremail.touched">
+          <small class="error-msg" *ngIf="professoremail.invalid && professoremail.touched">Valid email is required</small>
+        </div>
+
+        <!-- Gender -->
+        <div class="form-group">
+          <label class="form-label">Gender <span class="required">*</span></label>
+          <select
+            class="form-control"
+            name="professorgender"
+            [(ngModel)]="professor.gender"
+            required
+            #professorgender="ngModel"
+            [class.is-invalid]="professorgender.invalid && professorgender.touched">
+            <option value="" disabled>Select Gender</option>
+            <option value="Male">Male</option>
+            <option value="Female">Female</option>
+            <option value="Other">Other</option>
+          </select>
+          <small class="error-msg" *ngIf="professorgender.invalid && professorgender.touched">Gender is required</small>
+        </div>
+
+        <!-- Mobile -->
+        <div class="form-group">
+          <label class="form-label">Mobile Number <span class="required">*</span></label>
+          <input
+            type="tel"
+            maxlength="10"
+            minlength="10"
+            class="form-control"
+            placeholder="10-digit mobile number"
+            name="professormobile"
+            [(ngModel)]="professor.mobile"
+            required
+            #professormobile="ngModel"
+            [class.is-invalid]="professormobile.invalid && professormobile.touched">
+          <small class="error-msg" *ngIf="professormobile.invalid && professormobile.touched">10-digit mobile required</small>
+        </div>
+
+        <!-- Institution Name -->
+        <div class="form-group">
+          <label class="form-label">University / Institution <span class="required">*</span></label>
+          <input
+            type="text"
+            class="form-control"
+            placeholder="e.g. Oxford University"
+            name="institutionname"
+            [(ngModel)]="professor.institutionname"
+            required
+            #institutionname="ngModel"
+            [class.is-invalid]="institutionname.invalid && institutionname.touched">
+          <small class="error-msg" *ngIf="institutionname.invalid && institutionname.touched">Institution is required</small>
+        </div>
+
+        <!-- Department -->
+        <div class="form-group">
+          <label class="form-label">Department / School <span class="required">*</span></label>
+          <input
+            type="text"
+            class="form-control"
+            placeholder="e.g. Computer Science & AI"
+            name="department"
+            [(ngModel)]="professor.department"
+            required
+            #department="ngModel"
+            [class.is-invalid]="department.invalid && department.touched">
+          <small class="error-msg" *ngIf="department.invalid && department.touched">Department is required</small>
+        </div>
+
+        <!-- Years of Experience -->
+        <div class="form-group">
+          <label class="form-label">Experience (Years) <span class="required">*</span></label>
+          <input
+            type="number"
+            min="0"
+            max="60"
+            class="form-control"
+            placeholder="e.g. 8"
+            name="experience"
+            [(ngModel)]="professor.experience"
+            required
+            #experience="ngModel"
+            [class.is-invalid]="experience.invalid && experience.touched">
+          <small class="error-msg" *ngIf="experience.invalid && experience.touched">Experience is required</small>
+        </div>
+
+        <!-- Degrees Completed -->
+        <div class="form-group">
+          <label class="form-label">Degrees & Certifications <span class="required">*</span></label>
+          <input
+            type="text"
+            class="form-control"
+            placeholder="e.g. Ph.D., M.S., B.Tech"
+            name="degreecompleted"
+            [(ngModel)]="professor.degreecompleted"
+            required
+            #degreecompleted="ngModel"
+            [class.is-invalid]="degreecompleted.invalid && degreecompleted.touched">
+          <small class="error-msg" *ngIf="degreecompleted.invalid && degreecompleted.touched">Degrees are required</small>
+        </div>
+
+        <!-- Password -->
+        <div class="form-group col-span-2">
+          <label class="form-label">Temporary Account Password <span class="required">*</span></label>
+          <input
+            type="password"
+            class="form-control"
+            placeholder="Set an initial temporary password"
+            name="pwd"
+            [(ngModel)]="professor.password"
+            required
+            minlength="6"
+            #professorpassword="ngModel"
+            [class.is-invalid]="professorpassword.invalid && professorpassword.touched">
+          <small class="field-hint">The instructor will be able to update their password from their profile settings.</small>
+          <small class="error-msg" *ngIf="professorpassword.invalid && professorpassword.touched">Password must be at least 6 characters</small>
+        </div>
+      </div>
+
+      <div class="form-footer">
+        <a routerLink="/admindashboard" class="btn btn-outline">Cancel</a>
+        <button
+          type="submit"
+          class="btn btn-primary"
+          [disabled]="professorform.form.invalid || isLoading"
+          id="btn-submit-add-prof">
+          <i *ngIf="!isLoading" class="fa fa-user-check"></i>
+          <span *ngIf="isLoading" class="spinner-sm"></span>
+          <span>{{ isLoading ? 'Onboarding Instructor...' : 'Create Instructor Profile' }}</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
 
 <app-footer></app-footer>

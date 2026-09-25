@@ -1,8 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { Professor } from '../models/professor';
-import { User } from '../models/user';
-import { map } from "rxjs/operators";
+import { map } from 'rxjs/operators';
 import { environment } from 'src/environments/environment';
 
 const NAV_URL = environment.apiURL;
@@ -12,91 +10,80 @@ const NAV_URL = environment.apiURL;
 })
 export class LoginService {
 
-  user = new User();
-  professor = new Professor();
+  constructor(private _http: HttpClient) { }
 
-  constructor(private _http : HttpClient) { }
-  
-  public loginUserFromRemote(user : User)
-  {
-  return this._http.post<any>(`${NAV_URL}/loginuser`,user).pipe(
-    map(
-      data => {
-        sessionStorage.setItem('USER', user.email);
-        sessionStorage.setItem('ROLE', 'USER');
-        sessionStorage.setItem('TOKEN', `Bearer ${data.token}`);
+  public loginUserFromRemote(email: string, password: string) {
+    return this._http.post<any>(`${NAV_URL}/loginuser`, { email, password }).pipe(
+      map(data => {
+        sessionStorage.setItem('loggedUser', email);
+        sessionStorage.setItem('ROLE', 'user');
+        sessionStorage.setItem('TOKEN', data.token ? `Bearer ${data.token}` : '');
+        sessionStorage.setItem('name', data.name || email);
         return data;
-        }
-      )
-    );        
+      })
+    );
   }
 
-  public loginProfessorFromRemote(professor : Professor)
-  {
-    console.log(professor);
-    return this._http.post<any>(`${NAV_URL}/loginprofessor`,professor).pipe(
-    map(
-      data => {
-        sessionStorage.setItem('USER', professor.email);
-        sessionStorage.setItem('ROLE', 'PROFESSOR');
-        sessionStorage.setItem('TOKEN', `Bearer ${data.token}`);
+  public loginProfessorFromRemote(email: string, password: string) {
+    return this._http.post<any>(`${NAV_URL}/loginprofessor`, { email, password }).pipe(
+      map(data => {
+        sessionStorage.setItem('loggedUser', email);
+        sessionStorage.setItem('ROLE', 'professor');
+        sessionStorage.setItem('TOKEN', data.token ? `Bearer ${data.token}` : '');
+        sessionStorage.setItem('name', data.name || email);
+        sessionStorage.setItem('professorStatus', data.status || '');
         return data;
-        }
-      )
-    ); 
+      })
+    );
   }
 
-isUserLoggedIn()
-{
-  let user = sessionStorage.getItem('USER');
-  if(user === null || user.length === 0) 
-  {
-      return false;
+  public loginAdminFromRemote(email: string, password: string) {
+    return this._http.post<any>(`${NAV_URL}/adminlogin`, { email, password }).pipe(
+      map(data => {
+        sessionStorage.setItem('loggedUser', email);
+        sessionStorage.setItem('ROLE', 'admin');
+        sessionStorage.setItem('TOKEN', data.token ? `Bearer ${data.token}` : '');
+        sessionStorage.setItem('name', 'Admin');
+        return data;
+      })
+    );
   }
-  return true;
-}
 
-isProfessorLoggedIn()
-{
-  let user = sessionStorage.getItem('USER');
-  if(user === null || user.length === 0) 
-  {
-      return false;
+  isUserLoggedIn(): boolean {
+    const user = sessionStorage.getItem('loggedUser');
+    return user !== null && user.length > 0;
   }
-  return true;
-}
 
-isAdminLoggedIn()
-{
-  let user = sessionStorage.getItem('USER');
-  if(user === null || user.length === 0) 
-  {
-      return false;
+  isLoggedInAsRole(role: string): boolean {
+    const storedRole = sessionStorage.getItem('ROLE');
+    return this.isUserLoggedIn() && storedRole?.toLowerCase() === role.toLowerCase();
   }
-  return true;
-}
 
-getAuthenticatedToken() {
-  return sessionStorage.getItem('TOKEN');
-}
+  isAdminLoggedIn(): boolean {
+    return this.isLoggedInAsRole('admin');
+  }
 
-getAuthenticatedUser() {
-  return sessionStorage.getItem('USER');
-}
+  isProfessorLoggedIn(): boolean {
+    return this.isLoggedInAsRole('professor');
+  }
 
-userType() {
+  isStudentLoggedIn(): boolean {
+    return this.isLoggedInAsRole('user');
+  }
+
+  getAuthenticatedToken(): string | null {
+    return sessionStorage.getItem('TOKEN');
+  }
+
+  getAuthenticatedUser(): string | null {
+    return sessionStorage.getItem('loggedUser');
+  }
+
+  userType(): string | null {
     return sessionStorage.getItem('ROLE');
-}
-
-public adminLoginFromRemote(email: string, password: string)
-{
-  if(email === 'mlokeshprasanna@gmail.com' && password === 'Lokeshvl@2508') 
-  {
-    sessionStorage.setItem('user', email);
-    sessionStorage.setItem('ROLE', "admin");
-    return true;
   }
-  return false;
-}
 
+  logout(): void {
+    sessionStorage.clear();
+  }
 }

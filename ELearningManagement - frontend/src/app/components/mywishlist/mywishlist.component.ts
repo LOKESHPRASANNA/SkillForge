@@ -1,6 +1,5 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
-import { Observable } from 'rxjs';
 import { Wishlist } from 'src/app/models/wishlist';
 import { UserService } from 'src/app/services/user.service';
 
@@ -11,34 +10,58 @@ import { UserService } from 'src/app/services/user.service';
 })
 export class MywishlistComponent implements OnInit {
 
-  wishlist : Observable<Wishlist[]> | undefined;
+  wishlist: Wishlist[] = [];
   loggedUser = '';
   currRole = '';
-  constructor(private _service : UserService, private _router : Router) { }
+  isLoading = true;
+  successMsg = '';
+  errorMsg = '';
 
-  ngOnInit(): void
-  {
-    
-    this.loggedUser = JSON.stringify(sessionStorage.getItem('loggedUser')|| '{}');
-    this.loggedUser = this.loggedUser.replace(/"/g, '');
+  constructor(private _service: UserService, private _router: Router) { }
 
-    this.currRole = JSON.stringify(sessionStorage.getItem('ROLE')|| '{}'); 
-    this.currRole = this.currRole.replace(/"/g, '');
-
-    if(this.currRole === "admin")
-      this.wishlist = this._service.getAllWishlist();
-    else
-      this.wishlist = this._service.getWishlistByEmail(this.loggedUser);
+  ngOnInit(): void {
+    this.loggedUser = sessionStorage.getItem('loggedUser') || '';
+    this.currRole = sessionStorage.getItem('ROLE') || '';
+    this.loadWishlist();
   }
 
-  visitCourse(coursename : string)
-  {
+  loadWishlist(): void {
+    this.isLoading = true;
+    const obs = this.currRole === 'admin'
+      ? this._service.getAllWishlist()
+      : this._service.getWishlistByEmail(this.loggedUser);
+
+    obs.subscribe(
+      (data: Wishlist[]) => {
+        this.wishlist = data;
+        this.isLoading = false;
+      },
+      (err: any) => {
+        this.errorMsg = 'Failed to load wishlist.';
+        this.isLoading = false;
+      }
+    );
+  }
+
+  visitCourse(coursename: string): void {
     this._router.navigate(['/fullcourse', coursename]);
   }
-  
-  openURL(url : string)
-  {
-    (window as any).open(url, "_blank");
+
+  removeFromWishlist(item: Wishlist): void {
+    this._service.removeFromWishlist(item.coursename, this.loggedUser).subscribe(
+      () => {
+        this.wishlist = this.wishlist.filter(w => w.coursename !== item.coursename || w.likeduser !== this.loggedUser);
+        this.successMsg = `"${item.coursename}" removed from wishlist.`;
+        setTimeout(() => this.successMsg = '', 3000);
+      },
+      (err: any) => {
+        this.errorMsg = 'Failed to remove course from wishlist.';
+        setTimeout(() => this.errorMsg = '', 3000);
+      }
+    );
   }
 
+  openURL(url: string): void {
+    window.open(url, '_blank');
+  }
 }

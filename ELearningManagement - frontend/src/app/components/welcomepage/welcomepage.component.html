@@ -1,110 +1,169 @@
-<div class="content">
-  <div class="header" id="header">
-    <div class="nav">
-      <label></label>
-      <div class="switchs">
-        <button style="font-weight: bold;" class="log" id="log" [routerLink]="['']"><i class="fa fa-home"></i>
-          Home</button>
-        <button style="font-weight: bold;" class="log" id="log" onclick="location.href='#services';"><i
-            class="fa fa-cog"></i> Services</button>
-        <button style="font-weight: bold;" class="log" id="log" [routerLink]="['/login']"><i class="fa fa-sign-in"></i>
-          LOGIN</button>
-        <button style="font-weight: bold;" class="create_acc" id="create_acc" [routerLink]="['/registration']"><i
-            class="fa fa-user-plus"></i> CREATE ACCOUNT</button>
+<!-- Modern Landing Page Header / Navbar -->
+<nav class="welcome-nav">
+  <div class="nav-container">
+    <div class="nav-brand" routerLink="/">
+      <i class="fa fa-graduation-cap"></i>
+      <span>SkillForge</span>
+    </div>
+
+    <div class="nav-links">
+      <a href="#features">Features</a>
+      <a href="#portals">Portals</a>
+      <a routerLink="/courselist">Catalog</a>
+      <a routerLink="/login" class="nav-login-link">Sign In</a>
+      <a routerLink="/registration" class="btn btn-primary btn-sm">Get Started</a>
+    </div>
+  </div>
+</nav>
+
+<!-- Hero Section -->
+<section class="hero-section">
+  <div class="hero-glow hero-glow-1"></div>
+  <div class="hero-glow hero-glow-2"></div>
+
+  <div class="hero-container">
+    <div class="hero-badge">
+      <i class="fa fa-bolt"></i>
+      <span>Enterprise E-Learning Management System</span>
+    </div>
+
+    <h1 class="hero-title">
+      Forge Your Skills with <span class="gradient-text">World-Class Courses</span>
+    </h1>
+
+    <p class="hero-subtitle">
+      A comprehensive learning platform connecting ambitious students with accredited university instructors. Dive into video-based courses, interactive web tracks, and structured curriculums.
+    </p>
+
+    <div class="hero-actions">
+      <a routerLink="/courselist" class="btn btn-primary btn-lg">
+        <i class="fa fa-compass"></i> Explore Course Catalog
+      </a>
+      <a routerLink="/registration" class="btn btn-outline btn-lg">
+        <i class="fa fa-user-plus"></i> Create Free Account
+      </a>
+    </div>
+
+    <!-- Quick Stats Bar -->
+    <div class="stats-ribbon">
+      <div class="ribbon-item">
+        <span class="ribbon-num">100+</span>
+        <span class="ribbon-lbl">Verified Courses</span>
+      </div>
+      <div class="ribbon-sep"></div>
+      <div class="ribbon-item">
+        <span class="ribbon-num">3</span>
+        <span class="ribbon-lbl">Role Portals</span>
+      </div>
+      <div class="ribbon-sep"></div>
+      <div class="ribbon-item">
+        <span class="ribbon-num">100%</span>
+        <span class="ribbon-lbl">Self-Paced Learning</span>
+      </div>
+      <div class="ribbon-sep"></div>
+      <div class="ribbon-item">
+        <span class="ribbon-num">Free</span>
+        <span class="ribbon-lbl">Open Access</span>
       </div>
     </div>
-    <div class="main">
-      <div class="text">
-        <h1 style="margin-left: -10%; font-family: Verdana;">ELearning Management System</h1><br>
-        <h4 style="font-family: monospace; font-weight: bolder; margin-left: -8%; color: rgb(248, 247, 247);">Developed
-          by - Lokesh Prasanna</h4><br><br>
-      </div><br>
-      <img class="floating" id="img3" [src]="'assets/img/lms-bg.png'">
-    </div>
   </div>
-  <br>
-</div>
-<br><br>
-<marquee class="marquee" direction="left">🔔 Stay Home !!! Stay Safe !!! Lets Fight together against COVID-19. This
-  Elearning Management system is designed by Lokesh Prasanna. If Already our Customer, please Login to see your Current
-  Learning Status 😀 </marquee>
-
-<section id="about" class="about about-bg">
-  <div class="about-container">
-    <div class="subtext1" id="subtext1"><span class="counter">01</span> &nbsp;User Friendly Learning Portal<i
-        id="subtext1" class="fa fa-caret-down"></i></div>
-    <div class="innertext1" id="innertext1">This Portal facilitates you for an <b
-        style="color: darkmagenta; font-size: larger; font-weight: bolder;">user-friendly</b> experience with all the
-      learning contents and resources to improve your skills. You can also <b
-        style="color: darkgreen; font-size: large; font-weight: bolder;">download the course related materials</b> from
-      our portal which can make your learning process much easier</div>
-  </div>
-  <div class="about-container">
-    <div class="subtext1" id="subtext2"><span class="counter">02</span> &nbsp;Three Different Modes<i id="subtext2"
-        class="fa fa-caret-down"></i></div>
-    <div class="innertext1" id="innertext2">This elearning Portal has three different modes of working as <b
-        style="color:darkblue; font-size: larger; font-weight: bolder;">ADMIN, PROFESSOR & USER.</b> Each of them can
-      access to their respective features and perform their task accordingly. (by default, the ADMIN will be <b
-        style="color: darkgreen; font-size: larger; font-weight: bolder;">Lokesh Prasanna </b><b
-        style="color: darkred;">(portal creator)</b></div>
-  </div>
-  <div class="about-container">
-    <div class="subtext1" id="subtext3"><span class="counter">03</span> &nbsp;Specific Learning Contents<i id="subtext3"
-        class="fa fa-caret-down"></i></div>
-    <div class="innertext1" id="innertext3">Seperate Learning contents have been included for both <b
-        style="color: darkgreen; font-size: larger; font-weight: bolder;">video based lectures</b> and <b
-        style="color: darkgreen; font-size: larger; font-weight: bolder;">website based lectures.</b> The <b
-        style="color: darkred; font-size: medium; font-weight: bolder;">ADMIN</b> or <b
-        style="color: darkred; font-size: medium; font-weight: bolder;">PROFESSOR</b> can specify the course type while
-      adding a new course</div>
-  </div>
-  <div class="about-container">
-    <div class="subtext1" id="subtext4"><span class="counter">04</span> &nbsp;Plug-In Play Embedded video lectures<i
-        id="subtext4" class="fa fa-caret-down"></i></div>
-    <div class="innertext1" id="innertext4"><b style="color: darkgreen; font-size: larger; font-weight: bolder;">Video
-        based lectures</b> are also divided into <b
-        style="color: darkgreen; font-size: larger; font-weight: bolder;">chapters</b> as per the instructors and users
-      are facilitated to learn as an embedded video lecture in our <b
-        style="color: maroon; font-size: large; font-weight: bolder;">custom video player.</b> You can also <b
-        style="color: darkblue; font-size: medium; font-weight: bolder;">take notes, download resources, ask queries and
-        give feedback about the course.</b></div>
-  </div><br>
-  <img class="automation" [src]="'assets/img/portalimg.gif'" width="470" height="470">
 </section>
 
-<main id="main">
-  <section id="services" class="services section-bg">
-    <div class="container" data-aos="fade-up">
-      <div class="section-title">
-        <h2 style="font-family: aladin; color: rgb(3, 34, 34);">User friendly portal for Learning</h2>
+<!-- Role-Based Portals Section -->
+<section id="portals" class="section portals-section">
+  <div class="section-container">
+    <div class="section-header text-center">
+      <h2 class="section-title">Built for Everyone in the Academy</h2>
+      <p class="section-subtitle">Choose your portal to get started with tailored tools and experiences</p>
+    </div>
+
+    <div class="portals-grid">
+      <!-- Student Card -->
+      <div class="portal-card" (click)="navigateToLogin('user')">
+        <div class="portal-icon portal-icon-user">
+          <i class="fa fa-user-graduate"></i>
+        </div>
+        <h3>Student Portal</h3>
+        <p>Enroll in video and web courses, track lesson progress, bookmark wishlist items, take notes, and ask queries.</p>
+        <div class="portal-cta">
+          <span>Enter Portal</span>
+          <i class="fa fa-arrow-right"></i>
+        </div>
       </div>
-      <div class="mid_body2">
-        <div class="details">
-          <div class="detail_1" (click)="navigate()" style="background-color: rgb(19, 104, 97); margin-right: 5%;">
-            <h2 style="font-weight: bolder; font-size: 35px;font-family: monospace; margin-top: 5%; color: white;">
-              Admin </h2>
-            <div class="circle" style="border-radius: 50%; background-color: white; padding: 10%;">
-              <img [src]="'assets/img/admin.png'" width="130" height="130">
+
+      <!-- Instructor Card -->
+      <div class="portal-card" (click)="navigateToLogin('professor')">
+        <div class="portal-icon portal-icon-prof">
+          <i class="fa fa-chalkboard-teacher"></i>
+        </div>
+        <h3>Instructor Portal</h3>
+        <p>Publish video courses, build multi-chapter lesson plans, attach resources, and teach enrolled students worldwide.</p>
+        <div class="portal-cta">
+          <span>Enter Portal</span>
+          <i class="fa fa-arrow-right"></i>
+        </div>
+      </div>
+
+      <!-- Admin Card -->
+      <div class="portal-card" (click)="navigateToLogin('admin')">
+        <div class="portal-icon portal-icon-admin">
+          <i class="fa fa-shield-alt"></i>
+        </div>
+        <h3>Admin Portal</h3>
+        <p>Verify faculty accreditation, review approval requests, monitor platform metrics, and oversee user memberships.</p>
+        <div class="portal-cta">
+          <span>Enter Portal</span>
+          <i class="fa fa-arrow-right"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Features Section (Accordion) -->
+<section id="features" class="section features-section">
+  <div class="section-container">
+    <div class="features-layout">
+      <div class="features-intro">
+        <span class="feature-tag">Why SkillForge</span>
+        <h2>Next-Generation Learning Infrastructure</h2>
+        <p>Built with enterprise-grade Spring Boot and responsive Angular to give learners and instructors the best possible educational platform.</p>
+        <a routerLink="/courselist" class="btn btn-outline mt-3">
+          <i class="fa fa-graduation-cap"></i> Browse All Courses
+        </a>
+      </div>
+
+      <div class="accordion-list">
+        <div
+          *ngFor="let item of features; let i = index"
+          class="accordion-item"
+          [class.expanded]="activeAccordion === i">
+          <div class="accordion-header" (click)="toggleAccordion(i)">
+            <div class="accordion-title-wrap">
+              <span class="acc-num">{{ item.index }}</span>
+              <h4>{{ item.title }}</h4>
             </div>
+            <i class="fa acc-chevron" [class.fa-chevron-down]="activeAccordion !== i" [class.fa-chevron-up]="activeAccordion === i"></i>
           </div>
-          <div class="detail_2" (click)="navigate()" style="background-color: rgb(19, 104, 97); margin-right: 5%;">
-            <h2 style="font-weight: bolder; font-size: 35px;font-family: monospace; margin-top: 5%; color: white;">
-              Professor </h2>
-            <div class="circle" style="border-radius: 50%; background-color: white; padding: 10%;">
-              <img [src]="'assets/img/femaleprofessor.png'" width="130" height="130">
-            </div>
-          </div>
-          <div class="detail_3" (click)="navigate()" style="background-color: rgb(19, 104, 97); margin-right: 5%;">
-            <h2 style="font-weight: bolder; font-size: 35px;font-family: monospace; margin-top: 5%; color: white;"> User
-            </h2>
-            <div class="circle" style="border-radius: 50%; background-color: white; padding: 10%;">
-              <img [src]="'assets/img/male.png'" width="130" height="130">
-            </div>
+          <div class="accordion-body" *ngIf="activeAccordion === i">
+            <p>{{ item.desc }}</p>
           </div>
         </div>
       </div>
     </div>
-  </section>
-</main>
+  </div>
+</section>
+
+<!-- Call to Action Banner -->
+<section class="cta-section">
+  <div class="cta-card">
+    <h2>Ready to Elevate Your Knowledge?</h2>
+    <p>Join thousands of developers, researchers, and learners sharpening their skills today.</p>
+    <div class="d-flex justify-content-center gap-3 flex-wrap">
+      <a routerLink="/registration" class="btn btn-primary btn-lg">Create Account Now</a>
+      <a routerLink="/login" class="btn btn-outline btn-lg">Sign In</a>
+    </div>
+  </div>
+</section>
 
 <app-footer></app-footer>

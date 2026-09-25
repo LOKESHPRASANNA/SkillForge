@@ -1,13 +1,23 @@
-<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css"
- integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T"
- crossorigin="anonymous">
- <div style="text-align: center; margin-left: 15%; margin-top: 6%;">
-    <div class="row col-md-10 col-md-offset-3">
-     <div class="card card-body">
-        <div style="text-align: center;"><img [src]="'assets/img/success.gif'" width="200px" height="200px"></div>
-      <br><h1>Registered Successfully !!!</h1>
-      <br><h3 style="color: rgb(16, 72, 80)">You will be re-directed to Login page in few seconds</h3>
-     </div>
+<div class="success-page">
+  <div class="success-card">
+    <div class="success-icon-badge">
+      <i class="fa fa-check"></i>
     </div>
-   <br><br>
+
+    <h1>Registration Successful!</h1>
+    <p class="success-subtitle">
+      Welcome to SkillForge. Your account has been created successfully.
+    </p>
+
+    <div class="redirect-notice">
+      <i class="fa fa-spinner fa-spin"></i>
+      <span>Redirecting you to the Sign In page in <strong>{{ secondsLeft }}</strong> seconds...</span>
+    </div>
+
+    <div class="mt-4">
+      <button class="btn btn-primary" (click)="goToLogin()">
+        <i class="fa fa-sign-in-alt"></i> Go to Sign In Now
+      </button>
+    </div>
+  </div>
 </div>

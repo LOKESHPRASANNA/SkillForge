@@ -1,128 +1,145 @@
 <app-header></app-header>
 
-<div class="sidebar">
-  <div class="logo-details">
-    <i class='fa fa-bars'></i>
-    <div class="logo_name"><img [src]="'assets/img/maleprofessor.png'" width="55" height="50"> PROFESSOR </div>
-    <i class='fa' id="btn"></i>
+<div class="main-content">
+  <!-- Page Header -->
+  <div class="page-header">
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+      <div>
+        <h1><i class="fa fa-chalkboard-teacher" style="color: var(--accent-indigo);"></i> Instructor Dashboard</h1>
+        <p>Welcome back, <strong style="color: #fff;">{{ loggedUser }}</strong>! Manage your courses, content, and student learning journey.</p>
+      </div>
+      <div class="d-flex gap-2">
+        <a routerLink="/addCourse" class="btn btn-primary" id="btn-dashboard-add-course">
+          <i class="fa fa-plus-circle"></i> Create New Course
+        </a>
+        <a routerLink="/addchapter" class="btn btn-outline" id="btn-dashboard-add-chapter">
+          <i class="fa fa-book-medical"></i> Add Chapters
+        </a>
+      </div>
+    </div>
   </div>
-  <ul class="nav-list">
-    <li [routerLink]="['/editprofessorprofile']">
-      <a>
-        <i class='fa fa-edit'></i>
-        <span class="links_name">Edit Profile</span>
-      </a>
-      <span class="tooltip">Edit Profile</span>
-    </li>
-    <li [routerLink]="['/approveprofessor']">
-      <a>
-        <i class='fa fa-check-square'></i>
-        <span class="links_name">Approval Status</span>
-      </a>
-      <span class="tooltip">Approval Status</span>
-    </li>
-    <li [routerLink]="['/addCourse']">
-      <a>
-        <i class='fa fa-cart-plus'></i>
-        <span class="links_name">Add Course</span>
-      </a>
-      <span class="tooltip">Add Course</span>
-    </li>
-    <li [routerLink]="['/addchapter']">
-      <a>
-        <i class='fa fa-book'></i>
-        <span class="links_name">Add Chapters</span>
-      </a>
-      <span class="tooltip">Add Chapters</span>
-    </li>
-    <li [routerLink]="['/mycourses']">
-      <a>
-        <i class='fa fa-graduation-cap'></i>
-        <span class="links_name">My Learning</span>
-      </a>
-      <span class="tooltip">My Learning</span>
-    </li>
-    <li [routerLink]="['/mywishlist']">
-      <a>
-        <i class='fa fa-heart'></i>
-        <span class="links_name">My Wishlist</span>
-      </a>
-      <span class="tooltip">My Wishlist</span>
-    </li>
-    <li [routerLink]="['/courselist']">
-      <a>
-        <i class='fa fa-list'></i>
-        <span class="links_name">Course Llist</span>
-      </a>
-      <span class="tooltip">Course List</span>
-    </li>
-    <li [routerLink]="['/professorlist']">
-      <a>
-        <i class='fa fa-user-o'></i>
-        <span class="links_name">Professors</span>
-      </a>
-      <span class="tooltip">Professors</span>
-    </li>
-    <li [routerLink]="['/userlist']">
-      <a>
-        <i class='fa fa-user'></i>
-        <span class="links_name">Users</span>
-      </a>
-      <span class="tooltip">Users</span>
-    </li>
-    <li style="align-content: center;" class="profile">
-      <div class="profile-details">
-        <div class="name_job">
-          <div style="align-content: center; font-weight: bolder;" class="name">{{loggedUser}}</div>
-          <div class="job" style="align-content: center; font-weight: bolder;">Role : {{currRole}}</div>
+
+  <!-- Verification Status Banner if pending or rejected -->
+  <div *ngIf="instructorStatus === 'false' || instructorStatus === 'pending'" class="alert alert-warning mb-4">
+    <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 w-100">
+      <div>
+        <i class="fa fa-clock"></i>
+        <strong>Verification Pending:</strong> Your instructor profile is awaiting admin approval. You can create courses once verified.
+      </div>
+      <a routerLink="/approveprofessor" class="btn btn-sm btn-outline-warning">Check Status</a>
+    </div>
+  </div>
+
+  <!-- Stat Cards Grid -->
+  <div class="stats-grid mb-5">
+    <div class="stat-card">
+      <div class="stat-header">
+        <span class="stat-label">Published Courses</span>
+        <div class="stat-icon stat-icon-primary">
+          <i class="fa fa-trophy"></i>
         </div>
       </div>
-      <i class='bx bx-log-out' id="log_out"></i>
-    </li>
-  </ul>
-</div>
-<div class="home-section">
-  <div class="container">
-    <div class="row">
-      <div class="headtxt"
-        style="color: maroon; font-weight: bolder; font-family: aladin; letter-spacing: 1px; font-size: 40px; margin: 0% 0% 1% 20%;">
-        <b>Welcome to Professor Dashboard 👋</b></div>
-      <div style="color: darkgreen; font-weight: bold; font-size: 22px; margin: 0% 0% 2% 29%;"><b>[Author - Lokesh
-          Prasanna]</b></div>
-      <div class="dashboard-card" style="background-color: white; box-shadow: 4px 4px 25px 5px gray;">
-        <div class="circle"><i id="icons" style="margin-left: 25px;" class="fa fa-trophy"></i></div>
-        <div class="text"
-          style="font-family: 'aladin'; letter-spacing: 1px; font-size: 35px; font-weight: bolder; color: rgb(5, 44, 42);">
-          Courses</div>
-        <div class="sub-text" *ngFor="let course of courses | async">{{course}} courses available</div>
+      <div class="stat-value">
+        <ng-container *ngFor="let course of courses | async">{{ course }}</ng-container>
       </div>
-      <div class="dashboard-card" style="background-color: white; box-shadow: 4px 4px 25px 5px gray;">
-        <div class="circle"><i id="icons" style="margin-left: 15px;" class="fa fa-graduation-cap"></i></div>
-        <div class="text"
-          style="font-family: 'aladin'; letter-spacing: 1px; font-size: 35px; font-weight: bolder; color: rgb(5, 44, 42);">
-          Leaners</div>
-        <div class="sub-text" *ngFor="let count of enrollmentcount | async">{{count}} enrollments have been <br>made by
-          <b *ngFor="let enrollment of enrollments | async">{{enrollment}}</b> Learners</div>
+      <div class="stat-desc">Active courses available across catalog</div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-header">
+        <span class="stat-label">Total Learners</span>
+        <div class="stat-icon stat-icon-success">
+          <i class="fa fa-users"></i>
+        </div>
       </div>
-      <div class="dashboard-card" style="background-color: white; box-shadow: 4px 4px 25px 5px gray;">
-        <div class="circle"><i id="icons" style="margin-left: 20px;" class="fa fa-list"></i></div>
-        <div class="text"
-          style="font-family: 'aladin'; letter-spacing: 1px; font-size: 35px; font-weight: bolder; color: rgb(5, 44, 42);">
-          Chapters</div>
-        <div class="sub-text" *ngFor="let chapter of chapters | async">{{chapter}} courses are with its <br>detailed
-          chapters</div>
+      <div class="stat-value">
+        <ng-container *ngFor="let count of enrollmentcount | async">{{ count }}</ng-container>
       </div>
-      <div class="dashboard-card" style="background-color: white; box-shadow: 4px 4px 25px 5px gray;">
-        <div class="circle"><i id="icons" style="margin-left: 20px;" class="fa fa-heart"></i></div>
-        <div class="text"
-          style="font-family: 'aladin'; letter-spacing: 1px; font-size: 35px; font-weight: bolder; color: rgb(5, 44, 42);">
-          Favourites</div>
-        <div class="sub-text" *ngFor="let wishlists of wishlist | async">{{wishlists}} courses are loved by <br>most of
-          the Leaners </div>
+      <div class="stat-desc">
+        Enrolled by
+        <strong *ngFor="let enrollment of enrollments | async" style="color: #fff;">{{ enrollment }}</strong>
+        unique learners
       </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-header">
+        <span class="stat-label">Course Chapters</span>
+        <div class="stat-icon stat-icon-warning">
+          <i class="fa fa-book-open"></i>
+        </div>
+      </div>
+      <div class="stat-value">
+        <ng-container *ngFor="let chapter of chapters | async">{{ chapter }}</ng-container>
+      </div>
+      <div class="stat-desc">Curriculum modules with detailed lessons</div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-header">
+        <span class="stat-label">Saved by Learners</span>
+        <div class="stat-icon stat-icon-danger">
+          <i class="fa fa-heart"></i>
+        </div>
+      </div>
+      <div class="stat-value">
+        <ng-container *ngFor="let wishlists of wishlist | async">{{ wishlists }}</ng-container>
+      </div>
+      <div class="stat-desc">Added to student wishlist favorites</div>
+    </div>
+  </div>
+
+  <!-- Quick Action Navigation -->
+  <div class="section-title">Instructor Workspace</div>
+  <div class="quick-actions mb-5">
+    <div class="action-card" routerLink="/addCourse" role="button" tabindex="0">
+      <div class="action-icon" style="background: rgba(99, 102, 241, 0.15); color: var(--accent-indigo);">
+        <i class="fa fa-plus-circle"></i>
+      </div>
+      <div class="action-title">Add Course</div>
+      <div class="action-desc">Publish a new YouTube or website-based course to the platform.</div>
+    </div>
+
+    <div class="action-card" routerLink="/addchapter" role="button" tabindex="0">
+      <div class="action-icon" style="background: rgba(16, 185, 129, 0.15); color: var(--accent-emerald);">
+        <i class="fa fa-book-medical"></i>
+      </div>
+      <div class="action-title">Add Chapters</div>
+      <div class="action-desc">Upload detailed chapter modules and lesson links for your courses.</div>
+    </div>
+
+    <div class="action-card" routerLink="/courselist" role="button" tabindex="0">
+      <div class="action-icon" style="background: rgba(59, 130, 246, 0.15); color: var(--accent-sky);">
+        <i class="fa fa-graduation-cap"></i>
+      </div>
+      <div class="action-title">Browse Courses</div>
+      <div class="action-desc">Inspect all available courses and view student-facing curriculum.</div>
+    </div>
+
+    <div class="action-card" routerLink="/approveprofessor" role="button" tabindex="0">
+      <div class="action-icon" style="background: rgba(245, 158, 11, 0.15); color: var(--accent-amber);">
+        <i class="fa fa-id-card"></i>
+      </div>
+      <div class="action-title">Approval Status</div>
+      <div class="action-desc">View your instructor accreditation and verification credentials.</div>
+    </div>
+
+    <div class="action-card" routerLink="/mycourses" role="button" tabindex="0">
+      <div class="action-icon" style="background: rgba(168, 85, 247, 0.15); color: #c084fc;">
+        <i class="fa fa-user-graduate"></i>
+      </div>
+      <div class="action-title">My Learning</div>
+      <div class="action-desc">Check courses you are enrolled in as a lifelong learner.</div>
+    </div>
+
+    <div class="action-card" routerLink="/mywishlist" role="button" tabindex="0">
+      <div class="action-icon" style="background: rgba(239, 68, 68, 0.15); color: var(--accent-rose);">
+        <i class="fa fa-heart"></i>
+      </div>
+      <div class="action-title">Saved Wishlist</div>
+      <div class="action-desc">Access bookmarked courses you want to review or learn later.</div>
     </div>
   </div>
 </div>
 
-<br><br><br><br>
 <app-footer></app-footer>

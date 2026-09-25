@@ -1,9 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
-import { Professor } from 'src/app/models/professor';
-import { User } from 'src/app/models/user';
 import { LoginService } from 'src/app/services/login.service';
-import * as $ from 'jquery';
+
+type LoginTab = 'user' | 'professor' | 'admin';
 
 @Component({
   selector: 'app-login',
@@ -12,118 +11,108 @@ import * as $ from 'jquery';
 })
 export class LoginComponent implements OnInit {
 
-  user = new User();
-  professor = new Professor();
-  msg = "";
-  adminEmail = "";
-  adminPassword = "";
-  
-  constructor(private _service : LoginService, private _router : Router) { }
+  activeTab: LoginTab = 'user';
 
-  ngOnInit(): void 
-  {
-    $(".admin-login-form").hide();
-    $(".professor-login-form").hide();
-    $("#userbtn").css("border", "0");
-    $("#professorbtn").css("border-bottom", "1.5px solid rgb(6, 50, 53)").css("border-left", "1.5px solid rgb(6, 50, 53)").css("opacity", "0.3");;
-    $("#adminbtn").css("border-bottom", "1.5px solid rgb(6, 50, 53)").css("opacity", "0.3");
+  // User login
+  userEmail = '';
+  userPassword = '';
 
-    $(".userlogin").click(function(){
-      $(".user-login-form").hide();
-      $(".admin-login-form").show();
-    });
+  // Professor login
+  professorEmail = '';
+  professorPassword = '';
 
-    $("#userbtn").click(function(){
-      $(".user-login-form").show();
-      $(".admin-login-form").hide();
-      $(".professor-login-form").hide();
-      $("#userbtn").css("border", "0").css("opacity", "1");
-      $("#adminbtn").css("border", "0").css("border-bottom", "1.5px solid rgb(6, 50, 53)").css("opacity", "1").css("opacity", "0.3");
-      $("#professorbtn").css("border", "0").css("border-bottom", "1.5px solid rgb(6, 50, 53)").css("border-left", "1.5px solid rgb(6, 50, 53)").css("opacity", "1").css("opacity", "0.3");
-    });
+  // Admin login
+  adminEmail = '';
+  adminPassword = '';
 
-    $("#professorbtn").click(function(){
-      $(".user-login-form").hide();
-      $(".admin-login-form").hide();
-      $(".professor-login-form").show();
-      $("#userbtn").css("border", "0").css("border-right", "1.5px solid rgb(6, 50, 53)").css("border-bottom", "1.5px solid rgb(6, 50, 53)").css("opacity", "0.3");
-      $("#adminbtn").css("border", "0").css("border-left", "1.5px solid rgb(6, 50, 53)").css("border-bottom", "1.5px solid rgb(6, 50, 53)").css("opacity", "0.3");
-      $("#professorbtn").css("border", "0").css("opacity", "1");
-    });
+  // UI State
+  msg = '';
+  isLoading = false;
+  showUserPassword = false;
+  showProfPassword = false;
+  showAdminPassword = false;
 
-    $("#adminbtn").click(function(){
-      $(".user-login-form").hide();
-      $(".admin-login-form").show();
-      $(".professor-login-form").hide();
-      $("#userbtn").css("border", "0").css("border-bottom", "1.5px solid rgb(6, 50, 53)").css("opacity", "0.3");
-      $("#adminbtn").css("border", "0").css("opacity", "1");
-      $("#professorbtn").css("border", "0").css("border-right", "1.5px solid rgb(6, 50, 53)").css("border-bottom", "1.5px solid rgb(6, 50, 53)").css("opacity", "0.3");;
-    });
-    
-    $(".adminlogin").click(function(){
-      $(".user-login-form").show();
-      $(".admin-login-form").hide();
-    });
-  }
+  constructor(private _service: LoginService, private _router: Router) { }
 
-  loginUser()
-  {
-      this._service.loginUserFromRemote(this.user).subscribe(
-        (data: any) => {
-          console.log(data);
-          console.log("Response Received");
-          sessionStorage.setItem('loggedUser', this.user.email);
-          sessionStorage.setItem('USER', "user");
-          sessionStorage.setItem('ROLE', "user");
-          sessionStorage.setItem('name', this.user.email);
-          sessionStorage.setItem('gender', "male");
-          this._router.navigate(['/userdashboard']);
-        },
-        (error: { error: any; }) => {
-          console.log(error.error);
-          this.msg="Bad credentials, please enter valid credentials !!!";
-        }
-      )
-  }
-
-  loginProfessor()
-  {
-      this._service.loginProfessorFromRemote(this.professor).subscribe(
-        (data: any) => {
-          console.log(data);
-          console.log("Response Received");
-          sessionStorage.clear();
-          sessionStorage.setItem('loggedUser', this.professor.email);
-          sessionStorage.setItem('USER', "professor");
-          sessionStorage.setItem('ROLE', "professor");
-          sessionStorage.setItem('professorname',this.professor.email);
-          sessionStorage.setItem('gender', "male");
-          this._router.navigate(['/professordashboard']);
-        },
-        (error: { error: any; }) => {
-          console.log(error.error);
-          this.msg="Bad credentials, please enter valid credentials !!!";
-        }
-      )
-  }
-
-  adminLogin()
-  {
-    if(this._service.adminLoginFromRemote(this.adminEmail, this.adminPassword)) 
-    {
-      sessionStorage.setItem('loggedUser', this.adminEmail);
-      sessionStorage.setItem('USER', "admin");
-      sessionStorage.setItem('ROLE', "admin");
-      sessionStorage.setItem('name', "admin");
-      sessionStorage.setItem('gender', "male");
-      this._router.navigate(['/admindashboard']);
-    }
-    else 
-    {
-      console.log("Exception Occured");
-      this.msg = 'Bad admin credentials !!!'
+  ngOnInit(): void {
+    // If already logged in, redirect
+    if (this._service.isUserLoggedIn()) {
+      const role = this._service.userType();
+      if (role === 'admin') this._router.navigate(['/admindashboard']);
+      else if (role === 'professor') this._router.navigate(['/professordashboard']);
+      else if (role === 'user') this._router.navigate(['/userdashboard']);
     }
   }
 
+  setTab(tab: LoginTab): void {
+    this.activeTab = tab;
+    this.msg = '';
+  }
 
+  loginUser(): void {
+    if (!this.userEmail || !this.userPassword) {
+      this.msg = 'Please enter email and password.';
+      return;
+    }
+    this.isLoading = true;
+    this.msg = '';
+    this._service.loginUserFromRemote(this.userEmail, this.userPassword).subscribe(
+      (data: any) => {
+        this.isLoading = false;
+        this._router.navigate(['/userdashboard']);
+      },
+      (error: any) => {
+        this.isLoading = false;
+        this.msg = error.error?.error || 'Invalid credentials. Please try again.';
+      }
+    );
+  }
+
+  loginProfessor(): void {
+    if (!this.professorEmail || !this.professorPassword) {
+      this.msg = 'Please enter email and password.';
+      return;
+    }
+    this.isLoading = true;
+    this.msg = '';
+    this._service.loginProfessorFromRemote(this.professorEmail, this.professorPassword).subscribe(
+      (data: any) => {
+        this.isLoading = false;
+        if (data.status === 'reject') {
+          this.msg = 'Your account has been rejected. Please contact the admin.';
+          this._service.logout();
+          return;
+        }
+        if (data.status === 'pending') {
+          this.msg = 'Your account is pending admin approval. Please check back later.';
+          this._service.logout();
+          return;
+        }
+        this._router.navigate(['/professordashboard']);
+      },
+      (error: any) => {
+        this.isLoading = false;
+        this.msg = error.error?.error || 'Invalid credentials. Please try again.';
+      }
+    );
+  }
+
+  adminLogin(): void {
+    if (!this.adminEmail || !this.adminPassword) {
+      this.msg = 'Please enter admin email and password.';
+      return;
+    }
+    this.isLoading = true;
+    this.msg = '';
+    this._service.loginAdminFromRemote(this.adminEmail, this.adminPassword).subscribe(
+      (data: any) => {
+        this.isLoading = false;
+        this._router.navigate(['/admindashboard']);
+      },
+      (error: any) => {
+        this.isLoading = false;
+        this.msg = error.error?.error || 'Invalid admin credentials.';
+      }
+    );
+  }
 }

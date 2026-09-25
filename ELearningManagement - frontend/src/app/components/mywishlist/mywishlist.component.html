@@ -1,28 +1,93 @@
 <app-header></app-header>
 
-<div *ngIf="currRole === 'user'" class="heading-text" style="color: darkgreen;"><b><i style="color: darkred;" class="fa fa-heart"></i> User WishList</b></div>
-<div *ngIf="currRole === 'professor'" class="heading-text" style="color: darkgreen;"><b><i style="color: darkred;" class="fa fa-heart"></i> Professor WishList</b></div>
-<div class="row">
-    <div  *ngFor="let course of wishlist | async" class="col-4 card" id="bloodCards">
-        <div class="img-block">
-            <div class="circle">
-                <img *ngIf="course.coursetype === 'Youtube'" class="bloodimg" [src]="'assets/img/youtube.png'" width="140" height="140">
-                <img *ngIf="course.coursetype === 'Website'" class="bloodimg" [src]="'assets/img/website.png'" width="140" height="140">
-            </div>
-        </div>
-        <div class="card-block">
-            <div class="text"><b style="color: darkred; font-size: large;">Course :</b> {{course.coursename}}</div>
-            <div class="text"><b style="color: darkred; font-size: large;">Course ID :</b> <small style=" margin-left: 3%; padding: 3px 8px 3px 8px; background-color: rgb(87, 64, 8); border-radius: 10px; font-weight: bold; width: 55%; color: white;">{{course.courseid}}</small></div>
-            <div class="text"><b style="color: darkred; font-size: large;">Instructor :</b> {{course.instructorname}}</div>
-            <div class="text"><b style="color: darkred; font-size: large;">Learners :</b> {{course.enrolledcount}} enrolled already</div>
-            <div class="text"><b style="color: darkred; font-size: large;">Type :</b> {{course.coursetype}} Tutorials</div>
-            <div class="text"><b style="color: darkred; font-size: large;">Level :</b> {{course.skilllevel}}</div>
-            <div class="text"><b style="color: darkred; font-size: large;">Language :</b> {{course.language}}</div>
-            <a *ngIf="course.coursetype === 'Youtube'" (click)="visitCourse(course.coursename)" style="margin-top: 5%; border: none;" id="enrollsuccessbtn" class="btn btn-primary">Visit Course</a>
-            <a *ngIf="course.coursetype === 'Website'" (click)="openURL(course.websiteurl)" style="margin-top: 5%; border: none;" id="enrollsuccessbtn" class="btn btn-primary">Visit Course</a>
-        </div>
+<div class="main-content">
+  <!-- Page Header -->
+  <div class="page-header">
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+      <div>
+        <h1>
+          <i class="fa fa-heart" style="color: var(--accent-rose);"></i>
+          {{ currRole === 'professor' ? 'Professor Wishlist' : (currRole === 'admin' ? 'All Saved Wishlists' : 'My Wishlist') }}
+        </h1>
+        <p>Your saved courses for learning later</p>
+      </div>
+      <a routerLink="/courselist" class="btn btn-outline">
+        <i class="fa fa-search"></i> Explore More Courses
+      </a>
     </div>
   </div>
 
-<br><br><br>
+  <!-- Toast / Alerts -->
+  <div *ngIf="successMsg" class="alert alert-success">
+    <i class="fa fa-check-circle"></i> {{ successMsg }}
+  </div>
+  <div *ngIf="errorMsg" class="alert alert-danger">
+    <i class="fa fa-exclamation-triangle"></i> {{ errorMsg }}
+  </div>
+
+  <!-- Loading State -->
+  <div *ngIf="isLoading" class="loading-state">
+    <div class="spinner"></div>
+    <p>Loading your saved courses...</p>
+  </div>
+
+  <!-- Empty State -->
+  <div *ngIf="!isLoading && wishlist.length === 0" class="empty-state">
+    <div class="empty-icon"><i class="fa fa-heart-broken"></i></div>
+    <h3>No courses in your wishlist</h3>
+    <p>You haven't saved any courses yet. Browse our catalog and click the heart icon to save courses.</p>
+    <a routerLink="/courselist" class="btn btn-primary mt-3">
+      <i class="fa fa-graduation-cap"></i> Browse Courses
+    </a>
+  </div>
+
+  <!-- Wishlist Cards Grid -->
+  <div *ngIf="!isLoading && wishlist.length > 0" class="cards-grid">
+    <div *ngFor="let item of wishlist" class="course-card">
+      <div class="course-card-banner">
+        <div class="course-type-badge" [class.badge-youtube]="item.coursetype === 'Youtube'" [class.badge-website]="item.coursetype === 'Website'">
+          <i [class]="item.coursetype === 'Youtube' ? 'fab fa-youtube' : 'fa fa-globe'"></i>
+          {{ item.coursetype }}
+        </div>
+        <button class="remove-btn" (click)="removeFromWishlist(item)" title="Remove from wishlist">
+          <i class="fa fa-trash-alt"></i>
+        </button>
+      </div>
+
+      <div class="course-card-body">
+        <div class="course-id-tag">ID: #{{ item.courseid }}</div>
+        <h3 class="course-title">{{ item.coursename }}</h3>
+
+        <div class="course-meta">
+          <div class="meta-item">
+            <i class="fa fa-user-tie"></i>
+            <span>{{ item.instructorname }}</span>
+          </div>
+          <div class="meta-item">
+            <i class="fa fa-users"></i>
+            <span>{{ item.enrolledcount || 0 }} enrolled</span>
+          </div>
+          <div class="meta-item">
+            <i class="fa fa-layer-group"></i>
+            <span>{{ item.skilllevel }}</span>
+          </div>
+          <div class="meta-item">
+            <i class="fa fa-language"></i>
+            <span>{{ item.language }}</span>
+          </div>
+        </div>
+
+        <div class="course-card-actions">
+          <button *ngIf="item.coursetype === 'Youtube'" (click)="visitCourse(item.coursename)" class="btn btn-primary w-100">
+            <i class="fa fa-play"></i> Start Learning
+          </button>
+          <button *ngIf="item.coursetype === 'Website'" (click)="openURL(item.websiteurl)" class="btn btn-primary w-100">
+            <i class="fa fa-external-link-alt"></i> Visit Website
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
 <app-footer></app-footer>

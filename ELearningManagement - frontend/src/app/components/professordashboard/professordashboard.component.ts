@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
-import * as $ from 'jquery';
 import { Observable } from 'rxjs';
 import { AdminService } from 'src/app/services/admin.service';
+import { ProfessorService } from 'src/app/services/professor.service';
 
 @Component({
   selector: 'app-professordashboard',
@@ -12,47 +12,37 @@ export class ProfessordashboardComponent implements OnInit {
 
   loggedUser = '';
   currRole = '';
-  courses : Observable<any[]> | undefined;
-  enrollments : Observable<any[]> | undefined;
-  enrollmentcount : Observable<any[]> | undefined;
-  wishlist : Observable<any[]> | undefined;
-  chapters : Observable<any[]> | undefined;
-  
-  constructor(private _service : AdminService) {}
+  courses: Observable<any[]> | undefined;
+  enrollments: Observable<any[]> | undefined;
+  enrollmentcount: Observable<any[]> | undefined;
+  wishlist: Observable<any[]> | undefined;
+  chapters: Observable<any[]> | undefined;
+  instructorStatus = '';
 
-  ngOnInit(): void 
-  {
+  constructor(
+    private _adminService: AdminService,
+    private _professorService: ProfessorService
+  ) {}
 
-    this.loggedUser = JSON.stringify(sessionStorage.getItem('loggedUser')|| '{}');
-    this.loggedUser = this.loggedUser.replace(/"/g, '');
+  ngOnInit(): void {
+    this.loggedUser = sessionStorage.getItem('loggedUser') || '';
+    this.currRole = sessionStorage.getItem('ROLE') || 'professor';
 
-    this.currRole = JSON.stringify(sessionStorage.getItem('ROLE')|| '{}'); 
-    this.currRole = this.currRole.replace(/"/g, '');
+    this.courses = this._adminService.getTotalCourses();
+    this.enrollments = this._adminService.getTotalEnrollments();
+    this.enrollmentcount = this._adminService.getTotalEnrollmentCount();
+    this.wishlist = this._adminService.getTotalWishlist();
+    this.chapters = this._adminService.getTotalChapters();
 
-    $("#btn").click(function(){
-      $(".sidebar").toggleClass("open");
-      menuBtnChange();
-    });
-    
-    $(".bx-search").click(function(){ 
-      $(".sidebar").toggleClass("open");
-      menuBtnChange(); 
-    });
-    
-    function menuBtnChange() {
-     if($(".sidebar").hasClass("open")){
-      $("#btn").removeClass("fa-bars").addClass("fa-ellipsis-v");
-     }else {
-      $("#btn").removeClass("fa-ellipsis-v").addClass("fa-bars");
-     }
+    if (this.loggedUser) {
+      this._professorService.getProfessorListByEmail(this.loggedUser).subscribe(
+        res => {
+          if (res && res.length > 0) {
+            this.instructorStatus = res[0].status || 'pending';
+          }
+        },
+        () => {}
+      );
     }
-
-    this.courses = this._service.getTotalCourses();
-    this.enrollments = this._service.getTotalEnrollments();
-    this.enrollmentcount = this._service.getTotalEnrollmentCount();
-    this.wishlist = this._service.getTotalWishlist();
-    this.chapters = this._service.getTotalChapters();
-
   }
-
 }

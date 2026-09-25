@@ -1,0 +1,33 @@
+version: '3.8'
+
+services:
+  backend:
+    build:
+      context: "./ELearningManagement - backend"
+      dockerfile: Dockerfile
+    container_name: skillforge-backend
+    ports:
+      - "8080:8080"
+    environment:
+      - SPRING_PROFILES_ACTIVE=prod
+      - SERVER_PORT=8080
+    restart: unless-stopped
+    networks:
+      - skillforge-network
+
+  frontend:
+    build:
+      context: "./ELearningManagement - frontend"
+      dockerfile: Dockerfile
+    container_name: skillforge-frontend
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+    networks:
+      - skillforge-network
+
+networks:
+  skillforge-network:
+    driver: bridge

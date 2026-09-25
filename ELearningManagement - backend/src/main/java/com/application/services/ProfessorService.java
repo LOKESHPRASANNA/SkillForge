@@ -71,4 +71,9 @@ public class ProfessorService
 	{
 		return professorRepo.findProfessorListByEmail(email);
 	}
+
+	public void deleteProfessor(String email)
+	{
+		professorRepo.deleteById(email);
+	}
 }

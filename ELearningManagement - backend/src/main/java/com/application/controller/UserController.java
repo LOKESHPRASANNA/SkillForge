@@ -12,11 +12,13 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.CrossOrigin;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.application.model.Chapter;
@@ -33,6 +35,7 @@ import com.application.services.UserService;
 import com.application.services.WishlistService;
 
 @RestController
+@CrossOrigin(origins = "http://localhost:4200")
 public class UserController 
 {
 	@Autowired
@@ -54,7 +57,6 @@ public class UserController
 	private ChapterService chapterService;
 	
 	@GetMapping("/userlist")
-	@CrossOrigin(origins = "http://localhost:4200")
 	public ResponseEntity<List<User>> getUsers() throws Exception
 	{
 		List<User> users = userService.getAllUsers();
@@ -62,7 +64,6 @@ public class UserController
 	}
 	
 	@PostMapping("/enrollnewcourse/{email}/{role}")
-	@CrossOrigin(origins = "http://localhost:4200")
 	public String enrollNewCourse(@RequestBody Enrollment enrollment, @PathVariable String email, @PathVariable String role) throws Exception
 	{
 		String enrolledUserName = "",enrolledUserID = "";
@@ -129,7 +130,6 @@ public class UserController
 	}
 	
 	@GetMapping("/getenrollmentstatus/{coursename}/{email}/{role}")
-	@CrossOrigin(origins = "http://localhost:4200")
 	public ResponseEntity<Set<String>> getEnrollmentStatus(@PathVariable String coursename, @PathVariable String email, @PathVariable String role) throws Exception
 	{
 		List<Enrollment> enrollments = enrollmentService.getAllEnrollments();
@@ -139,12 +139,16 @@ public class UserController
 		if(role.equalsIgnoreCase("user"))
 		{
 		    userObj = userService.fetchUserByEmail(email);
-		    enrolledUser = userObj.getUsername();
+		    if (userObj != null) enrolledUser = userObj.getUsername();
 		}
 		else if(role.equalsIgnoreCase("professor"))
 		{
 		    professorObj = professorService.fetchProfessorByEmail(email);
-		    enrolledUser = professorObj.getProfessorname();
+		    if (professorObj != null) enrolledUser = professorObj.getProfessorname();
+		}
+		else if(role.equalsIgnoreCase("admin"))
+		{
+		    enrolledUser = email;
 		}
 		
 		Set<String> enrollmentStatus = new LinkedHashSet<>();
@@ -164,16 +168,21 @@ public class UserController
 	}
 	
 	@PostMapping("/addtowishlist")
-	@CrossOrigin(origins = "http://localhost:4200")
-	public ResponseEntity<Wishlist> addNewCourse(@RequestBody Wishlist wishlist) throws Exception
+	public ResponseEntity<Wishlist> addToWishlist(@RequestBody Wishlist wishlist) throws Exception
 	{
 		Wishlist wishlistObj = null;
 		wishlistObj = wishlistService.addToWishlist(wishlist);
 		return new ResponseEntity<Wishlist>(wishlistObj, HttpStatus.OK);
 	}
+
+	@DeleteMapping("/removefromwishlist/{coursename}/{email}")
+	public ResponseEntity<String> removeFromWishlist(@PathVariable String coursename, @PathVariable String email) throws Exception
+	{
+		wishlistService.removeFromWishlist(coursename, email);
+		return new ResponseEntity<>("Removed from wishlist", HttpStatus.OK);
+	}
 	
 	@GetMapping("/getwishliststatus/{coursename}/{email}")
-	@CrossOrigin(origins = "http://localhost:4200")
 	public ResponseEntity<Set<String>> getWishlistStatus(@PathVariable String coursename, @PathVariable String email) throws Exception
 	{
 		List<Wishlist> wishlists = wishlistService.getAllLikedCourses();
@@ -194,7 +203,6 @@ public class UserController
 	}
 	
 	@GetMapping("/getallwishlist")
-	@CrossOrigin(origins = "http://localhost:4200")
 	public ResponseEntity<List<Wishlist>> getAllWislist() throws Exception
 	{
 		List<Wishlist> Wishlists = wishlistService.getAllLikedCourses();
@@ -202,7 +210,6 @@ public class UserController
 	}
 	
 	@GetMapping("/getwishlistbyemail/{email}")
-	@CrossOrigin(origins = "http://localhost:4200")
 	public ResponseEntity<List<Wishlist>> getWishlistByEmail(@PathVariable String email) throws Exception
 	{
 		List<Wishlist> Wishlists = wishlistService.fetchByLikeduser(email);
@@ -210,7 +217,6 @@ public class UserController
 	}
 	
 	@GetMapping("/getenrollmentbyemail/{email}/{role}")
-	@CrossOrigin(origins = "http://localhost:4200")
 	public ResponseEntity<List<Enrollment>> getEnrollmentsByEmail(@PathVariable String email, @PathVariable String role) throws Exception
 	{
 		User userObj;
@@ -219,12 +225,16 @@ public class UserController
 		if(role.equalsIgnoreCase("user"))
 		{
 		    userObj = userService.fetchUserByEmail(email);
-		    enrolledUser = userObj.getUsername();
+		    if (userObj != null) enrolledUser = userObj.getUsername();
 		}
 		else if(role.equalsIgnoreCase("professor"))
 		{
 		    professorObj = professorService.fetchProfessorByEmail(email);
-		    enrolledUser = professorObj.getProfessorname();
+		    if (professorObj != null) enrolledUser = professorObj.getProfessorname();
+		}
+		else if(role.equalsIgnoreCase("admin"))
+		{
+		    enrolledUser = email;
 		}
 		
 		List<Enrollment> enrollments = enrollmentService.fetchByEnrolledusername(enrolledUser);
@@ -232,7 +242,6 @@ public class UserController
 	}
 	
 	@GetMapping("/getchapterlistbycoursename/{coursename}")
-	@CrossOrigin(origins = "http://localhost:4200")
 	public ResponseEntity<List<Chapter>> getChapterListByCoursename(@PathVariable String coursename) throws Exception
 	{
 		List<Chapter> chapterLists = chapterService.fetchByCoursename(coursename);
@@ -253,7 +262,6 @@ public class UserController
 	}
 	
 	@GetMapping("/userprofileDetails/{email}")
-	@CrossOrigin(origins = "http://localhost:4200")
 	public ResponseEntity<List<User>> getProfileDetails(@PathVariable String email) throws Exception
 	{
 		List<User> users = userService.fetchProfileByEmail(email);
@@ -261,7 +269,6 @@ public class UserController
 	}
 	
 	@PutMapping("/updateuser")
-	@CrossOrigin(origins = "http://localhost:4200")
 	public ResponseEntity<User> updateUserProfile(@RequestBody User user) throws Exception
 	{
 		User userobj = userService.updateUserProfile(user);
@@ -269,7 +276,6 @@ public class UserController
 	}
 	
 	@GetMapping("/gettotalusers")
-	@CrossOrigin(origins = "http://localhost:4200")
 	public ResponseEntity<List<Integer>> getTotalUsers() throws Exception
 	{
 		List<User> users = userService.getAllUsers();
@@ -279,7 +285,6 @@ public class UserController
 	}
 	
 	@GetMapping("/gettotalenrollmentcount")
-	@CrossOrigin(origins = "http://localhost:4200")
 	public ResponseEntity<List<Integer>> getTotalEnrollmentcount() throws Exception
 	{
 		List<Enrollment> enrollments = enrollmentService.getAllEnrollments();
@@ -305,7 +310,6 @@ public class UserController
 	}
 	
 	@GetMapping("/gettotalenrollments")
-	@CrossOrigin(origins = "http://localhost:4200")
 	public ResponseEntity<List<Integer>> getTotalEnrollments() throws Exception
 	{
 		List<Enrollment> enrollments = enrollmentService.getAllEnrollments();
@@ -315,7 +319,6 @@ public class UserController
 	}
 	
 	@GetMapping("/youtubecourselist")
-	@CrossOrigin(origins = "http://localhost:4200")
 	public ResponseEntity<List<Course>> getYoutubeCourseList() throws Exception
 	{
 		List<Course> courses = courseService.fetchByCoursetype("Youtube");
@@ -323,7 +326,6 @@ public class UserController
 	}
 	
 	@GetMapping("/websitecourselist")
-	@CrossOrigin(origins = "http://localhost:4200")
 	public ResponseEntity<List<Course>> getWebsiteCourseList() throws Exception
 	{
 		List<Course> courses = courseService.fetchByCoursetype("Website");
@@ -331,7 +333,6 @@ public class UserController
 	}
 	
 	@GetMapping("/courselistbyname/{coursename}")
-	@CrossOrigin(origins = "http://localhost:4200")
 	public ResponseEntity<List<Course>> getCourseListByName(@PathVariable String coursename) throws Exception
 	{
 		Course course = courseService.fetchCourseByCoursename(coursename);
@@ -342,9 +343,39 @@ public class UserController
 		}
 		return new ResponseEntity<List<Course>>(courses, HttpStatus.OK);
 	}
+
+	@GetMapping("/searchcourses")
+	public ResponseEntity<List<Course>> searchCourses(@RequestParam(required = false) String keyword,
+	                                                    @RequestParam(required = false) String skilllevel,
+	                                                    @RequestParam(required = false) String language) throws Exception
+	{
+		List<Course> allCourses = courseService.getAllCourses();
+		List<Course> filtered = new ArrayList<>();
+		for (Course c : allCourses)
+		{
+			boolean matches = true;
+			if (keyword != null && !keyword.isEmpty())
+			{
+				matches = matches && (
+					(c.getCoursename() != null && c.getCoursename().toLowerCase().contains(keyword.toLowerCase())) ||
+					(c.getInstructorname() != null && c.getInstructorname().toLowerCase().contains(keyword.toLowerCase())) ||
+					(c.getDescription() != null && c.getDescription().toLowerCase().contains(keyword.toLowerCase()))
+				);
+			}
+			if (skilllevel != null && !skilllevel.isEmpty())
+			{
+				matches = matches && (c.getSkilllevel() != null && c.getSkilllevel().equalsIgnoreCase(skilllevel));
+			}
+			if (language != null && !language.isEmpty())
+			{
+				matches = matches && (c.getLanguage() != null && c.getLanguage().equalsIgnoreCase(language));
+			}
+			if (matches) filtered.add(c);
+		}
+		return new ResponseEntity<List<Course>>(filtered, HttpStatus.OK);
+	}
 	
 	@GetMapping("/gettotalwishlist")
-	@CrossOrigin(origins = "http://localhost:4200")
 	public ResponseEntity<List<Integer>> getTotalWishlistCount() throws Exception
 	{
 		List<Wishlist> wishlist = wishlistService.getAllLikedCourses();
@@ -354,7 +385,6 @@ public class UserController
 	}
 	
 	@GetMapping("/gettotalchapters")
-	@CrossOrigin(origins = "http://localhost:4200")
 	public ResponseEntity<List<Integer>> getTotalChaptersCount() throws Exception
 	{
 		List<Chapter> chapters = chapterService.getAllChapters();
@@ -362,5 +392,5 @@ public class UserController
 		count.add(chapters.size());
 		return new ResponseEntity<List<Integer>>(count, HttpStatus.OK);
 	}
-	
+
 }

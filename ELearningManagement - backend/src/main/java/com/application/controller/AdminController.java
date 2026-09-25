@@ -17,10 +17,11 @@ import com.application.services.UserService;
 
 /**
  * Admin Controller
- * Handles admin-related requests for dashboard and management
+ * Handles admin-related requests for dashboard and management.
  * Author: Lokesh Prasanna M
  */
 @RestController
+@CrossOrigin(origins = "http://localhost:4200")
 public class AdminController {
 	
 	@Autowired
@@ -30,17 +31,14 @@ public class AdminController {
 	private CourseService courseService;
 	
 	@GetMapping("/allusers")
-	@CrossOrigin(origins = "http://localhost:4200")
 	public ResponseEntity<List<User>> getAllUsers() throws Exception {
 		List<User> users = userService.getAllUsers();
 		return new ResponseEntity<List<User>>(users, HttpStatus.OK);
 	}
 	
 	@GetMapping("/allcourses")
-	@CrossOrigin(origins = "http://localhost:4200")
 	public ResponseEntity<List<Course>> getAllCourses() throws Exception {
 		List<Course> courses = courseService.getAllCourses();
 		return new ResponseEntity<List<Course>>(courses, HttpStatus.OK);
 	}
-	
 }

@@ -1,32 +1,80 @@
 <app-header></app-header>
 
-<div class="heading-text" style="color: darkgreen;"><b><i class="fa fa-graduation-cap"></i> My Learning</b></div>
-<div id="youtubecoursecard" style="margin-left: 10%; margin-right: 10%; margin-top: 2%;">
-  <owl-carousel-o  [options]="owlOptions" (dragging)="owlDragging($event)">
-    <ng-container>
-      <ng-container *ngFor="let data of myenrollments | async">
-        <ng-template  carouselSlide class="card" style="width: 25rem;">
-            <div class="card-body" id="youtubecard" style="box-shadow: 2px 2px 15px 8px rgb(147, 158, 147); margin-right: 5%; margin-top: 5%; margin-bottom: 10%; width: 300px; background-color: white;">
-            <img *ngIf="data.coursetype === 'Youtube'" [src]="'assets/img/livebg.png'" width="70" height="240">
-            <img *ngIf="data.coursetype === 'Website'" [src]="'assets/img/websitebg.png'" width="70" height="240">
-            <hr>
-            <h4 class="card-title text-center" style="margin-bottom: 4%;"><b>{{data.coursename}}</b></h4>
-            <h6 class="text-center" style="margin-left: auto; margin-right: auto; padding: 5px 10px 5px 10px; background-color: darkgoldenrod; border-radius: 5px; font-weight: bold; width: 55%; color: white;">{{data.courseid}}</h6>
-            <div><b style="color: darkred; font-size: large; margin-bottom: 1%;">Date: </b><b>{{data.enrolleddate}}</b></div>
-            <div><b style="color: darkred; font-size: large; margin-bottom: 1%;">Your ID: </b><b style="margin-left: 3%; padding: 3px 8px 3px 8px; background-color: darkslateblue; border-radius: 5px; font-weight: bold; width: 55%; color: white;">{{data.enrolleduserid}}</b></div>
-            <div><b style="color: darkred; font-size: large; margin-bottom: 1%;">Instructor: </b><b>{{data.instructorname}}</b></div>
-            <div><b style="color: darkred; font-size: large; margin-bottom: 1%;">Learners: </b><b>{{data.enrolledcount}} enrolled previously</b></div>
-            <div><b style="color: darkred; font-size: large; margin-bottom: 1%;">Type: </b><b>{{data.coursetype}}</b></div>
-            <div><b style="color: darkred; font-size: large; margin-bottom: 1%;">Level: </b><b>{{data.skilllevel}}</b></div>
-            <div><b style="color: darkred; font-size: large; margin-bottom: 1%;">Language: </b><b>{{data.language}}</b></div>
-            <p class="card-text"><br><b style="color: darkblue; font-size: large; margin-bottom: 1%;">{{data.description}}</b></p>
-            <a (click)="visitCourse(data.coursename)" style="margin-left: auto; margin-right: auto; border: none;" class="btn btn-primary">Visit Course</a>
-          </div>
-        </ng-template>
-      </ng-container>
-    </ng-container>
-  </owl-carousel-o>
+<div class="main-content">
+  <!-- Page Header -->
+  <div class="page-header">
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+      <div>
+        <h1><i class="fa fa-graduation-cap" style="color: var(--accent-indigo);"></i> My Learning</h1>
+        <p>Your active enrolled courses, track your progress, and continue learning</p>
+      </div>
+      <a routerLink="/courselist" class="btn btn-outline">
+        <i class="fa fa-compass"></i> Discover More Courses
+      </a>
+    </div>
   </div>
 
-<br><br>
+  <!-- Loading State -->
+  <div *ngIf="isLoading" class="loading-state">
+    <div class="spinner"></div>
+    <p>Loading your enrolled courses...</p>
+  </div>
+
+  <!-- Empty State -->
+  <div *ngIf="!isLoading && enrollments.length === 0" class="empty-state">
+    <div class="empty-icon"><i class="fa fa-book-reader"></i></div>
+    <h3>No Enrolled Courses Yet</h3>
+    <p>You haven't enrolled in any courses yet. Explore our wide range of video courses and interactive tutorials.</p>
+    <a routerLink="/courselist" class="btn btn-primary mt-3">
+      <i class="fa fa-search"></i> Browse Courses Catalog
+    </a>
+  </div>
+
+  <!-- Enrolled Courses Grid -->
+  <div *ngIf="!isLoading && enrollments.length > 0" class="enrolled-grid">
+    <div *ngFor="let item of enrollments" class="enrolled-card">
+      <div class="enrolled-card-header">
+        <div class="type-pill" [class.type-yt]="item.coursetype === 'Youtube'" [class.type-web]="item.coursetype === 'Website'">
+          <i [class]="item.coursetype === 'Youtube' ? 'fab fa-youtube' : 'fa fa-globe'"></i>
+          {{ item.coursetype }}
+        </div>
+        <span class="enrolled-badge"><i class="fa fa-check-circle"></i> Enrolled</span>
+      </div>
+
+      <div class="enrolled-card-body">
+        <div class="course-code">ID: #{{ item.courseid }} &bull; {{ item.language }}</div>
+        <h3 class="course-name">{{ item.coursename }}</h3>
+
+        <div class="instructor-tag">
+          <i class="fa fa-user-tie"></i>
+          <span>{{ item.instructorname }}</span>
+        </div>
+
+        <p class="course-brief">{{ item.description }}</p>
+
+        <div class="enrolled-meta-list">
+          <div class="meta-row">
+            <span class="label"><i class="fa fa-calendar-alt"></i> Enrolled Date:</span>
+            <span class="val">{{ item.enrolleddate || 'Recently' }}</span>
+          </div>
+          <div class="meta-row">
+            <span class="label"><i class="fa fa-layer-group"></i> Skill Level:</span>
+            <span class="val">{{ item.skilllevel }}</span>
+          </div>
+          <div class="meta-row" *ngIf="item.enrolleduserid">
+            <span class="label"><i class="fa fa-id-badge"></i> Student ID:</span>
+            <span class="val user-id-badge">{{ item.enrolleduserid }}</span>
+          </div>
+        </div>
+
+        <div class="enrolled-actions">
+          <button (click)="visitCourse(item)" class="btn btn-primary w-100">
+            <i class="fa fa-play"></i> Continue Learning
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
 <app-footer></app-footer>

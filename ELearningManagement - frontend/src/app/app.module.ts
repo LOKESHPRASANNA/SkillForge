@@ -1,6 +1,7 @@
 import { NgModule } from '@angular/core';
-import { HttpClient, HttpClientModule } from '@angular/common/http';
+import { HttpClient, HttpClientModule, HTTP_INTERCEPTORS } from '@angular/common/http';
 import { BrowserModule } from '@angular/platform-browser';
+import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
@@ -21,7 +22,6 @@ import { AddcourseComponent } from './components/addcourse/addcourse.component';
 import { UserlistComponent } from './components/userlist/userlist.component';
 import { ProfessorlistComponent } from './components/professorlist/professorlist.component';
 import { CourselistComponent } from './components/courselist/courselist.component';
-import { MDBBootstrapModule } from 'angular-bootstrap-md';
 import { CarouselModule } from 'ngx-owl-carousel-o';
 import { YouTubePlayerModule } from '@angular/youtube-player';
 import { FullcourseComponent } from './components/fullcourse/fullcourse.component';
@@ -29,6 +29,7 @@ import { AddchapterComponent } from './components/addchapter/addchapter.componen
 import { MycoursesComponent } from './components/mycourses/mycourses.component';
 import { MywishlistComponent } from './components/mywishlist/mywishlist.component';
 import { WelcomepageComponent } from './components/welcomepage/welcomepage.component';
+import { AuthInterceptor } from './interceptors/auth.interceptor';
 
 @NgModule({
   declarations: [
@@ -57,15 +58,17 @@ import { WelcomepageComponent } from './components/welcomepage/welcomepage.compo
   ],
   imports: [
     BrowserModule,
+    BrowserAnimationsModule,
     FormsModule,
     ReactiveFormsModule,
     HttpClientModule,
     AppRoutingModule,
     CarouselModule,
-    YouTubePlayerModule,
-    MDBBootstrapModule.forRoot()
+    YouTubePlayerModule
   ],
-  providers: [],
-  bootstrap: [AppComponent, RegistrationComponent]
+  providers: [
+    { provide: HTTP_INTERCEPTORS, useClass: AuthInterceptor, multi: true }
+  ],
+  bootstrap: [AppComponent]
 })
 export class AppModule { }

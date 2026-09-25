@@ -1,97 +1,199 @@
 <app-header></app-header>
 
-<div class="row" id="profilecard">
-    <div *ngFor="let user of profileDetails | async" id="bloodCards">
-        <a><img *ngIf="user.gender === 'Male' || user.gender === 'male'" class="bloodimg" [src]="'assets/img/maleuser.png'" width="140" height="140"></a>
-        <a><img *ngIf="user.gender === 'Female' || user.gender === 'female'" class="bloodimg" [src]="'assets/img/femaleuser.png'" width="140" height="140"></a>
-        <div class="card-block">
-            <div class="text"><b class="element" style="margin-left: 6%;"> {{user.username}}</b> </div>
-            <div class="text"><small style="font-size: smaller; margin-left: 6%; padding: 3px 8px 3px 8px; background-color: rgb(87, 64, 8); border-radius: 10px; font-weight: bold; width: 55%; color: white;">{{user.userid}}</small> </div>
-            <div class="text"><b class="element" style="margin-left: 6%;"> {{user.mobile}}</b> </div>
-            <div class="text"><b class="element" style="margin-left: 6%;"> {{user.gender}}</b> </div>
-            <div class="text"><b class="element" style="margin-left: 6%;"> {{user.profession}}</b> </div>
-            <div class="text"><b class="element" style="margin-left: 6%;"> {{user.email}}</b> </div>
-            <div class="btndiv" style="align-items: center;"><button class="editbtn" (click)="editProfile()"><i class="fa fa-edit"></i> edit</button></div>
-            <small id="message" *ngIf="temp === true" style="text-align: center; margin-top: 3%; color: green;"><b>Profile Updated Successfully !!!</b></small> 
-          </div>
-    </div>
-</div>
-  
-<div class="container register" id="profileform">
-    <div class="row">
-        <div class="col-md-9 register-right">
-            <div class="tab-content" id="myTabContent">
-                <div class="tab-pane fade show active" id="home" role="tabpanel" aria-labelledby="home-tab">
-                    <h3 class="textual">Update User Profile</h3>
-                    <small *ngIf="temp === false" style="font-weight: bold; margin-left: 25%; text-align: center; color: darkgreen;"><b>Dear {{loggedUser}}, update your profile here</b></small>
-                    <small *ngIf="temp === true" style="text-align: center; color: green;"><b>Profile Updated Successfully !!!</b></small>  
-                    <form #Updateform="ngForm" style="margin-top: -15%;" (ngSubmit)="updateUserProfile()">
-                        <div class="row register-form">
-                            <div class="col-md-6">
-                                <div class="form-group">
-                                    <input type="text" class="form-control" placeholder="user name *" name="username" [(ngModel)]="user.username" required 
-                                    #username="ngModel"
-                                    [class.is-invalid]="username.invalid && username.touched">
-                                    <small class="text-danger" [class.d-none]="username.valid || username.untouched"><b>required field</b></small>
-                                </div>
-                                <div class="form-group">
-                                    <input type="text" class="form-control" placeholder="gender *" name="usergender" [(ngModel)]="user.gender" required 
-                                    #usergender="ngModel"
-                                    [class.is-invalid]="usergender.invalid && usergender.touched">
-                                    <small class="text-danger" [class.d-none]="usergender.valid || usergender.untouched"><b>required field</b></small>
-                                </div>
-                                <div class="form-group">
-                                    <input type="text" class="form-control" placeholder="your profession *" name="userprofession" [(ngModel)]="user.profession" required 
-                                    #userprofession="ngModel"
-                                    [class.is-invalid]="userprofession.invalid && userprofession.touched">
-                                    <small class="text-danger" [class.d-none]="userprofession.valid || userprofession.untouched"><b>required field</b></small>
-                                </div>
-                                <div class="form-group">
-                                    <input type="password" class="form-control" placeholder="Password *" name="pwd" [(ngModel)]="user.password" required 
-                                    #userpassword="ngModel"
-                                    [class.is-invalid]="userpassword.invalid && userpassword.touched">
-                                    <div *ngIf="userpassword.errors && userpassword.invalid && userpassword.touched">
-                                      <small class="text-danger" *ngIf="userpassword.errors.required"><b>required field</b></small>
-                                    </div>
-                                    <small style="color: gray; font-size: 10px;">atleast one uppercase, numeric digit, lowercase, special character, length of 6-20</small>
-                                </div>
-                            </div>
-                            <div class="col-md-6">
-                                <div class="form-group">
-                                    <input type="email" class="form-control" placeholder="email address *" name="useremail" [(ngModel)]="user.email" required pattern="^[a-zA-Z0-9+_.-]+@[a-zA-Z0-9.-]+$"
-                                    #useremail="ngModel"
-                                    [class.is-invalid]="useremail.invalid && useremail.touched">
-                                    <div *ngIf="useremail.errors && (useremail.invalid && useremail.touched)">
-                                        <small class="text-danger" *ngIf="useremail.errors.required"><b>required field</b></small>
-                                        <small class="text-danger" *ngIf="useremail.errors.pattern"><b>Invalid email Id</b></small>
-                                      </div>
-                                </div>
-                                <div class="form-group">
-                                    <input type="tel" maxlength="10" minlength="10" class="form-control" placeholder="mobile *" name="usermobile" [(ngModel)]="user.mobile" required 
-                                    #usermobile="ngModel"
-                                    [class.is-invalid]="usermobile.invalid && usermobile.touched">
-                                    <small class="text-danger" [class.d-none]="usermobile.valid || usermobile.untouched"><b>required field</b></small>
-                                </div>
-                                <div class="form-group">
-                                    <input type="text" class="form-control" placeholder="address *" name="useraddress" [(ngModel)]="user.address" required 
-                                    #useraddress="ngModel"
-                                    [class.is-invalid]="useraddress.invalid && useraddress.touched">
-                                    <small class="text-danger" [class.d-none]="useraddress.valid || useraddress.untouched"><b>required field</b></small>
-                                </div>
-                                <div class="form-group">
-                                    <input type="password" class="form-control"  placeholder="Confirm Password *" name="ConfirmPassword" (ngModel)="user.password" required 
-                                    #userconfirmPassword="ngModel"
-                                    [class.is-invalid]="userconfirmPassword.invalid && userconfirmPassword.touched">
-                                    <small class="text-danger" [class.d-none]="(userconfirmPassword.value == userpassword.value) || userconfirmPassword.untouched"><b>password not matched</b></small>
-                                </div>
-                            </div>
-                        </div>
-                        <button [disabled]="Updateform.form.invalid" type="submit" class="btn registerbtn">Update</button>
-                </form>
-                </div>
-            </div>
+<div class="main-content">
+  <!-- Feedback Alert -->
+  <div *ngIf="msg" class="alert" [class.alert-success]="msgType === 'success'" [class.alert-danger]="msgType === 'error'">
+    <i class="fa" [class.fa-check-circle]="msgType === 'success'" [class.fa-exclamation-circle]="msgType === 'error'"></i>
+    <span>{{ msg }}</span>
+  </div>
+
+  <!-- Loading State -->
+  <div *ngIf="isLoading" class="loading-state">
+    <div class="spinner"></div>
+    <p>Loading student profile...</p>
+  </div>
+
+  <!-- Profile Card Container -->
+  <div *ngIf="!isLoading" class="profile-container-card">
+    <!-- View Mode -->
+    <div *ngIf="!isEditing" class="profile-view-mode">
+      <div class="profile-banner">
+        <button class="btn btn-outline-light btn-sm edit-profile-trigger" (click)="toggleEdit()">
+          <i class="fa fa-user-edit"></i> Edit Profile
+        </button>
+      </div>
+
+      <div class="profile-header-section">
+        <div class="profile-avatar">
+          <i class="fa fa-user-graduate"></i>
         </div>
+        <div class="profile-title-block">
+          <h2>{{ user.username }}</h2>
+          <div class="profile-subtitle">
+            <span>{{ user.profession || 'SkillForge Student' }}</span>
+          </div>
+          <div class="profile-inst"><i class="fa fa-map-marker-alt"></i> {{ user.address || 'Location Not Specified' }}</div>
+        </div>
+      </div>
+
+      <div class="profile-details-grid">
+        <div class="profile-item">
+          <label>Email Address</label>
+          <div class="val">{{ user.email }}</div>
+        </div>
+        <div class="profile-item">
+          <label>Mobile Number</label>
+          <div class="val">{{ user.mobile }}</div>
+        </div>
+        <div class="profile-item">
+          <label>Gender</label>
+          <div class="val">{{ user.gender }}</div>
+        </div>
+        <div class="profile-item">
+          <label>Profession</label>
+          <div class="val">{{ user.profession }}</div>
+        </div>
+        <div class="profile-item">
+          <label>Address / City</label>
+          <div class="val">{{ user.address }}</div>
+        </div>
+        <div class="profile-item">
+          <label>Student ID</label>
+          <div class="val font-mono">#{{ user.userid }}</div>
+        </div>
+      </div>
     </div>
+
+    <!-- Edit Mode -->
+    <div *ngIf="isEditing" class="profile-edit-mode">
+      <div class="form-header">
+        <div class="header-icon">
+          <i class="fa fa-user-cog"></i>
+        </div>
+        <div>
+          <h2>Update Student Profile</h2>
+          <p>Modify your contact information, location, and account credentials</p>
+        </div>
+      </div>
+
+      <form #updateForm="ngForm" (ngSubmit)="updateProfile()">
+        <div class="form-grid">
+          <!-- Name -->
+          <div class="form-group">
+            <label class="form-label">Full Name <span class="required">*</span></label>
+            <input
+              type="text"
+              class="form-control"
+              name="username"
+              [(ngModel)]="user.username"
+              required>
+          </div>
+
+          <!-- Email (Readonly) -->
+          <div class="form-group">
+            <label class="form-label">Email Address <span class="required">*</span></label>
+            <input
+              type="email"
+              class="form-control"
+              name="useremail"
+              [(ngModel)]="user.email"
+              required
+              readonly>
+            <small class="field-hint">Email address is your primary login identifier</small>
+          </div>
+
+          <!-- Gender -->
+          <div class="form-group">
+            <label class="form-label">Gender <span class="required">*</span></label>
+            <select class="form-control" name="usergender" [(ngModel)]="user.gender" required>
+              <option value="Male">Male</option>
+              <option value="Female">Female</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+
+          <!-- Mobile -->
+          <div class="form-group">
+            <label class="form-label">Mobile Number <span class="required">*</span></label>
+            <input
+              type="tel"
+              maxlength="10"
+              minlength="10"
+              class="form-control"
+              name="usermobile"
+              [(ngModel)]="user.mobile"
+              required>
+          </div>
+
+          <!-- Profession -->
+          <div class="form-group">
+            <label class="form-label">Profession / Role <span class="required">*</span></label>
+            <input
+              type="text"
+              class="form-control"
+              name="userprofession"
+              [(ngModel)]="user.profession"
+              required>
+          </div>
+
+          <!-- Address -->
+          <div class="form-group">
+            <label class="form-label">Address / Location <span class="required">*</span></label>
+            <input
+              type="text"
+              class="form-control"
+              name="useraddress"
+              [(ngModel)]="user.address"
+              required>
+          </div>
+
+          <!-- Password -->
+          <div class="form-group">
+            <label class="form-label">Update Password</label>
+            <div class="input-icon-wrap">
+              <input
+                [type]="showPassword ? 'text' : 'password'"
+                class="form-control"
+                name="pwd"
+                [(ngModel)]="user.password"
+                required
+                minlength="6">
+              <button type="button" class="pwd-toggle-btn" (click)="togglePassword()">
+                <i class="fa" [class.fa-eye]="!showPassword" [class.fa-eye-slash]="showPassword"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Confirm Password -->
+          <div class="form-group">
+            <label class="form-label">Confirm Password</label>
+            <input
+              [type]="showPassword ? 'text' : 'password'"
+              class="form-control"
+              name="confirmPwd"
+              [(ngModel)]="confirmPassword"
+              required>
+            <small class="error-msg" *ngIf="confirmPassword && confirmPassword !== user.password">
+              Passwords do not match
+            </small>
+          </div>
+        </div>
+
+        <div class="form-footer">
+          <button type="button" class="btn btn-outline" (click)="toggleEdit()">Cancel</button>
+          <button
+            type="submit"
+            class="btn btn-primary"
+            [disabled]="updateForm.form.invalid || (confirmPassword !== user.password) || isSaving"
+            id="btn-update-user-profile">
+            <i *ngIf="!isSaving" class="fa fa-save"></i>
+            <span *ngIf="isSaving" class="spinner-sm"></span>
+            <span>{{ isSaving ? 'Saving Changes...' : 'Save Profile Changes' }}</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
 </div>
 
 <app-footer></app-footer>

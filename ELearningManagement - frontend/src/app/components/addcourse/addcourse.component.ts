@@ -2,7 +2,6 @@ import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { Course } from 'src/app/models/course';
 import { ProfessorService } from 'src/app/services/professor.service';
-import * as $ from 'jquery';
 
 @Component({
   selector: 'app-addcourse',
@@ -12,44 +11,48 @@ import * as $ from 'jquery';
 export class AddcourseComponent implements OnInit {
 
   course = new Course();
-  msg = ' ';
+  msg = '';
+  isLoading = false;
 
-  constructor(private _professorService : ProfessorService, private _router : Router) { }
+  constructor(
+    private _professorService: ProfessorService,
+    private _router: Router
+  ) { }
 
-  ngOnInit(): void 
-  {
-    $("#websitelink, #youtubelink").css("display","none");
-    $("#websitelink").hide();
-    
-    $("select").on('change', function() {
-      $(this).find("option:selected").each(function() {
-          var option = $(this).attr("value");
-          if(option === "Website") {
-            $("#websitelink").css("display","block");
-            $("#youtubelink").css("display","none");
-          } 
-          else if(option === "Youtube")
-          {
-            $("#youtubelink").css("display","block");
-            $("#websitelink").css("display","none");
+  ngOnInit(): void {
+    this.course.coursetype = 'Youtube';
+    this.course.skilllevel = 'Basic';
+    this.course.language = 'English';
+    this.course.enrolleddate = new Date().toISOString().split('T')[0];
+
+    const loggedUser = sessionStorage.getItem('loggedUser');
+    const role = sessionStorage.getItem('ROLE');
+    if (role === 'professor' && loggedUser) {
+      this._professorService.getProfessorListByEmail(loggedUser).subscribe(
+        data => {
+          if (data && data.length > 0) {
+            this.course.instructorname = data[0].professorname || '';
+            this.course.instructorinstitution = data[0].institutionname || '';
           }
-      });
-    }).change();
+        },
+        () => {}
+      );
+    }
   }
 
-  addCourse()
-  {
+  addCourse(): void {
+    this.isLoading = true;
+    this.msg = '';
+
     this._professorService.addCourse(this.course).subscribe(
-      data => {
-        console.log("Course added Successfully !!!");
-        this._router.navigate(['/addchapter']);
+      () => {
+        this.isLoading = false;
+        this._router.navigate(['/addchapter'], { queryParams: { courseName: this.course.coursename } });
       },
       error => {
-        console.log("Process Failed");
-        console.log(error.error);
-        this.msg = "Course with "+this.course.coursename+" already exists !!!";
+        this.isLoading = false;
+        this.msg = error.error?.message || `A course with name "${this.course.coursename}" already exists!`;
       }
-    )
+    );
   }
-
 }

@@ -1,124 +1,191 @@
 <app-header></app-header>
 
-<div class="panel panel-primary" id="professorapproval">
-  <div class="panel-heading">
-    <h2 *ngIf="currRole === 'professor' || currRole === 'PROFESSOR'"
-      style="text-align: center; font-family: 'Oswald', sans-serif;color: maroon; margin-top: 3%; margin-bottom: 4%;">
-      Your Approval Status
-      <div *ngFor="let professor of approval | async" style="margin-top: 1%;">
-        <div *ngIf="professor.status === 'accept'">
-          <h2><small style="color: green;">(Verified & Accepted) ID : <small
-                class="date-cover">{{professor.professorid}}</small></small></h2>
+<div class="main-content">
+  <!-- Toast Message -->
+  <div *ngIf="message" class="alert" [class.alert-success]="messageType === 'success'" [class.alert-danger]="messageType === 'error'">
+    <i class="fa" [class.fa-check-circle]="messageType === 'success'" [class.fa-exclamation-circle]="messageType === 'error'"></i>
+    <span>{{ message }}</span>
+  </div>
+
+  <!-- Loading State -->
+  <div *ngIf="isLoading" class="loading-state">
+    <div class="spinner"></div>
+    <p>Loading verification records...</p>
+  </div>
+
+  <!-- ==================== ADMIN VIEW: APPROVE / REJECT PROFESSORS ==================== -->
+  <div *ngIf="!isLoading && isAdmin" class="approval-container">
+    <div class="page-header">
+      <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+        <div>
+          <h1><i class="fa fa-user-check" style="color: var(--accent-indigo);"></i> Instructor Verification Portal</h1>
+          <p>Review and verify instructor credentials to grant course publishing privileges</p>
         </div>
-        <div *ngIf="professor.status === 'false'">
-          <h2><small style="color: rgb(161, 106, 34);">(Not yet Verified)</small></h2>
-        </div>
-        <div *ngIf="professor.status === 'reject'">
-          <h2><small style="color: rgb(184, 36, 36);">(Verified & Rejected)</small></h2>
+        <div class="stats-pill">
+          <span>Total Applicants: <strong>{{ professors.length }}</strong></span>
         </div>
       </div>
-    </h2>
+    </div>
+
+    <div class="table-card">
+      <div class="table-responsive">
+        <table class="modern-table">
+          <thead>
+            <tr>
+              <th>Instructor</th>
+              <th>Email</th>
+              <th>Degree</th>
+              <th>Experience</th>
+              <th>Institution</th>
+              <th>Department</th>
+              <th>Mobile</th>
+              <th>Current Status</th>
+              <th style="text-align: right;">Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let professor of professors">
+              <td>
+                <div class="user-cell">
+                  <div class="avatar-sm">
+                    <i class="fa fa-user-tie"></i>
+                  </div>
+                  <span class="user-name">{{ professor.professorname }}</span>
+                </div>
+              </td>
+              <td>{{ professor.email }}</td>
+              <td><span class="badge badge-outline">{{ professor.degreecompleted }}</span></td>
+              <td>{{ professor.experience }} yrs</td>
+              <td>{{ professor.institutionname }}</td>
+              <td>{{ professor.department }}</td>
+              <td>{{ professor.mobile }}</td>
+              <td>
+                <span class="badge"
+                  [class.badge-success]="professor.status === 'accept'"
+                  [class.badge-warning]="professor.status === 'false' || !professor.status"
+                  [class.badge-danger]="professor.status === 'reject'">
+                  {{ professor.status === 'accept' ? 'Verified' : (professor.status === 'reject' ? 'Rejected' : 'Pending') }}
+                </span>
+              </td>
+              <td style="text-align: right;">
+                <div class="action-buttons" *ngIf="professor.status === 'false' || !professor.status">
+                  <button
+                    class="btn btn-sm btn-success"
+                    (click)="acceptRequest(professor)"
+                    [disabled]="actionInProgress[professor.email]">
+                    <i class="fa fa-check"></i> Approve
+                  </button>
+                  <button
+                    class="btn btn-sm btn-danger"
+                    (click)="rejectRequest(professor)"
+                    [disabled]="actionInProgress[professor.email]">
+                    <i class="fa fa-times"></i> Reject
+                  </button>
+                </div>
+                <div *ngIf="professor.status === 'accept'">
+                  <button
+                    class="btn btn-sm btn-outline-danger"
+                    (click)="rejectRequest(professor)"
+                    [disabled]="actionInProgress[professor.email]"
+                    title="Revoke Approval">
+                    <i class="fa fa-ban"></i> Revoke
+                  </button>
+                </div>
+                <div *ngIf="professor.status === 'reject'">
+                  <button
+                    class="btn btn-sm btn-outline-success"
+                    (click)="acceptRequest(professor)"
+                    [disabled]="actionInProgress[professor.email]"
+                    title="Re-approve">
+                    <i class="fa fa-redo"></i> Approve
+                  </button>
+                </div>
+              </td>
+            </tr>
+            <tr *ngIf="professors.length === 0">
+              <td colspan="9" class="text-center py-4 text-muted">
+                No instructor registration requests found.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
   </div>
-  <div class="panel-body">
-    <table cass="table table-bordered">
-      <thead class="headercolor">
-        <tr>
-          <th>Idendity</th>
-          <th>Name</th>
-          <th>Email</th>
-          <th>Degree</th>
-          <th>Experience</th>
-          <th>Instituion</th>
-          <th>Department</th>
-          <th>mobile</th>
-          <th>Status</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr *ngFor="let professor of approval | async">
-          <td><img *ngIf="professor.gender === 'Male' || professor.gender === 'male'" class="bloodimg"
-              [src]="'assets/img/maleprofessor.png'" width="80" height="80">
-            <img *ngIf="professor.gender === 'Female' || professor.gender === 'female'" class="bloodimg"
-              [src]="'assets/img/femaleprofessor.png'" width="80" height="80">
-          </td>
-          <td>{{professor.professorname}}</td>
-          <td>{{professor.email}}</td>
-          <td>{{professor.degreecompleted}}</td>
-          <td>{{professor.experience}} years</td>
-          <td>{{professor.institutionname}} </td>
-          <td>{{professor.department}}</td>
-          <td>{{professor.mobile}}</td>
-          <td>
-            <div *ngIf="currRole === 'professor' || currRole === 'PROFESSOR' && professor.email === loggedUser">
-              <div *ngIf="professor.status === 'accept'" class="accepted">Accepted</div>
-              <div *ngIf="professor.status === 'false'" class="pending">Pending</div>
-              <div *ngIf="professor.status === 'reject'" class="rejected">Rejected</div>
-            </div>
-          </td>
-        </tr>
-      </tbody>
-    </table>
+
+  <!-- ==================== PROFESSOR VIEW: OWN APPROVAL STATUS ==================== -->
+  <div *ngIf="!isLoading && isProfessor" class="approval-container">
+    <div class="page-header text-center">
+      <h1><i class="fa fa-id-card" style="color: var(--accent-indigo);"></i> Instructor Verification Status</h1>
+      <p>Status of your instructor profile verification on SkillForge</p>
+    </div>
+
+    <!-- Status Banner -->
+    <div class="status-banner"
+      [class.status-approved]="myStatus?.status === 'accept'"
+      [class.status-pending]="myStatus?.status === 'false' || !myStatus?.status"
+      [class.status-rejected]="myStatus?.status === 'reject'">
+      <div class="status-icon">
+        <i class="fa"
+          [class.fa-check-circle]="myStatus?.status === 'accept'"
+          [class.fa-clock]="myStatus?.status === 'false' || !myStatus?.status"
+          [class.fa-times-circle]="myStatus?.status === 'reject'"></i>
+      </div>
+      <div class="status-info">
+        <h3>
+          {{ myStatus?.status === 'accept' ? 'Account Verified & Approved!' : (myStatus?.status === 'reject' ? 'Application Rejected' : 'Verification Under Review') }}
+        </h3>
+        <p *ngIf="myStatus?.status === 'accept'">
+          Congratulations! Your profile is verified. You now have full access to publish courses, create chapters, and manage enrolled learners.
+        </p>
+        <p *ngIf="myStatus?.status === 'false' || !myStatus?.status">
+          Your instructor registration has been received and is being reviewed by the administration team. You will be able to manage courses once approved.
+        </p>
+        <p *ngIf="myStatus?.status === 'reject'">
+          We regret to inform you that your application could not be approved at this time. Please contact support or update your credentials.
+        </p>
+      </div>
+    </div>
+
+    <!-- Details Card -->
+    <div class="profile-details-card" *ngIf="myStatus">
+      <div class="card-section-title">Submitted Profile Information</div>
+      <div class="details-grid">
+        <div class="detail-item">
+          <label>Full Name</label>
+          <div>{{ myStatus.professorname }}</div>
+        </div>
+        <div class="detail-item">
+          <label>Email Address</label>
+          <div>{{ myStatus.email }}</div>
+        </div>
+        <div class="detail-item">
+          <label>Institution</label>
+          <div>{{ myStatus.institutionname }}</div>
+        </div>
+        <div class="detail-item">
+          <label>Department</label>
+          <div>{{ myStatus.department }}</div>
+        </div>
+        <div class="detail-item">
+          <label>Degree</label>
+          <div>{{ myStatus.degreecompleted }}</div>
+        </div>
+        <div class="detail-item">
+          <label>Experience</label>
+          <div>{{ myStatus.experience }} years</div>
+        </div>
+        <div class="detail-item">
+          <label>Contact Number</label>
+          <div>{{ myStatus.mobile }}</div>
+        </div>
+        <div class="detail-item">
+          <label>Gender</label>
+          <div>{{ myStatus.gender }}</div>
+        </div>
+      </div>
+    </div>
   </div>
 </div>
 
-<div class="panel panel-primary" id="adminapproval">
-  <div class="panel-heading">
-    <h2 *ngIf="currRole === 'admin' || currRole === 'ADMIN'"
-      style="text-align: center; font-family: 'Oswald', sans-serif;color: darkgreen; margin-top: 3%; margin-bottom: 3%;">
-      Approve Professor Here
-    </h2>
-  </div>
-  <div class="panel-body">
-    <table cass="table table-bordered">
-      <thead>
-        <tr>
-          <th>Idendity</th>
-          <th>Name</th>
-          <th>Email</th>
-          <th>Degree</th>
-          <th>Experience</th>
-          <th>Instituion</th>
-          <th>Department</th>
-          <th>mobile</th>
-          <th>Status</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr *ngFor="let professor of professorlist | async">
-          <td><img *ngIf="professor.gender === 'Male' || professor.gender === 'male'" class="bloodimg"
-              [src]="'assets/img/maleprofessor.png'" width="80" height="80">
-            <img *ngIf="professor.gender === 'Female' || professor.gender === 'female'" class="bloodimg"
-              [src]="'assets/img/femaleprofessor.png'" width="80" height="80">
-          </td>
-          <td>{{professor.professorname}}</td>
-          <td>{{professor.email}}</td>
-          <td>{{professor.degreecompleted}}</td>
-          <td>{{professor.experience}} years</td>
-          <td>{{professor.institutionname}} </td>
-          <td>{{professor.department}}</td>
-          <td>{{professor.mobile}}</td>
-          <td>
-            <div *ngIf="loggedUser === 'mlokeshprasanna@gmail.com' && professor.status === 'false'">
-              <button (click)="acceptRequest(professor.email)" id="acceptbtn" value="professor.email" value="Accept"
-                style="margin-bottom: 5px;" class="accepted">Accept</button><br>
-              <button (click)="rejectRequest(professor.email)" id="rejectbtn" value="professor.email" value="Reject"
-                class="rejected">Reject</button>
-              <div id="acceptedbtn" class="accepted" style="display: none;">Accepted</div>
-              <div id="rejectedbtn" class="rejected" style="display: none;">Rejected</div>
-            </div>
-            <div *ngIf="loggedUser === 'mlokeshprasanna@gmail.com' && professor.status === 'accept'">
-              <div class="accepted">Accepted</div>
-            </div>
-            <div *ngIf="loggedUser === 'mlokeshprasanna@gmail.com' && professor.status === 'reject'">
-              <div class="rejected">Rejected</div>
-            </div>
-            <div *ngFor="let details of responses | async"></div>
-          </td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
-</div>
-
-<br><br><br>
 <app-footer></app-footer>

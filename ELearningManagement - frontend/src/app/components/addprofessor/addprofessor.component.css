@@ -1,124 +1,100 @@
-@import url('https://fonts.googleapis.com/css2?family=Aladin&family=Merienda+One&family=Staatliches&display=swap');
+.form-container-card {
+  max-width: 860px;
+  margin: 0 auto;
+  background: var(--surface-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-xl);
+  padding: 36px;
+  box-shadow: var(--shadow-xl);
+}
 
-.register{
-    background: white;
-    margin-top: 0.8%;
-    margin-bottom: 3%;
-    border-radius: 15px;
-    padding: 3%;
+.form-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 28px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--border-color);
 }
-.register-right{
-    background: #ffffff;
-    border-radius: 15px;
-    box-shadow: 5px 5px 35px 8px rgb(147, 158, 147); 
-    margin-left: auto;
-    margin-right: auto;
+
+.header-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: var(--radius-md);
+  background: rgba(99, 102, 241, 0.15);
+  color: var(--primary-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  flex-shrink: 0;
 }
-.register .register-form{
-    padding: 10%;
-    margin-top: 10%;
+
+.form-header h2 {
+  font-size: 22px;
+  font-weight: 800;
+  color: #fff;
+  margin: 0 0 4px;
 }
-.btnRegister{
-    float: right;
-    margin-top: -1%;
-    margin-bottom: 3%;
-    margin-right: 34%;
-    border: none;
-    border-radius: 1.5rem;
-    padding: 1%;
-    border: 1px solid #440707;
-    color: #440707;
-    font-weight: 600;
-    font-size: 20px;
-    width: 30%;
-    cursor: pointer;
+
+.form-header p {
+  color: var(--text-secondary);
+  font-size: 14px;
+  margin: 0;
 }
-.loginbtn
-{
-    float: right;
-    margin-top: 10%;
-    margin-right: 25%;
-    border: none;
-    border-radius: 1.5rem;
-    padding: 2%;
-    background: transparent;
-    color: #ffffff;
-    font-weight: bolder;
-    width: 50%;
-    cursor: pointer;
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
 }
-.loginbtn:hover{
-    cursor: pointer;
-    background: #ffffff;
-    color: #0a3d3b;
+
+.col-span-2 {
+  grid-column: span 2;
 }
-.btnRegister:hover{
-    background: #440707;
-    color: #fff;
-    cursor: pointer;
+
+@media (max-width: 768px) {
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+  .col-span-2 {
+    grid-column: span 1;
+  }
 }
-.register .nav-tabs{
-    margin-top: 3%;
-    border: none;
-    background: #971515;
-    border-radius: 1.5rem;
-    width: 28%;
-    float: right;
+
+.form-group {
+  display: flex;
+  flex-direction: column;
 }
-.register .nav-tabs .nav-link{
-    padding: 2%;
-    height: 34px;
-    font-weight: 600;
-    color: #fff;
-    border-top-right-radius: 1.5rem;
-    border-bottom-right-radius: 1.5rem;
+
+.form-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-bottom: 6px;
 }
-.register .nav-tabs .nav-link:hover{
-    border: none;
+
+.required {
+  color: var(--accent-rose);
 }
-.register .nav-tabs .nav-link.active{
-    width: 100px;
-    color: #0062cc;
-    border: 2px solid #0062cc;
-    border-top-left-radius: 1.5rem;
-    border-bottom-left-radius: 1.5rem;
+
+.field-hint {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 4px;
 }
-.highlight1, .highlight2{
-    width: 100px;
-    color: #fdfdfd;
-    background-color: #f14747;
-    border: 2px solid #440707;
-    border-top-left-radius: 1.5rem;
-    border-bottom-left-radius: 1.5rem;
+
+.error-msg {
+  font-size: 11px;
+  color: var(--accent-rose);
+  margin-top: 4px;
 }
-.nav1:hover, .nav2:hover{
-    cursor: pointer;
-}
-.register-heading{
-    text-align: center;
-    margin-top: 8%;
-    font-weight: bold;
-    font-size: 35px;
-    letter-spacing: 1.5px;
-    margin-bottom: -15%;
-    font-family: 'Aladin', cursive;
-    color: #413613;
-}
-#home-tab
-{
-    background-color: none;
-}
-input
-{
-    border-radius: 10px;
-}
-label
-{
-    margin-bottom: 1.5%;
-    font-family: 'Merienda';
-    font-weight: 600;
-}
-.form-group
-{
-    margin-bottom: 4%;
+
+.form-footer {
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border-color);
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
 }

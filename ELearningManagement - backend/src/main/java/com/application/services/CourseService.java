@@ -22,6 +22,16 @@ public class CourseService
 		return courseRepo.save(course);
 	}
 	
+	public Course updateCourse(Course course)
+	{
+		return courseRepo.save(course);
+	}
+	
+	public void deleteCourse(int id)
+	{
+		courseRepo.deleteById(id);
+	}
+	
 	public List<Course> getAllCourses()
 	{
 		return (List<Course>)courseRepo.findAll();
@@ -81,5 +91,4 @@ public class CourseService
 	{
 		return (List<Course>)courseRepo.findByLanguage(language);
 	}
-	
 }

@@ -1,103 +1,183 @@
 <app-header></app-header>
 
-<div class="container register">
-    <div class="row">
-        <div class="col-md-9 register-right">
-            <div class="tab-content" id="myTabContent">
-                <div class="tab-pane fade show active" id="profile" role="tabpanel" aria-labelledby="profile-tab">
-                    <h3  class="register-heading"><i class="fa fa-sticky-note-o"></i> New Course</h3>
-                    <small class="text-danger"><b>{{msg}}</b></small>
-                    <form #courseform="ngForm" (ngSubmit)="addCourse()">
-                    <div class="row register-form">
-                        <div class="col-md-6">
-                            <div class="form-group">
-                                <label>Course Name : <b style="color:red;">*</b></label>
-                                <input type="text" class="form-control" placeholder="enter course name" name="coursename" [(ngModel)]="course.coursename" required 
-                                #coursename="ngModel"
-                                [class.is-invalid]="coursename.invalid && coursename.touched">
-                               <small class="text-danger" [class.d-none]="coursename.valid || coursename.untouched"><b>required field</b></small>
-                            </div>
-                            <div class="form-group">
-                                <label>Instructor Name : <b style="color:red;">*</b></label>
-                                <input type="text" class="form-control" placeholder="enter instructor name" name="coursename" [(ngModel)]="course.instructorname" required 
-                                #instructorname="ngModel"
-                                [class.is-invalid]="instructorname.invalid && instructorname.touched">
-                               <small class="text-danger" [class.d-none]="instructorname.valid || instructorname.untouched"><b>required field</b></small>
-                            </div>
-                            <div class="form-group" style="display: none;" id="youtubelink">
-                                <label>Course Video ID : (only ID) <b style="color:red;">*</b></label>
-                                <input type="url" class="form-control" placeholder="please mention youtube video ID" name="youtubeurl" [(ngModel)]="course.youtubeurl" required 
-                                #youtubeurl="ngModel"
-                                [class.is-invalid]="youtubeurl.invalid && youtubeurl.touched">
-                                <small class="text-danger" [class.d-none]="youtubeurl.valid || youtubeurl.untouched"><b>required field</b></small>
-                            </div>
-                            <div class="form-group">
-                                <label>Course Type : <b style="color:red;">*</b></label>
-                                <select class="form-control" id="sel1" name="coursetype" [(ngModel)]="course.coursetype"
-                                #coursetype="ngModel">
-                                    <option value="Website">Website</option>
-                                    <option value="Youtube">Youtube</option>
-                                    <option>Live Interaction</option>
-                                    <option>Google Classroom</option>
-                                    <option>Others</option>
-                                </select>
-                            </div>
-                            <div class="form-group">
-                                <label>Course Language : <b style="color:red;">*</b></label>
-                                <select class="form-control" id="sel1" name="language" [(ngModel)]="course.language"
-                                #language="ngModel">
-                                    <option>Tamil</option>
-                                    <option>English</option>
-                                    <option>Hindi</option>
-                                    <option>Others</option>
-                                </select>
-                            </div>
-                        </div>
-                        <div class="col-md-6">
-                            <div class="form-group">
-                                <label>Enrolled Date : <b style="color:red;">*</b></label>
-                                <input type="date" class="form-control" placeholder="select enrolled date" name="enrolleddate" [(ngModel)]="course.enrolleddate" required
-                                #enrolleddate="ngModel"
-                                [class.is-invalid]="enrolleddate.invalid && enrolleddate.touched">
-                                <small class="text-danger" [class.d-none]="enrolleddate.valid || enrolleddate.untouched"><b>required field</b></small>                          
-                            </div>
-                            <div class="form-group">
-                                <label>Instructor Institution Name : <b style="color:red;">*</b></label>
-                                <input type="text" class="form-control" placeholder="enter instructor institution name" name="instructorinstitution" [(ngModel)]="course.instructorinstitution" required 
-                                #instructorinstitution="ngModel"
-                                [class.is-invalid]="instructorinstitution.invalid && instructorinstitution.touched">
-                               <small class="text-danger" [class.d-none]="instructorinstitution.valid || instructorinstitution.untouched"><b>required field</b></small>
-                            </div>
-                            <div class="form-group" style="display: none;" id="websitelink">
-                                <label>Course Website URL : <b style="color:red;">*</b></label>
-                                <input type="url" class="form-control" placeholder="please mention website url" name="websiteurl" [(ngModel)]="course.websiteurl"
-                                #websiteurl="ngModel"
-                                [class.is-invalid]="websiteurl.invalid && websiteurl.touched">
-                            </div>
-                            <div class="form-group">
-                                <label>Skill Level : <b style="color:red;">*</b></label>
-                                <select class="form-control" id="sel1" name="skilllevel" [(ngModel)]="course.skilllevel"
-                                #skilllevel="ngModel">
-                                    <option>Basic</option>
-                                    <option>Intermediate</option>
-                                    <option>Advanced</option>
-                                </select>
-                            </div>
-                            <div class="form-group">
-                                <label for="description">Course Description : <b style="color:red;">*</b></label>
-                                <textarea type="text" rows = "4" class="form-control" placeholder="enter course description here" name="prescription" [(ngModel)]="course.description" required 
-                                #description="ngModel"
-                                [class.is-invalid]="description.invalid && description.touched"></textarea>
-                               <small class="text-danger" [class.d-none]="description.valid || description.untouched"><b>required field</b></small>
-                            </div>
-                        </div>
-                    </div>
-                    <button [disabled]="courseform.form.invalid" type="submit" class="btnRegister"><i class="fa fa-plus"></i> Add Course</button>
-                </form>
-                </div>
-            </div>
-        </div>
+<div class="main-content">
+  <div class="form-container-card">
+    <!-- Header -->
+    <div class="form-header">
+      <div class="header-icon">
+        <i class="fa fa-book-medical"></i>
+      </div>
+      <div>
+        <h2>Create New Course</h2>
+        <p>Publish a high-impact course with video or interactive website curriculum</p>
+      </div>
     </div>
-</div>		
+
+    <!-- Error Alert -->
+    <div *ngIf="msg" class="alert alert-danger mb-4">
+      <i class="fa fa-exclamation-circle"></i>
+      <span>{{ msg }}</span>
+    </div>
+
+    <!-- Course Form -->
+    <form #courseform="ngForm" (ngSubmit)="addCourse()">
+      <div class="form-grid">
+        <!-- Course Title -->
+        <div class="form-group col-span-2">
+          <label class="form-label">Course Title <span class="required">*</span></label>
+          <input
+            type="text"
+            class="form-control"
+            placeholder="e.g. Fullstack Spring Boot & Angular Masterclass"
+            name="coursename"
+            [(ngModel)]="course.coursename"
+            required
+            #coursename="ngModel"
+            [class.is-invalid]="coursename.invalid && coursename.touched">
+          <small class="error-msg" *ngIf="coursename.invalid && coursename.touched">Course title is required</small>
+        </div>
+
+        <!-- Instructor Name -->
+        <div class="form-group">
+          <label class="form-label">Instructor Name <span class="required">*</span></label>
+          <input
+            type="text"
+            class="form-control"
+            placeholder="e.g. Dr. Jane Smith"
+            name="instructorname"
+            [(ngModel)]="course.instructorname"
+            required
+            #instructorname="ngModel"
+            [class.is-invalid]="instructorname.invalid && instructorname.touched">
+          <small class="error-msg" *ngIf="instructorname.invalid && instructorname.touched">Instructor name is required</small>
+        </div>
+
+        <!-- Instructor Institution -->
+        <div class="form-group">
+          <label class="form-label">Institution / Organization <span class="required">*</span></label>
+          <input
+            type="text"
+            class="form-control"
+            placeholder="e.g. MIT / SkillForge Academy"
+            name="instructorinstitution"
+            [(ngModel)]="course.instructorinstitution"
+            required
+            #instructorinstitution="ngModel"
+            [class.is-invalid]="instructorinstitution.invalid && instructorinstitution.touched">
+          <small class="error-msg" *ngIf="instructorinstitution.invalid && instructorinstitution.touched">Institution is required</small>
+        </div>
+
+        <!-- Format / Course Type -->
+        <div class="form-group">
+          <label class="form-label">Course Format <span class="required">*</span></label>
+          <select
+            class="form-control"
+            name="coursetype"
+            [(ngModel)]="course.coursetype"
+            required>
+            <option value="Youtube">YouTube Video Series</option>
+            <option value="Website">Interactive Website Curriculum</option>
+          </select>
+        </div>
+
+        <!-- YouTube Video ID (Conditional) -->
+        <div class="form-group" *ngIf="course.coursetype === 'Youtube'">
+          <label class="form-label">YouTube Video ID <span class="required">*</span></label>
+          <div class="input-with-hint">
+            <input
+              type="text"
+              class="form-control"
+              placeholder="e.g. P2wNzig_SLA (11-char ID)"
+              name="youtubeurl"
+              [(ngModel)]="course.youtubeurl"
+              required
+              #youtubeurl="ngModel"
+              [class.is-invalid]="youtubeurl.invalid && youtubeurl.touched">
+          </div>
+          <small class="field-hint">Extract the ID from your YouTube link (e.g. youtube.com/watch?v=<strong>P2wNzig_SLA</strong>)</small>
+          <small class="error-msg" *ngIf="youtubeurl.invalid && youtubeurl.touched">YouTube Video ID is required</small>
+        </div>
+
+        <!-- Website URL (Conditional) -->
+        <div class="form-group" *ngIf="course.coursetype === 'Website'">
+          <label class="form-label">Course Website URL <span class="required">*</span></label>
+          <input
+            type="url"
+            class="form-control"
+            placeholder="https://example.com/course"
+            name="websiteurl"
+            [(ngModel)]="course.websiteurl"
+            required
+            #websiteurl="ngModel"
+            [class.is-invalid]="websiteurl.invalid && websiteurl.touched">
+          <small class="error-msg" *ngIf="websiteurl.invalid && websiteurl.touched">Valid website URL is required</small>
+        </div>
+
+        <!-- Skill Level -->
+        <div class="form-group">
+          <label class="form-label">Skill Level <span class="required">*</span></label>
+          <select class="form-control" name="skilllevel" [(ngModel)]="course.skilllevel">
+            <option value="Basic">Basic (Beginner)</option>
+            <option value="Intermediate">Intermediate</option>
+            <option value="Advanced">Advanced</option>
+          </select>
+        </div>
+
+        <!-- Language -->
+        <div class="form-group">
+          <label class="form-label">Primary Language <span class="required">*</span></label>
+          <select class="form-control" name="language" [(ngModel)]="course.language">
+            <option value="English">English</option>
+            <option value="Spanish">Spanish</option>
+            <option value="French">French</option>
+            <option value="German">German</option>
+            <option value="Tamil">Tamil</option>
+            <option value="Hindi">Hindi</option>
+          </select>
+        </div>
+
+        <!-- Publishing Date -->
+        <div class="form-group">
+          <label class="form-label">Publishing Date <span class="required">*</span></label>
+          <input
+            type="date"
+            class="form-control"
+            name="enrolleddate"
+            [(ngModel)]="course.enrolleddate"
+            required>
+        </div>
+
+        <!-- Description -->
+        <div class="form-group col-span-2">
+          <label class="form-label">Course Description & Outcomes <span class="required">*</span></label>
+          <textarea
+            rows="4"
+            class="form-control"
+            placeholder="Provide a comprehensive summary of skills learners will master in this course..."
+            name="description"
+            [(ngModel)]="course.description"
+            required
+            #description="ngModel"
+            [class.is-invalid]="description.invalid && description.touched"></textarea>
+          <small class="error-msg" *ngIf="description.invalid && description.touched">Description is required</small>
+        </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="form-footer">
+        <a routerLink="/professordashboard" class="btn btn-outline">Cancel</a>
+        <button
+          type="submit"
+          class="btn btn-primary"
+          [disabled]="courseform.form.invalid || isLoading"
+          id="btn-submit-course">
+          <i *ngIf="!isLoading" class="fa fa-arrow-right"></i>
+          <span *ngIf="isLoading" class="spinner-sm"></span>
+          <span>{{ isLoading ? 'Publishing Course...' : 'Proceed to Add Chapters' }}</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
 
 <app-footer></app-footer>

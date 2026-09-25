@@ -1,110 +1,229 @@
 <app-header></app-header>
 
-<div class="row" id="profilecard">
-    <div *ngFor="let professor of profileDetails | async" id="bloodCards">
-        <a><img *ngIf="professor.gender === 'Male' || professor.gender === 'male'" class="bloodimg" [src]="'assets/img/maleprofessor.png'" width="140" height="140"></a>
-        <a><img *ngIf="professor.gender === 'Female' || professor.gender === 'female'" class="bloodimg" [src]="'assets/img/femaleprofessor.png'" width="140" height="140"></a>
-        <div class="card-block">
-            <div class="text"><b class="element" style="margin-left: 6%;"> {{professor.professorname}}</b> </div>
-            <div class="text"><small style="font-size: smaller; margin-left: 6%; padding: 3px 8px 3px 8px; background-color: rgb(87, 64, 8); border-radius: 10px; font-weight: bold; width: 55%; color: white;">{{professor.professorid}}</small> </div>
-            <div class="text"><b class="element" style="margin-left: 6%;"> {{professor.degreecompleted}}</b> </div>
-            <div class="text"><b class="element" style="margin-left: 6%;"> {{professor.mobile}}</b> </div>
-            <div class="text"><b class="element" style="margin-left: 6%;"> {{professor.institutionname}}</b> </div>
-            <div class="text"><b class="element" style="margin-left: 6%;"> {{professor.email}}</b> </div>
-            <div class="text"><b class="element" style="margin-left: 6%;"> {{professor.experience}} years of experience</b> </div>
-            <div class="btndiv" style="align-items: center;"><button class="editbtn" (click)="editProfile()"><i class="fa fa-edit"></i> edit</button></div>
-            <small id="message" *ngIf="temp === true" style="text-align: center; margin-top: 3%; color: green;"><b>Profile Updated Successfully !!!</b></small> 
-          </div>
-    </div>
-</div>
-  
-<div class="container register" id="profileform">
-    <div class="row">
-        <div class="col-md-9 register-right">
-            <div class="tab-content" id="myTabContent">
-                <div class="tab-pane fade show active" id="home" role="tabpanel" aria-labelledby="home-tab">
-                    <h3 class="textual">Update Professor Profile</h3>
-                    <small *ngIf="temp === false" style="font-weight: bold; margin-left: 25%; text-align: center; color: darkgreen;"><b>Dear {{loggedUser}}, update your profile here</b></small>
-                    <small *ngIf="temp === true" style="text-align: center; color: green;"><b>Profile Updated Successfully !!!</b></small>  
-                    <form #Updateform="ngForm" style="margin-top: -15%;" (ngSubmit)="updateProfessorProfile()">
-                        <div class="row register-form">
-                            <div class="col-md-6">
-                                <div class="form-group">
-                                    <input type="text" class="form-control" placeholder="Professor Name *" name="professorname" [(ngModel)]="professor.professorname" required 
-                                    #professorname="ngModel"
-                                    [class.is-invalid]="professorname.invalid && professorname.touched">
-                                   <small class="text-danger" [class.d-none]="professorname.valid || professorname.untouched"><b>required field</b></small>
-                                </div>
-                                <div class="form-group">
-                                    <input type="email" class="form-control" placeholder="email address *" name="professoremail" [(ngModel)]="professor.email" required pattern="^[a-zA-Z0-9+_.-]+@[a-zA-Z0-9.-]+$"
-                                    #professoremail="ngModel"
-                                    [class.is-invalid]="professoremail.invalid && professoremail.touched">
-                                    <div *ngIf="professoremail.errors && (professoremail.invalid && professoremail.touched)">
-                                        <small class="text-danger" *ngIf="professoremail.errors.required"><b>required field</b></small>
-                                        <small class="text-danger" *ngIf="professoremail.errors.pattern"><b>Invalid email Id</b></small>
-                                      </div>                          
-                                </div>
-                                <div class="form-group">
-                                    <input type="text" class="form-control" placeholder="gender *" name="professorgender" [(ngModel)]="professor.gender" required 
-                                    #professorgender="ngModel"
-                                    [class.is-invalid]="professorgender.invalid && professorgender.touched">
-                                    <small class="text-danger" [class.d-none]="professorgender.valid || professorgender.untouched"><b>required field</b></small>
-                                </div>
-                                <div class="form-group">
-                                    <input type="tel" maxlength="10" minlength="10" class="form-control" placeholder="mobile *" name="professormobile" [(ngModel)]="professor.mobile" required 
-                                    #professormobile="ngModel"
-                                    [class.is-invalid]="professormobile.invalid && professormobile.touched">
-                                   <small class="text-danger" [class.d-none]="professormobile.valid || professormobile.untouched"><b>required field</b></small>
-                                </div>
-                                <div class="form-group">
-                                    <input type="password" class="form-control" placeholder="password *" name="pwd" [(ngModel)]="professor.password" required 
-                                    #professorpassword="ngModel"
-                                    [class.is-invalid]="professorpassword.invalid && professorpassword.touched">
-                                    <div *ngIf="professorpassword.errors && professorpassword.invalid && professorpassword.touched">
-                                      <small class="text-danger" *ngIf="professorpassword.errors.required"><b>required field</b></small>
-                                    </div>
-                                    <small style="color: gray; font-size: 10px;">atleast one uppercase, numeric digit, lowercase, special character, length of 6-20</small>
-                                </div>
-                            </div>
-                            <div class="col-md-6">
-                                <div class="form-group">
-                                    <input type="text" class="form-control" placeholder="Institution name *" name="institutionname" [(ngModel)]="professor.institutionname" required 
-                                    #institutionname="ngModel"
-                                    [class.is-invalid]="institutionname.invalid && institutionname.touched">
-                                   <small class="text-danger" [class.d-none]="institutionname.valid || institutionname.untouched"><b>required field</b></small>
-                                </div>
-                                <div class="form-group">
-                                    <input type="text" class="form-control" placeholder="department *" name="department" [(ngModel)]="professor.department" required 
-                                    #department="ngModel"
-                                    [class.is-invalid]="department.invalid && department.touched">
-                                   <small class="text-danger" [class.d-none]="department.valid || department.untouched"><b>required field</b></small>
-                                </div>
-                                <div class="form-group">
-                                    <input type="number" class="form-control" placeholder="year of experience *" name="experience" [(ngModel)]="professor.experience" required 
-                                    #experience="ngModel"
-                                    [class.is-invalid]="experience.invalid && experience.touched">
-                                   <small class="text-danger" [class.d-none]="experience.valid || experience.untouched"><b>required field</b></small>
-                                </div>
-                                <div class="form-group">
-                                    <input type="text" class="form-control" placeholder="Degrees completed *" name="degreecompleted" [(ngModel)]="professor.degreecompleted" required 
-                                    #degreecompleted="ngModel"
-                                    [class.is-invalid]="degreecompleted.invalid && degreecompleted.touched">
-                                   <small class="text-danger" [class.d-none]="degreecompleted.valid || degreecompleted.untouched"><b>required field</b></small>
-                                </div>
-                                <div class="form-group">
-                                    <input type="password" class="form-control" placeholder="confirm password *" name="ConfirmPassword" (ngModel)="professor.password" required 
-                                    #professorconfirmPassword="ngModel"
-                                    [class.is-invalid]="professorconfirmPassword.invalid && professorconfirmPassword.touched">
-                                    <small class="text-danger" [class.d-none]="(professorconfirmPassword.value == professorpassword.value) || professorconfirmPassword.untouched"><b>password not matched</b></small>
-                                </div>
-                            </div>
-                        </div>
-                        <button [disabled]="Updateform.form.invalid" type="submit" class="btn registerbtn">Update</button>
-                </form>
-                </div>
-            </div>
+<div class="main-content">
+  <!-- Feedback Alert -->
+  <div *ngIf="msg" class="alert" [class.alert-success]="msgType === 'success'" [class.alert-danger]="msgType === 'error'">
+    <i class="fa" [class.fa-check-circle]="msgType === 'success'" [class.fa-exclamation-circle]="msgType === 'error'"></i>
+    <span>{{ msg }}</span>
+  </div>
+
+  <!-- Loading State -->
+  <div *ngIf="isLoading" class="loading-state">
+    <div class="spinner"></div>
+    <p>Loading profile information...</p>
+  </div>
+
+  <!-- Profile Container -->
+  <div *ngIf="!isLoading" class="profile-container-card">
+    <!-- View Mode: Profile Card -->
+    <div *ngIf="!isEditing" class="profile-view-mode">
+      <div class="profile-banner">
+        <button class="btn btn-outline-light btn-sm edit-profile-trigger" (click)="toggleEdit()">
+          <i class="fa fa-user-edit"></i> Edit Profile
+        </button>
+      </div>
+
+      <div class="profile-header-section">
+        <div class="profile-avatar">
+          <i class="fa fa-user-tie"></i>
         </div>
+        <div class="profile-title-block">
+          <h2>{{ professor.professorname }}</h2>
+          <div class="profile-subtitle">
+            <span>{{ professor.degreecompleted }}</span> &bull; <span>{{ professor.department }}</span>
+          </div>
+          <div class="profile-inst"><i class="fa fa-university"></i> {{ professor.institutionname }}</div>
+        </div>
+      </div>
+
+      <div class="profile-details-grid">
+        <div class="profile-item">
+          <label>Email Address</label>
+          <div class="val">{{ professor.email }}</div>
+        </div>
+        <div class="profile-item">
+          <label>Mobile Number</label>
+          <div class="val">{{ professor.mobile }}</div>
+        </div>
+        <div class="profile-item">
+          <label>Gender</label>
+          <div class="val">{{ professor.gender }}</div>
+        </div>
+        <div class="profile-item">
+          <label>Teaching Experience</label>
+          <div class="val">{{ professor.experience }} years</div>
+        </div>
+        <div class="profile-item">
+          <label>Verification Status</label>
+          <div>
+            <span class="badge"
+              [class.badge-success]="professor.status === 'accept'"
+              [class.badge-warning]="professor.status === 'false' || !professor.status"
+              [class.badge-danger]="professor.status === 'reject'">
+              {{ professor.status === 'accept' ? 'Verified Faculty' : (professor.status === 'reject' ? 'Rejected' : 'Pending Verification') }}
+            </span>
+          </div>
+        </div>
+        <div class="profile-item">
+          <label>Faculty ID</label>
+          <div class="val font-mono">#{{ professor.professorid }}</div>
+        </div>
+      </div>
     </div>
+
+    <!-- Edit Mode: Profile Form -->
+    <div *ngIf="isEditing" class="profile-edit-mode">
+      <div class="form-header">
+        <div class="header-icon">
+          <i class="fa fa-user-cog"></i>
+        </div>
+        <div>
+          <h2>Update Instructor Profile</h2>
+          <p>Modify your contact details, academic credentials, and account password</p>
+        </div>
+      </div>
+
+      <form #updateForm="ngForm" (ngSubmit)="updateProfile()">
+        <div class="form-grid">
+          <!-- Name -->
+          <div class="form-group">
+            <label class="form-label">Full Name <span class="required">*</span></label>
+            <input
+              type="text"
+              class="form-control"
+              name="professorname"
+              [(ngModel)]="professor.professorname"
+              required>
+          </div>
+
+          <!-- Email (Readonly or editable) -->
+          <div class="form-group">
+            <label class="form-label">Email Address <span class="required">*</span></label>
+            <input
+              type="email"
+              class="form-control"
+              name="professoremail"
+              [(ngModel)]="professor.email"
+              required
+              readonly>
+            <small class="field-hint">Email address is tied to your login identity</small>
+          </div>
+
+          <!-- Gender -->
+          <div class="form-group">
+            <label class="form-label">Gender <span class="required">*</span></label>
+            <select class="form-control" name="professorgender" [(ngModel)]="professor.gender" required>
+              <option value="Male">Male</option>
+              <option value="Female">Female</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+
+          <!-- Mobile -->
+          <div class="form-group">
+            <label class="form-label">Mobile Number <span class="required">*</span></label>
+            <input
+              type="tel"
+              maxlength="10"
+              minlength="10"
+              class="form-control"
+              name="professormobile"
+              [(ngModel)]="professor.mobile"
+              required>
+          </div>
+
+          <!-- Institution -->
+          <div class="form-group">
+            <label class="form-label">University / Institution <span class="required">*</span></label>
+            <input
+              type="text"
+              class="form-control"
+              name="institutionname"
+              [(ngModel)]="professor.institutionname"
+              required>
+          </div>
+
+          <!-- Department -->
+          <div class="form-group">
+            <label class="form-label">Department <span class="required">*</span></label>
+            <input
+              type="text"
+              class="form-control"
+              name="department"
+              [(ngModel)]="professor.department"
+              required>
+          </div>
+
+          <!-- Experience -->
+          <div class="form-group">
+            <label class="form-label">Years of Experience <span class="required">*</span></label>
+            <input
+              type="number"
+              min="0"
+              class="form-control"
+              name="experience"
+              [(ngModel)]="professor.experience"
+              required>
+          </div>
+
+          <!-- Degrees -->
+          <div class="form-group">
+            <label class="form-label">Degrees Completed <span class="required">*</span></label>
+            <input
+              type="text"
+              class="form-control"
+              name="degreecompleted"
+              [(ngModel)]="professor.degreecompleted"
+              required>
+          </div>
+
+          <!-- Password -->
+          <div class="form-group">
+            <label class="form-label">Update Password</label>
+            <div class="input-icon-wrap">
+              <input
+                [type]="showPassword ? 'text' : 'password'"
+                class="form-control"
+                name="pwd"
+                [(ngModel)]="professor.password"
+                required
+                minlength="6">
+              <button type="button" class="pwd-toggle-btn" (click)="togglePassword()">
+                <i class="fa" [class.fa-eye]="!showPassword" [class.fa-eye-slash]="showPassword"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Confirm Password -->
+          <div class="form-group">
+            <label class="form-label">Confirm Password</label>
+            <input
+              [type]="showPassword ? 'text' : 'password'"
+              class="form-control"
+              name="confirmPwd"
+              [(ngModel)]="confirmPassword"
+              required>
+            <small class="error-msg" *ngIf="confirmPassword && confirmPassword !== professor.password">
+              Passwords do not match
+            </small>
+          </div>
+        </div>
+
+        <div class="form-footer">
+          <button type="button" class="btn btn-outline" (click)="toggleEdit()">Cancel</button>
+          <button
+            type="submit"
+            class="btn btn-primary"
+            [disabled]="updateForm.form.invalid || (confirmPassword !== professor.password) || isSaving"
+            id="btn-update-prof-profile">
+            <i *ngIf="!isSaving" class="fa fa-save"></i>
+            <span *ngIf="isSaving" class="spinner-sm"></span>
+            <span>{{ isSaving ? 'Saving Changes...' : 'Save Profile Changes' }}</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
 </div>
 
 <app-footer></app-footer>

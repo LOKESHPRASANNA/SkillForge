@@ -1,11 +1,14 @@
 import { Component, OnInit } from '@angular/core';
-import { FormGroup, FormControl, FormArray, FormBuilder } from '@angular/forms'  
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { Observable } from 'rxjs';
 import { Chapter } from 'src/app/models/chapter';
-import { ProfessorService } from 'src/app/services/professor.service';
-import * as $ from 'jquery';
 import { Course } from 'src/app/models/course';
+import { ProfessorService } from 'src/app/services/professor.service';
+
+export interface ChapterDraft {
+  name: string;
+  id: string;
+}
 
 @Component({
   selector: 'app-addchapter',
@@ -15,96 +18,78 @@ import { Course } from 'src/app/models/course';
 export class AddchapterComponent implements OnInit {
 
   chapter = new Chapter();
-  coursenames : Observable<Course[]> | undefined;
-     
-  constructor(private _router : Router, private _service : ProfessorService) {}  
-    
-  ngOnInit() {
+  coursenames: Observable<Course[]> | undefined;
+  chapterDrafts: ChapterDraft[] = [
+    { name: '', id: '' }
+  ];
 
+  msg = '';
+  isLoading = false;
+
+  constructor(
+    private _router: Router,
+    private _route: ActivatedRoute,
+    private _service: ProfessorService
+  ) {}
+
+  ngOnInit(): void {
     this.coursenames = this._service.getCourseListNames();
 
-    $("#chapter2btn,#chapter3btn,#chapter4btn,#chapter5btn,#chapter6btn,#chapter7btn,#chapter8btn").hide();
-    $("#chapter2,#chapter3,#chapter4,#chapter5,#chapter6,#chapter7,#chapter8").hide();
-
-    $("#chapter1btn").click(function(){
-      $("#chapter2,#chapter2btn").show();
-      $("#chapter1btn").hide();
+    this._route.queryParams.subscribe(params => {
+      if (params['courseName']) {
+        this.chapter.coursename = params['courseName'];
+      }
     });
-    $("#chapter2btn").click(function(){
-      $("#chapter3,#chapter3btn").show();
-      $("#chapter1btn,#chapter2btn,#remove2btn").hide();
-    });
-    $("#chapter3btn").click(function(){
-      $("#chapter4,#chapter4btn").show();
-      $("#chapter1btn,#chapter2btn,#chapter3btn,#remove2btn,#remove3btn").hide();
-    });
-    $("#chapter4btn").click(function(){
-      $("#chapter5,#chapter5btn").show();
-      $("#chapter1btn,#chapter2btn,#chapter3btn,#chapter4btn,#remove2btn,#remove3btn,#remove4btn").hide();
-    });
-    $("#chapter5btn").click(function(){
-      $("#chapter6,#chapter6btn").show();
-      $("#chapter1btn,#chapter2btn,#chapter3btn,#chapter4btn,#chapter5btn,#remove2btn,#remove3btn,#remove4btn,#remove5btn").hide();
-    });
-    $("#chapter6btn").click(function(){
-      $("#chapter7,#chapter7btn").show();
-      $("#chapter1btn,#chapter2btn,#chapter3btn,#chapter4btn,#chapter5btn,#chapter6btn,#remove2btn,#remove3btn,#remove4btn,#remove5btn,#remove6btn").hide();
-    });
-    $("#chapter7btn").click(function(){
-      $("#chapter8,#chapter8btn").show();
-      $("#chapter1btn,#chapter2btn,#chapter3btn,#chapter4btn,#chapter5btn,#chapter6btn,#chapter7btn,#remove2btn,#remove3btn,#remove4btn,#remove5btn,#remove6btn,#remove7btn").hide();
-    });
-
-    $("#remove2btn").click(function(){
-      $("#chapter2").hide();
-      $('#chapter2nametxt, #chapter2idtxt').val('');
-      $("#chapter1btn").show();
-    });
-    $("#remove3btn").click(function(){
-      $("#chapter3").hide();
-      $('#chapter3nametxt, #chapter3idtxt').val('');
-      $("#chapter2btn,#remove2btn").show();
-    });
-    $("#remove4btn").click(function(){
-      $("#chapter4").hide();
-      $('#chapter4nametxt, #chapter4idtxt').val('');
-      $("#chapter3btn,#remove3btn").show();
-    });
-    $("#remove5btn").click(function(){
-      $("#chapter5").hide();
-      $('#chapter5nametxt, #chapter5idtxt').val('');
-      $("#chapter4btn,#remove4btn").show();
-    });
-    $("#remove6btn").click(function(){
-      $("#chapter6").hide();
-      $('#chapter6nametxt, #chapter6idtxt').val('');
-      $("#chapter5btn,#remove5btn").show();
-    });
-    $("#remove7btn").click(function(){
-      $("#chapter7").hide();
-      $('#chapter7nametxt, #chapter7idtxt').val('');
-      $("#chapter6btn,#remove6btn").show();
-    });
-    $("#remove8btn").click(function(){
-      $("#chapter8").hide();
-      $('#chapter8nametxt, #chapter8idtxt').val('');
-      $("#chapter7btn,#remove7btn").show();
-    });
-    
   }
 
-  addChapters()
-  {
+  addChapterRow(): void {
+    if (this.chapterDrafts.length < 8) {
+      this.chapterDrafts.push({ name: '', id: '' });
+    }
+  }
+
+  removeChapterRow(index: number): void {
+    if (this.chapterDrafts.length > 1) {
+      this.chapterDrafts.splice(index, 1);
+    }
+  }
+
+  saveChapters(): void {
+    if (!this.chapter.coursename || this.chapter.coursename === 'default') {
+      this.msg = 'Please select a course name.';
+      return;
+    }
+
+    this.isLoading = true;
+    this.msg = '';
+
+    // Map drafts into Chapter model fields
+    this.chapter.chapter1name = this.chapterDrafts[0]?.name || '';
+    this.chapter.chapter1id = this.chapterDrafts[0]?.id || '';
+    this.chapter.chapter2name = this.chapterDrafts[1]?.name || '';
+    this.chapter.chapter2id = this.chapterDrafts[1]?.id || '';
+    this.chapter.chapter3name = this.chapterDrafts[2]?.name || '';
+    this.chapter.chapter3id = this.chapterDrafts[2]?.id || '';
+    this.chapter.chapter4name = this.chapterDrafts[3]?.name || '';
+    this.chapter.chapter4id = this.chapterDrafts[3]?.id || '';
+    this.chapter.chapter5name = this.chapterDrafts[4]?.name || '';
+    this.chapter.chapter5id = this.chapterDrafts[4]?.id || '';
+    this.chapter.chapter6name = this.chapterDrafts[5]?.name || '';
+    this.chapter.chapter6id = this.chapterDrafts[5]?.id || '';
+    this.chapter.chapter7name = this.chapterDrafts[6]?.name || '';
+    this.chapter.chapter7id = this.chapterDrafts[6]?.id || '';
+    this.chapter.chapter8name = this.chapterDrafts[7]?.name || '';
+    this.chapter.chapter8id = this.chapterDrafts[7]?.id || '';
+
     this._service.addNewChapters(this.chapter).subscribe(
-      data => {
-        console.log("chapter added Successfully !!!");
+      () => {
+        this.isLoading = false;
         this._router.navigate(['/professordashboard']);
       },
       error => {
-        console.log("chapter adding Failed !!!");
-        console.log(error.error);
+        this.isLoading = false;
+        this.msg = error.error?.message || 'Failed to save chapters. Please try again.';
       }
-    )
+    );
   }
-
 }

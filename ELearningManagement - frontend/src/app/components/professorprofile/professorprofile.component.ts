@@ -1,6 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { ActivatedRoute, Router } from '@angular/router';
-import { Observable } from 'rxjs';
+import { Router } from '@angular/router';
 import { Professor } from 'src/app/models/professor';
 import { ProfessorService } from 'src/app/services/professor.service';
 
@@ -10,62 +9,78 @@ import { ProfessorService } from 'src/app/services/professor.service';
   styleUrls: ['./professorprofile.component.css']
 })
 export class ProfessorprofileComponent implements OnInit {
- 
-  profileDetails : Observable<Professor[]> | undefined;
-  professor: Professor = new Professor;
-  msg = ' ';
-  currRole = '';
+
+  professor: Professor = new Professor();
+  isEditing = false;
+  isLoading = true;
+  isSaving = false;
+  msg = '';
+  msgType: 'success' | 'error' = 'success';
   loggedUser = '';
-  temp = false;
+  currRole = '';
 
-  constructor(private _service: ProfessorService, private activatedRoute: ActivatedRoute, private _router : Router) { }
+  confirmPassword = '';
+  showPassword = false;
 
-  ngOnInit(): void 
-  {
-    this.loggedUser = JSON.stringify(sessionStorage.getItem('loggedUser')|| '{}');
-    this.loggedUser = this.loggedUser.replace(/"/g, '');
+  constructor(
+    private _service: ProfessorService,
+    private _router: Router
+  ) { }
 
-    this.currRole = JSON.stringify(sessionStorage.getItem('ROLE')|| '{}'); 
-    this.currRole = this.currRole.replace(/"/g, '');
-
-    $("#profilecard").show();
-    $("#profileform").hide();
-    this.getProfileDetails(this.loggedUser);
+  ngOnInit(): void {
+    this.loggedUser = sessionStorage.getItem('loggedUser') || '';
+    this.currRole = sessionStorage.getItem('ROLE') || '';
+    this.loadProfile();
   }
 
-  editProfile()
-  {
-    $("#profilecard").hide();
-    $("#profileform").show();
+  loadProfile(): void {
+    this.isLoading = true;
+    this._service.getProfileDetails(this.loggedUser).subscribe(
+      (data: Professor[]) => {
+        this.isLoading = false;
+        if (data && data.length > 0) {
+          this.professor = { ...data[0] };
+          this.confirmPassword = this.professor.password || '';
+        }
+      },
+      () => {
+        this.isLoading = false;
+        this.showFeedback('Failed to load instructor profile.', 'error');
+      }
+    );
   }
 
-  getProfileDetails(loggedUser : string)
-  {
-    this.profileDetails = this._service.getProfileDetails(this.loggedUser);
-    console.log(this.profileDetails);
+  toggleEdit(): void {
+    this.isEditing = !this.isEditing;
+    this.msg = '';
   }
 
-  updateProfessorProfile()
-  {
+  togglePassword(): void {
+    this.showPassword = !this.showPassword;
+  }
+
+  updateProfile(): void {
+    this.isSaving = true;
+    this.msg = '';
+
     this._service.UpdateUserProfile(this.professor).subscribe(
-      data => {
-        console.log("Professor Profile Updated succesfully");
-        this.msg = "Profile Updated Successfully !!!";
-        $(".editbtn").hide();
-        $("#message").show();
-        this.temp = true;
-        $("#profilecard").show();
-        $("#profileform").hide();
-        setTimeout(() => {
-            this._router.navigate(['/professordashboard']);
-          }, 6000);
+      () => {
+        this.isSaving = false;
+        this.isEditing = false;
+        this.showFeedback('Profile updated successfully!', 'success');
       },
       error => {
-        console.log("Profile Updation Failed");
-        console.log(error.error);
-        this.msg = "Profile Updation Failed !!!";
+        this.isSaving = false;
+        this.showFeedback(error.error?.message || 'Failed to update profile. Please try again.', 'error');
       }
-    )
+    );
   }
 
+  private showFeedback(message: string, type: 'success' | 'error'): void {
+    this.msg = message;
+    this.msgType = type;
+    setTimeout(() => {
+      this.msg = '';
+    }, 4500);
+  }
 }

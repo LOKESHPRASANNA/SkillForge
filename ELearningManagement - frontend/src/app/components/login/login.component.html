@@ -1,137 +1,163 @@
+<div class="login-page">
+  <!-- Animated background particles -->
+  <div class="bg-animation">
+    <div class="particle" *ngFor="let p of [1,2,3,4,5,6,7,8]"></div>
+  </div>
 
-<div class="wrapper">
-    <div class="container">
-        <button class="headbtn1" id="userbtn">user</button>
-        <button class="headbtn2" id="professorbtn">Professor</button>
-        <button class="headbtn3" id="adminbtn">admin</button>
-      <div class="user-login-form">
-       <h2 class="textual">User Login</h2>
-        <form #userloginform="ngForm" (ngSubmit)="loginUser()">
-          <small class="text-danger"><b>{{msg}}</b></small>
-            <div class="form-group">
-            <label for="email">User Email address: <b class="text-danger">*</b></label>
-            <input type="email" class="form-control" placeholder="enter email" name="email" [(ngModel)]="user.email" required pattern="^[a-zA-Z0-9+_.-]+@[a-zA-Z0-9.-]+$"
-            #email="ngModel"
-            [class.is-invalid]="email.invalid && email.touched"
-            >
-          <!--<small class="text-danger" [class.d-none]="email.valid || email.untouched"><b>required field</b></small>-->
-          <div *ngIf="email.errors && email.invalid && email.touched">
-            <small class="text-danger" *ngIf="email.errors.required"><b>required field</b></small>
-            <small class="text-danger" *ngIf="email.errors.pattern"><b>Invalid email Id</b></small>
-          </div>
-          </div>
-    
-          <div class="form-group">
-            <label for="pwd" style="margin-top: 5px;">User Password: <b class="text-danger">*</b></label>
-            <input type="password" class="form-control" placeholder="enter password" name="pwd" [(ngModel)]="user.password" required 
-            #password="ngModel"
-            [class.is-invalid]="password.invalid && password.touched"
-            >
-            <div *ngIf="password.errors && password.invalid && password.touched">
-              <small class="text-danger" *ngIf="password.errors.required"><b>required field</b></small>
-            </div>
-            <small style="color: gray; font-size: 10px;">atleast one uppercase, numeric digit, lowercase, special character, length of 6-20</small>
-          </div>
-    
-          <div class="checkbox" style="margin-top: 5px;">
-            <small style="color: gray;"><input type="checkbox" name="remember"> Remember me</small>
-            <small style="color: navy; margin-left: 42%; cursor: pointer;">forgot password?</small>
-          </div>
-          <button [disabled]="userloginform.form.invalid" type="submit" class="btn loginbtn">Login</button>
-        </form>
-        <div class="sign-up" style=" text-align: center; margin-top: 10px;">Don't have an Account? <small [routerLink]="['/registration']" style="color: navy; text-align: center; cursor: pointer;"><b>Create One</b></small></div>
-        <hr>
-        <p class="text-center mt-3"><b> or Login with </b></p>
-            <div class="text-center">
-              <i class="fa fa-google  mx-3 fa-2x"></i>
-              <i class="fa fa-linkedin mx-3 fa-2x"></i>
-              <i class="fa fa-twitter  mx-3 fa-2x"></i>
-              <i class="fa fa-windows  mx-3 fa-2x"></i>
-              <i class="fa fa-apple fa-retro mx-3 fa-2x"></i>
-              <i class="fa fa-github  mx-3 fa-2x"></i>
-            </div>
+  <div class="login-container">
+    <!-- Brand -->
+    <div class="brand">
+      <div class="brand-icon">
+        <i class="fa fa-graduation-cap"></i>
       </div>
+      <h1 class="brand-name">SkillForge</h1>
+      <p class="brand-tagline">Elevate Your Learning Journey</p>
+    </div>
 
-        <div class="professor-login-form">
-            <h2 class="textual">Professor Login</h2>
-             <form #professorloginform="ngForm" (ngSubmit)="loginProfessor()">
-               <small class="text-danger"><b>{{msg}}</b></small>
-                 <div class="form-group">
-                 <label for="email">Professor Email address: <b class="text-danger">*</b></label>
-                 <input type="email" class="form-control" placeholder="enter email" name="professoremail" [(ngModel)]="professor.email" required pattern="^[a-zA-Z0-9+_.-]+@[a-zA-Z0-9.-]+$"
-                 #professoremail="ngModel"
-                 [class.is-invalid]="professoremail.invalid && professoremail.touched"
-                 >
-               <!--<small class="text-danger" [class.d-none]="professoremail.valid || professoremail.untouched"><b>required field</b></small>-->
-               <div *ngIf="professoremail.errors && professoremail.invalid && professoremail.touched">
-                 <small class="text-danger" *ngIf="professoremail.errors.required"><b>required field</b></small>
-                 <small class="text-danger" *ngIf="professoremail.errors.pattern"><b>Invalid email Id</b></small>
-               </div>
-               </div>
-         
-               <div class="form-group">
-                 <label for="pwd" style="margin-top: 5px;">Professor Password: <b class="text-danger">*</b></label>
-                 <input type="password" class="form-control" placeholder="enter password" name="pwd" [(ngModel)]="professor.password" required 
-                 #professorpassword="ngModel"
-                 [class.is-invalid]="professorpassword.invalid && professorpassword.touched"
-                 >
-                 <div *ngIf="professorpassword.errors && professorpassword.invalid && professorpassword.touched">
-                   <small class="text-danger" *ngIf="professorpassword.errors.required"><b>required field</b></small>
-                 </div>
-                 <small style="color: gray; font-size: 10px;">atleast one uppercase, numeric digit, lowercase, special character, length of 6-20</small>
-               </div>
-         
-               <div class="checkbox" style="margin-top: 5px;">
-                 <small style="color: gray;"><input type="checkbox" name="remember"> Remember me</small>
-                 <small style="color: navy; margin-left: 42%; cursor: pointer;">forgot password?</small>
-               </div>
-               <button [disabled]="professorloginform.form.invalid" type="submit" class="btn loginbtn">Login</button>
-             </form>
-             <div class="sign-up" style=" text-align: center; margin-top: 10px;">Don't have an Account? <small [routerLink]="['/registration']" style="color: navy; text-align: center; cursor: pointer;"><b>Create One</b></small></div>
-             <hr>
-             <p class="text-center mt-3"><b> or Login with </b></p>
-            <div class="text-center">
-              <i class="fa fa-google  mx-3 fa-2x"></i>
-              <i class="fa fa-linkedin mx-3 fa-2x"></i>
-              <i class="fa fa-twitter  mx-3 fa-2x"></i>
-              <i class="fa fa-windows  mx-3 fa-2x"></i>
-              <i class="fa fa-apple fa-retro mx-3 fa-2x"></i>
-              <i class="fa fa-github  mx-3 fa-2x"></i>
-            </div>
-             </div>
-    
-        <div class="admin-login-form">
-        <h2 class="textual">Admin Login</h2>
-        <form #adminloginform="ngForm" (ngSubmit)="adminLogin()">
-          <small class="text-danger"><b>{{msg}}</b></small>
-            <div class="form-group">
-            <label for="email"> Admin Email address: <b class="text-danger">*</b></label>
-            <input type="email" class="form-control" placeholder="enter admin email" name="email" [(ngModel)]="adminEmail" required pattern="^[a-zA-Z0-9+_.-]+@[a-zA-Z0-9.-]+$"
-            #adminemail="ngModel"
-            [class.is-invalid]="adminemail.invalid && adminemail.touched"
-            >
-          <!--<small class="text-danger" [class.d-none]="email.valid || email.untouched"><b>required field</b></small>-->
-          <div *ngIf="adminemail.errors && adminemail.invalid && adminemail.touched">
-            <small class="text-danger" *ngIf="adminemail.errors.required"><b>required field</b></small>
-            <small class="text-danger" *ngIf="adminemail.errors.pattern"><b>Invalid email Id</b></small>
-          </div>
-          </div>
-    
-          <div class="form-group">
-            <label for="pwd" style="margin-top: 5px;">Admin Password: <b class="text-danger">*</b></label>
-            <input type="password" class="form-control" placeholder="enter admin password" name="pwd" [(ngModel)]="adminPassword" required 
-            #adminpassword="ngModel"
-            [class.is-invalid]="adminpassword.invalid && adminpassword.touched"
-            >
-            <div *ngIf="adminpassword.errors && adminpassword.invalid && adminpassword.touched">
-              <small class="text-danger" *ngIf="adminpassword.errors.required"><b>required field</b></small>
-            </div>
-            <small style="color: gray; font-size: 10px;">Only the admin knows his correct email address & password</small>
-          </div>
-    
-          <small style="color: navy; margin-left: 69%; cursor: pointer;">forgot password?</small>
-          <button [disabled]="adminloginform.form.invalid" type="submit" class="btn loginbtn">Login</button>
-        </form>
+    <!-- Tab Switcher -->
+    <div class="tab-switcher">
+      <button
+        class="tab-btn"
+        [class.active]="activeTab === 'user'"
+        (click)="setTab('user')"
+        id="tab-user">
+        <i class="fa fa-user"></i> Student
+      </button>
+      <button
+        class="tab-btn"
+        [class.active]="activeTab === 'professor'"
+        (click)="setTab('professor')"
+        id="tab-professor">
+        <i class="fa fa-chalkboard-teacher"></i> Professor
+      </button>
+      <button
+        class="tab-btn"
+        [class.active]="activeTab === 'admin'"
+        (click)="setTab('admin')"
+        id="tab-admin">
+        <i class="fa fa-shield"></i> Admin
+      </button>
+    </div>
+
+    <!-- Error Message -->
+    <div class="alert-msg" *ngIf="msg" id="login-error-msg">
+      <i class="fa fa-exclamation-circle"></i> {{ msg }}
+    </div>
+
+    <!-- User Login Form -->
+    <form class="login-form" *ngIf="activeTab === 'user'" (ngSubmit)="loginUser()" id="user-login-form">
+      <h2 class="form-title">Student Login</h2>
+      <div class="input-group">
+        <i class="fa fa-envelope input-icon"></i>
+        <input
+          type="email"
+          id="user-email"
+          class="input-field"
+          placeholder="Email Address"
+          [(ngModel)]="userEmail"
+          name="userEmail"
+          required
+          autocomplete="email">
       </div>
-        </div>
+      <div class="input-group">
+        <i class="fa fa-lock input-icon"></i>
+        <input
+          [type]="showUserPassword ? 'text' : 'password'"
+          id="user-password"
+          class="input-field"
+          placeholder="Password"
+          [(ngModel)]="userPassword"
+          name="userPassword"
+          required
+          autocomplete="current-password">
+        <button type="button" class="toggle-pwd" (click)="showUserPassword = !showUserPassword">
+          <i class="fa" [class.fa-eye]="!showUserPassword" [class.fa-eye-slash]="showUserPassword"></i>
+        </button>
       </div>
+      <button type="submit" class="submit-btn" [disabled]="isLoading" id="user-login-btn">
+        <span *ngIf="!isLoading"><i class="fa fa-sign-in"></i> Sign In</span>
+        <span *ngIf="isLoading"><i class="fa fa-spinner fa-spin"></i> Signing in...</span>
+      </button>
+      <div class="form-footer">
+        Don't have an account?
+        <a [routerLink]="['/registration']" class="link-btn">Create Account</a>
+      </div>
+    </form>
+
+    <!-- Professor Login Form -->
+    <form class="login-form" *ngIf="activeTab === 'professor'" (ngSubmit)="loginProfessor()" id="professor-login-form">
+      <h2 class="form-title">Professor Login</h2>
+      <div class="input-group">
+        <i class="fa fa-envelope input-icon"></i>
+        <input
+          type="email"
+          id="prof-email"
+          class="input-field"
+          placeholder="Email Address"
+          [(ngModel)]="professorEmail"
+          name="professorEmail"
+          required
+          autocomplete="email">
+      </div>
+      <div class="input-group">
+        <i class="fa fa-lock input-icon"></i>
+        <input
+          [type]="showProfPassword ? 'text' : 'password'"
+          id="prof-password"
+          class="input-field"
+          placeholder="Password"
+          [(ngModel)]="professorPassword"
+          name="professorPassword"
+          required
+          autocomplete="current-password">
+        <button type="button" class="toggle-pwd" (click)="showProfPassword = !showProfPassword">
+          <i class="fa" [class.fa-eye]="!showProfPassword" [class.fa-eye-slash]="showProfPassword"></i>
+        </button>
+      </div>
+      <button type="submit" class="submit-btn" [disabled]="isLoading" id="prof-login-btn">
+        <span *ngIf="!isLoading"><i class="fa fa-sign-in"></i> Sign In</span>
+        <span *ngIf="isLoading"><i class="fa fa-spinner fa-spin"></i> Signing in...</span>
+      </button>
+      <div class="form-footer">
+        New professor?
+        <a [routerLink]="['/registration']" class="link-btn">Apply Here</a>
+      </div>
+    </form>
+
+    <!-- Admin Login Form -->
+    <form class="login-form" *ngIf="activeTab === 'admin'" (ngSubmit)="adminLogin()" id="admin-login-form">
+      <h2 class="form-title">Admin Login</h2>
+      <div class="input-group">
+        <i class="fa fa-envelope input-icon"></i>
+        <input
+          type="email"
+          id="admin-email"
+          class="input-field"
+          placeholder="Admin Email"
+          [(ngModel)]="adminEmail"
+          name="adminEmail"
+          required
+          autocomplete="email">
+      </div>
+      <div class="input-group">
+        <i class="fa fa-lock input-icon"></i>
+        <input
+          [type]="showAdminPassword ? 'text' : 'password'"
+          id="admin-password"
+          class="input-field"
+          placeholder="Admin Password"
+          [(ngModel)]="adminPassword"
+          name="adminPassword"
+          required
+          autocomplete="current-password">
+        <button type="button" class="toggle-pwd" (click)="showAdminPassword = !showAdminPassword">
+          <i class="fa" [class.fa-eye]="!showAdminPassword" [class.fa-eye-slash]="showAdminPassword"></i>
+        </button>
+      </div>
+      <button type="submit" class="submit-btn admin-submit" [disabled]="isLoading" id="admin-login-btn">
+        <span *ngIf="!isLoading"><i class="fa fa-sign-in"></i> Admin Sign In</span>
+        <span *ngIf="isLoading"><i class="fa fa-spinner fa-spin"></i> Authenticating...</span>
+      </button>
+    </form>
+  </div>
+</div>

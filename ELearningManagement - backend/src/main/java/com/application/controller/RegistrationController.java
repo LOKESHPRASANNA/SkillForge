@@ -15,10 +15,11 @@ import com.application.services.UserService;
 
 /**
  * Registration Controller
- * Handles user and professor registration requests
+ * Handles user and professor registration requests.
  * Author: Lokesh Prasanna M
  */
 @RestController
+@CrossOrigin(origins = "http://localhost:4200")
 public class RegistrationController {
 	
 	@Autowired
@@ -28,18 +29,15 @@ public class RegistrationController {
 	private ProfessorService professorService;
 	
 	@PostMapping({"/userregistration", "/registeruser"})
-	@CrossOrigin(origins = "http://localhost:4200")
 	public ResponseEntity<User> userRegistration(@RequestBody User user) throws Exception {
 		User userObj = userService.saveUser(user);
 		return new ResponseEntity<User>(userObj, HttpStatus.OK);
 	}
 	
 	@PostMapping({"/professorregistration", "/registerprofessor", "/addProfessor"})
-	@CrossOrigin(origins = "http://localhost:4200")
 	public ResponseEntity<Professor> professorRegistration(@RequestBody Professor professor) throws Exception {
 		professor.setStatus("pending");
 		Professor professorObj = professorService.addNewProfessor(professor);
 		return new ResponseEntity<Professor>(professorObj, HttpStatus.OK);
 	}
-	
 }

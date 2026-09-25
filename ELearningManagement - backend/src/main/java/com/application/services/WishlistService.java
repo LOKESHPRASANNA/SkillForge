@@ -71,5 +71,14 @@ public class WishlistService
 	{
 		return (List<Wishlist>)wishlistRepo.findByLanguage(language);
 	}
-	
+
+	public List<Wishlist> fetchByCoursenameAndLikeduser(String coursename, String likeduser)
+	{
+		return wishlistRepo.findByCoursenameAndLikeduser(coursename, likeduser);
+	}
+
+	public void removeFromWishlist(String coursename, String likeduser)
+	{
+		wishlistRepo.deleteByCoursenameAndLikeduser(coursename, likeduser);
+	}
 }

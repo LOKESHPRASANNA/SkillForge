@@ -1,6 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { ActivatedRoute, Router } from '@angular/router';
-import * as $ from 'jquery';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-welcomepage',
@@ -9,51 +8,41 @@ import * as $ from 'jquery';
 })
 export class WelcomepageComponent implements OnInit {
 
-  constructor(private activatedRoute: ActivatedRoute,private _router : Router) { }
+  activeAccordion = 0;
 
-  ngOnInit(): void 
-  {
-    $("#subtext1").click(function(){
-      $("#innertext1").slideToggle(300);
-      if($('#innertext2').is(':visible')||$('#innertext3').is(':visible')||$('#innertext4').is(':visible'))
-      {
-        $('#innertext2').slideUp(300);
-        $('#innertext3').slideUp(300);
-        $('#innertext4').slideUp(300);
-      }
-  });
-  $("#subtext2").click(function(){
-      $("#innertext2").slideToggle(300);
-      if($('#innertext1').is(':visible')||$('#innertext3').is(':visible')||$('#innertext4').is(':visible'))
-      {
-        $('#innertext1').slideUp(300);
-        $('#innertext3').slideUp(300);
-        $('#innertext4').slideUp(300);
-      }
-  });
-  $("#subtext3").click(function(){
-      $("#innertext3").slideToggle(300);
-      if($('#innertext1').is(':visible')||$('#innertext2').is(':visible')||$('#innertext4').is(':visible'))
-      {
-        $('#innertext1').slideUp(300);
-        $('#innertext2').slideUp(300);
-        $('#innertext4').slideUp(300);
-      }
-  });
-  $("#subtext4").click(function(){
-      $("#innertext4").slideToggle(300);
-      if($('#innertext1').is(':visible')||$('#innertext2').is(':visible')||$('#innertext3').is(':visible'))
-      {
-        $('#innertext1').slideUp(300);
-        $('#innertext2').slideUp(300);
-        $('#innertext3').slideUp(300);
-      }
-  }); 
+  features = [
+    {
+      index: '01',
+      title: 'Interactive Video & Web Curriculum',
+      desc: 'Seamlessly transition between YouTube video lessons with curated chapters and interactive website tutorials designed for hands-on mastery.'
+    },
+    {
+      index: '02',
+      title: 'Role-Differentiated Ecosystem',
+      desc: 'Dedicated portals for Students, Instructors, and Administrators with granular security, verification workflows, and personalized dashboards.'
+    },
+    {
+      index: '03',
+      title: 'Curriculum & Chapter Builder',
+      desc: 'Instructors can easily upload multi-part courses with module-by-module breakdown, downloadable resources, and lecture notes.'
+    },
+    {
+      index: '04',
+      title: 'Student Study Workspace',
+      desc: 'Learners enjoy an embedded distraction-free player, real-time course progress tracking, interactive note-taking, and active Q&A forums.'
+    }
+  ];
+
+  constructor(private _router: Router) { }
+
+  ngOnInit(): void {
   }
 
-  navigate()
-  {
+  toggleAccordion(index: number): void {
+    this.activeAccordion = this.activeAccordion === index ? -1 : index;
+  }
+
+  navigateToLogin(role?: string): void {
     this._router.navigate(['/login']);
   }
-
 }

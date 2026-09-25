@@ -2,7 +2,6 @@ import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { Observable } from 'rxjs';
 import { AdminService } from 'src/app/services/admin.service';
-import { UserService } from 'src/app/services/user.service';
 
 @Component({
   selector: 'app-admindashboard',
@@ -11,33 +10,29 @@ import { UserService } from 'src/app/services/user.service';
 })
 export class AdmindashboardComponent implements OnInit {
 
-  name = 'admin';
+  name = 'Admin';
   gender = '';
   loggedUser = '';
-  currRole = '';
-  professors : Observable<any[]> | undefined;
-  users : Observable<any[]> | undefined;
-  courses : Observable<any[]> | undefined;
-  enrollments : Observable<any[]> | undefined;
-  enrollmentcount : Observable<any[]> | undefined;
-  wishlist : Observable<any[]> | undefined;
-  chapters : Observable<any[]> | undefined;
+  currRole = 'admin';
 
-  constructor(private _route : Router, private _service : AdminService) { }
+  professors: Observable<any[]> | undefined;
+  users: Observable<any[]> | undefined;
+  courses: Observable<any[]> | undefined;
+  enrollments: Observable<any[]> | undefined;
+  enrollmentcount: Observable<any[]> | undefined;
+  wishlist: Observable<any[]> | undefined;
+  chapters: Observable<any[]> | undefined;
 
-  ngOnInit(): void
-  {
-    this.name = JSON.stringify(sessionStorage.getItem('ROLE')|| '{}');
-    this.name = this.name.replace(/"/g, '');
+  constructor(
+    private _route: Router,
+    private _service: AdminService
+  ) { }
 
-    this.gender = JSON.stringify(sessionStorage.getItem('gender')|| '{}');
-    this.gender = this.gender.replace(/"/g, '');
-
-    this.loggedUser = JSON.stringify(sessionStorage.getItem('loggedUser')|| '{}');
-    this.loggedUser = this.loggedUser.replace(/"/g, '');
-
-    this.currRole = JSON.stringify(sessionStorage.getItem('ROLE')|| '{}'); 
-    this.currRole = this.currRole.replace(/"/g, '');
+  ngOnInit(): void {
+    this.name = sessionStorage.getItem('name') || 'Admin';
+    this.gender = sessionStorage.getItem('gender') || '';
+    this.loggedUser = sessionStorage.getItem('loggedUser') || 'Admin';
+    this.currRole = sessionStorage.getItem('ROLE') || 'admin';
 
     this.professors = this._service.getTotalProfessors();
     this.users = this._service.getTotalUsers();
@@ -46,7 +41,5 @@ export class AdmindashboardComponent implements OnInit {
     this.enrollmentcount = this._service.getTotalEnrollmentCount();
     this.wishlist = this._service.getTotalWishlist();
     this.chapters = this._service.getTotalChapters();
-
   }
-
 }

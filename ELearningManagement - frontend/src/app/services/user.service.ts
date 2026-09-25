@@ -13,76 +13,81 @@ const NAV_URL = environment.apiURL;
 })
 export class UserService {
 
-  constructor(private _http : HttpClient) { }
+  constructor(private _http: HttpClient) { }
 
-  getAllUsers() : Observable<any>
-  {
+  getAllUsers(): Observable<any> {
     return this._http.get<any>(`${NAV_URL}/userlist`);
   }
 
-  getYoutubeCourseList() : Observable<any>
-  {
+  getYoutubeCourseList(): Observable<any> {
     return this._http.get<any>(`${NAV_URL}/youtubecourselist`);
   }
 
-  getWebsiteCourseList() : Observable<any>
-  {
+  getWebsiteCourseList(): Observable<any> {
     return this._http.get<any>(`${NAV_URL}/websitecourselist`);
   }
 
-  getCourseListByName(coursename : string) : Observable<any>
-  {
-    return this._http.get<any>(`${NAV_URL}/courselistbyname/`+coursename);
+  getAllCourses(): Observable<any> {
+    return this._http.get<any>(`${NAV_URL}/allcourses`);
   }
 
-  enrollNewCourse(enrollment : Enrollment, loggedUser : string, currRole : string) : Observable<any>
-  {
-    return this._http.post<any>(`${NAV_URL}/enrollnewcourse/`+loggedUser+"/"+currRole,enrollment);
+  getCourseListByName(coursename: string): Observable<any> {
+    return this._http.get<any>(`${NAV_URL}/courselistbyname/${coursename}`);
   }
 
-  addToWishlist(wishlist : Wishlist) : Observable<any>
-  {
-    return this._http.post<any>(`${NAV_URL}/addtowishlist`,wishlist);
+  searchCourses(keyword?: string, skilllevel?: string, language?: string): Observable<any> {
+    let params: any = {};
+    if (keyword)    params['keyword']    = keyword;
+    if (skilllevel) params['skilllevel'] = skilllevel;
+    if (language)   params['language']   = language;
+    return this._http.get<any>(`${NAV_URL}/searchcourses`, { params });
   }
 
-  getEnrollmentStatus(coursename : string, loggedUser : string, currRole : string) : Observable<any>
-  {
-    return this._http.get<any>(`${NAV_URL}/getenrollmentstatus/`+coursename+"/"+loggedUser+"/"+currRole);
+  enrollNewCourse(enrollment: Enrollment, loggedUser: string, currRole: string): Observable<any> {
+    return this._http.post<any>(`${NAV_URL}/enrollnewcourse/${loggedUser}/${currRole}`, enrollment);
   }
 
-  getEnrollmentByEmail(loggedUser : string, currRole : string) : Observable<any>
-  {
-    return this._http.get<any>(`${NAV_URL}/getenrollmentbyemail/`+loggedUser+"/"+currRole);
+  addToWishlist(wishlist: Wishlist): Observable<any> {
+    return this._http.post<any>(`${NAV_URL}/addtowishlist`, wishlist);
   }
 
-  getWishlistStatus(coursename : string, loggedUser : string) : Observable<any>
-  {
-    return this._http.get<any>(`${NAV_URL}/getwishliststatus/`+coursename+"/"+loggedUser);
+  removeFromWishlist(coursename: string, email: string): Observable<any> {
+    return this._http.delete<any>(`${NAV_URL}/removefromwishlist/${coursename}/${email}`);
   }
 
-  getWishlistByEmail(loggedUser : string) : Observable<any>
-  {
-    return this._http.get<any>(`${NAV_URL}/getwishlistbyemail/`+loggedUser);
+  getEnrollmentStatus(coursename: string, loggedUser: string, currRole: string): Observable<any> {
+    return this._http.get<any>(`${NAV_URL}/getenrollmentstatus/${coursename}/${loggedUser}/${currRole}`);
   }
 
-  getAllWishlist() : Observable<any>
-  {
+  getEnrollmentByEmail(loggedUser: string, currRole: string = 'user'): Observable<any> {
+    return this._http.get<any>(`${NAV_URL}/getenrollmentbyemail/${loggedUser}/${currRole}`);
+  }
+
+  getWishlistStatus(coursename: string, loggedUser: string): Observable<any> {
+    return this._http.get<any>(`${NAV_URL}/getwishliststatus/${coursename}/${loggedUser}`);
+  }
+
+  getWishlistByEmail(loggedUser: string): Observable<any> {
+    return this._http.get<any>(`${NAV_URL}/getwishlistbyemail/${loggedUser}`);
+  }
+
+  getAllWishlist(): Observable<any> {
     return this._http.get<any>(`${NAV_URL}/getallwishlist`);
   }
 
-  getChappterListByCourseName(coursename : string) : Observable<any>
-  {
-    return this._http.get<any>(`${NAV_URL}/getchapterlistbycoursename/`+coursename);
+  getChappterListByCourseName(coursename: string): Observable<any> {
+    return this._http.get<any>(`${NAV_URL}/getchapterlistbycoursename/${coursename}`);
   }
 
-  getProfileDetails(loggedUser : string) : Observable<any>
-  {
-    return this._http.get(`${NAV_URL}/userprofileDetails/`+loggedUser);
-  }
-  
-  UpdateUserProfile(user : any):Observable<any>
-  {
-    return this._http.put<any>(`${NAV_URL}/updateuser`,user);
+  getProfileDetails(loggedUser: string): Observable<any> {
+    return this._http.get(`${NAV_URL}/userprofileDetails/${loggedUser}`);
   }
 
+  UpdateUserProfile(user: any): Observable<any> {
+    return this._http.put<any>(`${NAV_URL}/updateuser`, user);
+  }
+
+  deleteCourse(id: number): Observable<any> {
+    return this._http.delete<any>(`${NAV_URL}/deletecourse/${id}`);
+  }
 }

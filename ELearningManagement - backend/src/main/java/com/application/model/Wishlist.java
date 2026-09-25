@@ -1,12 +1,22 @@
 package com.application.model;
 
 import javax.persistence.Entity;
+import javax.persistence.GeneratedValue;
+import javax.persistence.GenerationType;
 import javax.persistence.Id;
 
+/**
+ * Wishlist Entity
+ * Stores courses added to a user's wishlist.
+ * Uses auto-generated ID to allow the same course to be in multiple users' wishlists.
+ * Author: Lokesh Prasanna M
+ */
 @Entity
 public class Wishlist 
 {
 	@Id
+	@GeneratedValue(strategy = GenerationType.AUTO)
+	private int id;
 	private String coursename;
 	private String courseid;
 	private String likeduser;
@@ -16,6 +26,7 @@ public class Wishlist
 	private String enrolledcount;
 	private String coursetype;
 	private String websiteurl;
+	private String youtubeurl;
 	private String skilllevel;
 	private String language;
 	private String description;
@@ -25,7 +36,7 @@ public class Wishlist
 		super();
 	}
 
-	public Wishlist(String coursename, String courseid, String likeduser, String likedusertype, String instructorname, String instructorinstitution, String enrolledcount, String coursetype, String websiteurl, String skilllevel, String language, String description) 
+	public Wishlist(String coursename, String courseid, String likeduser, String likedusertype, String instructorname, String instructorinstitution, String enrolledcount, String coursetype, String websiteurl, String youtubeurl, String skilllevel, String language, String description) 
 	{
 		super();
 		this.coursename = coursename;
@@ -36,11 +47,15 @@ public class Wishlist
 		this.instructorinstitution = instructorinstitution;
 		this.enrolledcount = enrolledcount;
 		this.coursetype = coursetype;
-		this.websiteurl= websiteurl;
+		this.websiteurl = websiteurl;
+		this.youtubeurl = youtubeurl;
 		this.skilllevel = skilllevel;
 		this.language = language;
 		this.description = description;
 	}
+
+	public int getId() { return id; }
+	public void setId(int id) { this.id = id; }
 
 	public String getCoursename() 
 	{
@@ -130,6 +145,16 @@ public class Wishlist
 	public void setWebsiteurl(String websiteurl) 
 	{
 		this.websiteurl = websiteurl;
+	}
+
+	public String getYoutubeurl()
+	{
+		return youtubeurl;
+	}
+
+	public void setYoutubeurl(String youtubeurl)
+	{
+		this.youtubeurl = youtubeurl;
 	}
 
 	public String getSkilllevel() 

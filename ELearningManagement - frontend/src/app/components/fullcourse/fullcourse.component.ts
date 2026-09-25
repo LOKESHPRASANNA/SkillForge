@@ -1,13 +1,28 @@
 import { Component, OnInit } from '@angular/core';
-import { ActivatedRoute, Router } from '@angular/router';
-import { Observable } from 'rxjs';
+import { ActivatedRoute } from '@angular/router';
 import { Chapter } from 'src/app/models/chapter';
-import { UserService } from 'src/app/services/user.service';
-import * as $ from 'jquery';
 import { Course } from 'src/app/models/course';
+import { UserService } from 'src/app/services/user.service';
 
-declare var require: any;
-const FileSaver = require('file-saver');
+export interface ChapterItem {
+  index: number;
+  name: string;
+  videoId: string;
+  completed: boolean;
+}
+
+export interface NoteItem {
+  id: string;
+  text: string;
+  timestamp: string;
+}
+
+export interface QAItem {
+  id: string;
+  author: string;
+  question: string;
+  timestamp: string;
+}
 
 @Component({
   selector: 'app-fullcourse',
@@ -16,149 +31,175 @@ const FileSaver = require('file-saver');
 })
 export class FullcourseComponent implements OnInit {
 
-  video = 'P2wNzig_SLA';
-  courseName = 'springboot';
-  chapterlist : Observable<Chapter[]> | undefined;
-  courselist : Observable<Course[]> | undefined;
-  chapter = new Chapter();
+  courseName = '';
+  course: Course | null = null;
+  video = '';
+  activeChapterIndex = 0;
+  chapterList: ChapterItem[] = [];
 
-  constructor(private _router : Router, private _service : UserService, private activatedRoute: ActivatedRoute) { }
+  activeTab: 'overview' | 'qa' | 'downloads' | 'notes' | 'announcements' = 'overview';
+
+  // Notes
+  newNoteText = '';
+  notes: NoteItem[] = [];
+
+  // Q&A
+  newQuestionText = '';
+  questions: QAItem[] = [
+    {
+      id: '1',
+      author: 'Alex',
+      question: 'Is there a prerequisite course recommended before starting these advanced modules?',
+      timestamp: '2 days ago'
+    }
+  ];
+
+  isLoading = true;
+
+  constructor(
+    private _service: UserService,
+    private activatedRoute: ActivatedRoute
+  ) { }
 
   ngOnInit(): void {
-
-    $("#overview").show();
-    $("#qa, #notes, #announcements, #questions, #notestxt, #downloads").hide();
-    $("#downloadalert").css("display","none");
     this.courseName = this.activatedRoute.snapshot.params['coursename'];
 
-    const target = 'https://www.youtube.com/iframe_api'
-
+    const target = 'https://www.youtube.com/iframe_api';
     if (!this.isScriptLoaded(target)) {
-      const tag = document.createElement('script')
-      tag.src = target
-      document.body.appendChild(tag)
+      const tag = document.createElement('script');
+      tag.src = target;
+      document.body.appendChild(tag);
     }
 
-    this.chapterlist = this._service.getChappterListByCourseName(this.courseName);
-    this.courselist = this._service.getCourseListByName(this.courseName);
-
+    this.loadCourseData();
+    this.loadSavedNotes();
   }
 
-  openOverview()
-  {
-    $("#overview").show();
-    $("#qa,#announcements,#notes,#downloads").hide();
-    $("#downloadalert").css("display","none");
-  }
-  openQandA()
-  {
-    $("#qa").show();
-    $("#overview,#announcements,#notes,#downloads").hide();
-    $("#downloadalert").css("display","none");
-  }
-  openNotes()
-  {
-    $("#notes").show();
-    $("#overview,#announcements,#qa,#downloads").hide();
-    $("#downloadalert").css("display","none");
-  }
-  openAnnouncements()
-  {
-    $("#announcements").show();
-    $("#overview,#qa,#notes,#downloads").hide();
-    $("#downloadalert").css("display","none");
-  }
-  openDownloads()
-  {
-    $("#downloads").show();
-    $("#overview,#qa,#notes,#announcements").hide();
-    $("#downloadalert").css("display","block");
-  }
-  newQuestion()
-  {
-    $("#questions").toggle();
-  }
-  newNotes()
-  {
-    $("#notestxt").toggle();
+  isScriptLoaded(target: string): boolean {
+    return !!document.querySelector(`script[src="${target}"]`);
   }
 
-  set1()
-  {
-    $(".box1").css("background-color","green");
-    $(".chapter1").addClass("selected");
-    $(".box2,.box3,.box4,.box5,.box6,.box7,.box8").css("background-color","white");
-    $(".chapter2,.chapter3,.chapter4,.chapter5,.chapter6,.chapter7,.chapter8").removeClass("selected");
-  }
-  set2()
-  {
-    $(".box2").css("background-color","green");
-    $(".chapter2").addClass("selected");
-    $(".box1,.box3,.box4,.box5,.box6,.box7,.box8").css("background-color","white");
-    $(".chapter1,.chapter3,.chapter4,.chapter5,.chapter6,.chapter7,.chapter8").removeClass("selected");
-  }
-  set3()
-  {
-    $(".box3").css("background-color","green");
-    $(".chapter3").addClass("selected");
-    $(".box1,.box2,.box4,.box5,.box6,.box7,.box8").css("background-color","white");
-    $(".chapter1,.chapter2,.chapter4,.chapter5,.chapter6,.chapter7,.chapter8").removeClass("selected");
-  }
-  set4()
-  {
-    $(".box4").css("background-color","green");
-    $(".chapter4").addClass("selected");
-    $(".box1,.box2,.box3,.box5,.box6,.box7,.box8").css("background-color","white");
-    $(".chapter1,.chapter2,.chapter3,.chapter5,.chapter6,.chapter7,.chapter8").removeClass("selected");
-  }
-  set5()
-  {
-    $(".box5").css("background-color","green");
-    $(".chapter5").addClass("selected");
-    $(".box1,.box2,.box3,.box4,.box6,.box7,.box8").css("background-color","white");
-    $(".chapter1,.chapter2,.chapter3,.chapter4,.chapter6,.chapter7,.chapter8").removeClass("selected");
-  }
-  set6()
-  {
-    $(".box6").css("background-color","green");
-    $(".chapter6").addClass("selected");
-    $(".box1,.box2,.box3,.box4,.box5,.box7,.box8").css("background-color","white");
-    $(".chapter1,.chapter2,.chapter3,.chapter4,.chapter5,.chapter7,.chapter8").removeClass("selected");
-  }
-  set7()
-  {
-    $(".box7").css("background-color","green");
-    $(".chapter7").addClass("selected");
-    $(".box1,.box2,.box3,.box4,.box5,.box6,.box8").css("background-color","white");
-    $(".chapter1,.chapter2,.chapter3,.chapter4,.chapter5,.chapter6,.chapter8").removeClass("selected");
-  }
-  set8()
-  {
-    $(".box8").css("background-color","green");
-    $(".chapter8").addClass("selected");
-    $(".box1,.box2,.box3,.box4,.box5,.box6,.box7").css("background-color","white");
-    $(".chapter1,.chapter2,.chapter3,.chapter4,.chapter5,.chapter6,.chapter7").removeClass("selected");
+  loadCourseData(): void {
+    this.isLoading = true;
+    this._service.getCourseListByName(this.courseName).subscribe(
+      courses => {
+        if (courses && courses.length > 0) {
+          this.course = courses[0];
+          if (this.course && !this.video && this.course.youtubeurl) {
+            this.video = this.course.youtubeurl;
+          }
+        }
+      },
+      () => {}
+    );
+
+    this._service.getChappterListByCourseName(this.courseName).subscribe(
+      (chapters: Chapter[]) => {
+        this.isLoading = false;
+        if (chapters && chapters.length > 0) {
+          const c = chapters[0];
+          this.buildChapterList(c);
+        }
+      },
+      () => {
+        this.isLoading = false;
+      }
+    );
   }
 
-  openChapter(chapterid : string)
-  {
-    this.video = chapterid;
+  buildChapterList(c: Chapter): void {
+    const list: ChapterItem[] = [];
+    const fields = [
+      { name: c.chapter1name, id: c.chapter1id },
+      { name: c.chapter2name, id: c.chapter2id },
+      { name: c.chapter3name, id: c.chapter3id },
+      { name: c.chapter4name, id: c.chapter4id },
+      { name: c.chapter5name, id: c.chapter5id },
+      { name: c.chapter6name, id: c.chapter6id },
+      { name: c.chapter7name, id: c.chapter7id },
+      { name: c.chapter8name, id: c.chapter8id }
+    ];
+
+    fields.forEach((item, idx) => {
+      if (item.name && item.name.trim() !== '') {
+        list.push({
+          index: idx,
+          name: item.name,
+          videoId: item.id || '',
+          completed: false
+        });
+      }
+    });
+
+    this.chapterList = list;
+    if (list.length > 0) {
+      this.selectChapter(list[0], 0);
+    }
   }
 
-  isScriptLoaded(target: string): boolean
-  {
-    return document.querySelector('script[src="' + target + '"]') ? true : false
+  selectChapter(ch: ChapterItem, index: number): void {
+    this.activeChapterIndex = index;
+    if (ch.videoId) {
+      this.video = ch.videoId;
+    }
+    ch.completed = true;
   }
 
-  downloadPdf() {
-    const pdfUrl = './assets/Introduction to Spring MVC.pdf';
-    const pdfName = 'Introduction to Spring MVC';
-    FileSaver.saveAs(pdfUrl, pdfName);
+  get progressPercentage(): number {
+    if (this.chapterList.length === 0) return 0;
+    const completed = this.chapterList.filter(c => c.completed).length;
+    return Math.round((completed / this.chapterList.length) * 100);
   }
 
-  openDoc() {
-    const pdfUrl = './assets/Introduction to Spring MVC.pdf';
-    window.open(pdfUrl + '#page=1', '_blank', '', true);
+  setTab(tab: 'overview' | 'qa' | 'downloads' | 'notes' | 'announcements'): void {
+    this.activeTab = tab;
   }
 
+  // Notes
+  loadSavedNotes(): void {
+    try {
+      const saved = localStorage.getItem(`notes_${this.courseName}`);
+      if (saved) {
+        this.notes = JSON.parse(saved);
+      }
+    } catch (e) {}
+  }
+
+  saveNote(): void {
+    if (!this.newNoteText.trim()) return;
+    const newNote: NoteItem = {
+      id: Date.now().toString(),
+      text: this.newNoteText.trim(),
+      timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) + ', ' + new Date().toLocaleDateString()
+    };
+    this.notes.unshift(newNote);
+    this.newNoteText = '';
+    try {
+      localStorage.setItem(`notes_${this.courseName}`, JSON.stringify(this.notes));
+    } catch (e) {}
+  }
+
+  deleteNote(id: string): void {
+    this.notes = this.notes.filter(n => n.id !== id);
+    try {
+      localStorage.setItem(`notes_${this.courseName}`, JSON.stringify(this.notes));
+    } catch (e) {}
+  }
+
+  // Q&A
+  postQuestion(): void {
+    if (!this.newQuestionText.trim()) return;
+    const user = sessionStorage.getItem('loggedUser') || 'Anonymous';
+    this.questions.unshift({
+      id: Date.now().toString(),
+      author: user.split('@')[0],
+      question: this.newQuestionText.trim(),
+      timestamp: 'Just now'
+    });
+    this.newQuestionText = '';
+  }
+
+  downloadResource(): void {
+    alert('Course documentation and learning resources download initiated.');
+  }
 }

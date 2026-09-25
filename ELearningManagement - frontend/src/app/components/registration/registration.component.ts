@@ -2,8 +2,9 @@ import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { Professor } from 'src/app/models/professor';
 import { User } from 'src/app/models/user';
-import { ProfessorService } from 'src/app/services/professor.service';
 import { RegistrationService } from 'src/app/services/registration.service';
+
+type RegistrationTab = 'user' | 'professor';
 
 @Component({
   selector: 'app-registration',
@@ -12,73 +13,76 @@ import { RegistrationService } from 'src/app/services/registration.service';
 })
 export class RegistrationComponent implements OnInit {
 
+  activeTab: RegistrationTab = 'user';
   user = new User();
   professor = new Professor();
-  msg = ' ';
+  msg = '';
+  isLoading = false;
+  showPassword = false;
+  profilePreview: string | null = null;
 
-  constructor(private _registrationService: RegistrationService, private _professorService: ProfessorService, private _router: Router) { }
+  constructor(
+    private _registrationService: RegistrationService,
+    private _router: Router
+  ) { }
 
   ngOnInit(): void {
-    $(".nav1").addClass("highlight1")
-    $("#home-tab").click(function () {
-      $("#profile").hide();
-      $("#home").show();
-      $(".nav1").addClass("highlight1")
-      $(".nav2").removeClass("highlight2")
-    });
-    $("#profile-tab").click(function () {
-      $("#home").hide();
-      $("#profile").show();
-      $(".nav2").addClass("highlight2")
-      $(".nav1").removeClass("highlight1")
-    });
-    $(".nav2").addClass("highlight2")
-    $(".nav1").removeClass("highlight1")
+    this.user.gender = '';
+    this.professor.gender = '';
   }
 
-onFileSelected(event: any) {
-  if (event.target.files && event.target.files[0]) {
-    const file = event.target.files[0];
-    const reader = new FileReader();
-    reader.onload = (e: any) => {
-      this.user.profile = e.target.result;
-    };
-    reader.readAsDataURL(file);
+  setTab(tab: RegistrationTab): void {
+    this.activeTab = tab;
+    this.msg = '';
   }
-}
 
-registerUser()
-{
-  this._registrationService.registerUserFromRemote(this.user).subscribe(
-    data => {
-      console.log("Registration Success");
-      sessionStorage.setItem("username", this.user.username);
-      sessionStorage.setItem("gender", this.user.gender);
-      this._router.navigate(['/registrationsuccess']);
-    },
-    error => {
-      console.log("Registration Failed");
-      console.log(error.error);
-      this.msg = "User with " + this.user.email + " already exists !!!";
+  togglePassword(): void {
+    this.showPassword = !this.showPassword;
+  }
+
+  onFileSelected(event: any): void {
+    if (event.target.files && event.target.files[0]) {
+      const file = event.target.files[0];
+      const reader = new FileReader();
+      reader.onload = (e: any) => {
+        this.profilePreview = e.target.result;
+        this.user.profile = e.target.result;
+      };
+      reader.readAsDataURL(file);
     }
-  )
-}
+  }
 
-registerProfessor()
-{
-  this._registrationService.registerProfessorFromRemote(this.professor).subscribe(
-    data => {
-      console.log("Registration Success");
-      sessionStorage.setItem("doctorname", this.professor.professorname);
-      sessionStorage.setItem("gender", this.professor.gender);
-      this._router.navigate(['/registrationsuccess']);
-    },
-    error => {
-      console.log("Registration Failed");
-      console.log(error.error);
-      this.msg = "Professor with " + this.professor.email + " already exists !!!";
-    }
-  )
-}
+  registerUser(): void {
+    this.isLoading = true;
+    this.msg = '';
+    this._registrationService.registerUserFromRemote(this.user).subscribe(
+      data => {
+        this.isLoading = false;
+        sessionStorage.setItem('username', this.user.username);
+        sessionStorage.setItem('gender', this.user.gender);
+        this._router.navigate(['/registrationsuccess']);
+      },
+      error => {
+        this.isLoading = false;
+        this.msg = error.error?.message || `User with ${this.user.email} already exists or registration failed.`;
+      }
+    );
+  }
 
+  registerProfessor(): void {
+    this.isLoading = true;
+    this.msg = '';
+    this._registrationService.registerProfessorFromRemote(this.professor).subscribe(
+      data => {
+        this.isLoading = false;
+        sessionStorage.setItem('username', this.professor.professorname);
+        sessionStorage.setItem('gender', this.professor.gender);
+        this._router.navigate(['/registrationsuccess']);
+      },
+      error => {
+        this.isLoading = false;
+        this.msg = error.error?.message || `Professor with ${this.professor.email} already exists or registration failed.`;
+      }
+    );
+  }
 }

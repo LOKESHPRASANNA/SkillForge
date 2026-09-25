@@ -1,35 +1,113 @@
 <app-header></app-header>
 
-<div class="heading-text"><b>Professor List</b></div>
-<div class="row">
-        <div *ngFor="let professor of professorlist | async" class="col-4 card" id="bloodCards">
-         <div class="img-block">
-            <div class="circle">
-                <img *ngIf="professor.gender === 'Male' || professor.gender === 'male'"  class="bloodimg" [src]="'assets/img/maleprofessor.png'" width="120" height="120">
-                <img *ngIf="professor.gender === 'Female' || professor.gender === 'female'"  class="bloodimg" [src]="'assets/img/femaleprofessor.png'" width="120" height="120">
-            </div>
-        </div>
-        <div class="card-block">
-            <div class="text"><b style="color: darkblue">Professor ID : </b><b style="color: darkred;"><small class="date-cover">{{professor.professorid}}</small></b></div>
-            <div class="text"><b style="color: darkblue">Professor Name : </b><b style="color: darkred;"> {{professor.professorname}} </b></div>
-            <div class="text"><b style="color: darkblue">Degree Completed : </b><b style="color: darkred;"> {{professor.degreecompleted}} </b></div>
-            <div class="text"><b style="color: darkblue">Email : </b><b style="color: darkred;"> {{professor.email}} </b></div>
-            <div class="text"><b style="color: darkblue">Institution Name : </b><b style="color: darkred;"> {{professor.institutionname}} </b></div>
-            <div class="text"><b style="color: darkblue">Department : </b><b style="color: darkred;"> {{professor.department}} </b></div>
-            <div class="text"><b style="color: darkblue">Experience: </b><b style="color: darkred;"> {{professor.experience}} years </b></div>
-            <div class="text"><b style="color: darkblue">Gender : </b><b style="color: darkred;"> {{professor.gender}} </b></div>
-            <div class="text"><b style="color: darkblue">Mobile : </b><b style="color: darkred;"> {{professor.mobile}} </b></div>
-            <div *ngIf="professor.status === 'accept'">
-                <div class="status-btn">Approved Professor</div>
-            </div>
-            <div *ngIf="professor.status === 'reject'" >
-                <div class="status-btn2">Rejected</div>
-            </div>
-            <div *ngIf="professor.status === 'false'" >
-                <div class="status-btn1">Approval Pending</div>
-            </div>
-        </div>
+<div class="main-content">
+  <!-- Page Header -->
+  <div class="page-header">
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+      <div>
+        <h1><i class="fa fa-user-tie" style="color: var(--accent-indigo);"></i> Faculty & Instructors</h1>
+        <p>Meet our verified educators, researchers, and subject matter experts</p>
+      </div>
+      <div *ngIf="currRole === 'admin'" class="d-flex gap-2">
+        <a routerLink="/addprofessor" class="btn btn-primary" id="btn-add-instructor">
+          <i class="fa fa-plus-circle"></i> Add Instructor
+        </a>
+        <a routerLink="/approveprofessor" class="btn btn-outline" id="btn-verify-instructor">
+          <i class="fa fa-user-check"></i> Verification Queue
+        </a>
+      </div>
     </div>
+  </div>
+
+  <!-- Search & Filter Controls -->
+  <div class="controls-panel mb-4">
+    <div class="row align-items-center g-3">
+      <div class="col-md-6">
+        <div class="search-wrap">
+          <i class="fa fa-search search-icon"></i>
+          <input
+            type="text"
+            class="form-control search-input"
+            placeholder="Search by instructor name, university, or field..."
+            [(ngModel)]="searchTerm"
+            (ngModelChange)="onSearchChange()">
+        </div>
+      </div>
+      <div class="col-md-6 d-flex align-items-center gap-2 justify-content-md-end flex-wrap">
+        <span class="filter-label"><i class="fa fa-filter"></i> Department:</span>
+        <button class="filter-pill" [class.active]="selectedDepartment === 'ALL'" (click)="setDepartment('ALL')">All</button>
+        <button
+          *ngFor="let dept of departments"
+          class="filter-pill"
+          [class.active]="selectedDepartment === dept"
+          (click)="setDepartment(dept)">
+          {{ dept }}
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Loading State -->
+  <div *ngIf="isLoading" class="loading-state">
+    <div class="spinner"></div>
+    <p>Loading faculty directory...</p>
+  </div>
+
+  <!-- Empty State -->
+  <div *ngIf="!isLoading && filteredProfessors.length === 0" class="empty-state">
+    <div class="empty-icon"><i class="fa fa-user-slash"></i></div>
+    <h3>No Instructors Found</h3>
+    <p>No instructors match your current search query or filter selection.</p>
+  </div>
+
+  <!-- Faculty Cards Grid -->
+  <div *ngIf="!isLoading && filteredProfessors.length > 0" class="faculty-grid">
+    <div *ngFor="let prof of filteredProfessors" class="faculty-card">
+      <div class="faculty-banner">
+        <div class="status-badge"
+          [class.badge-approved]="prof.status === 'accept'"
+          [class.badge-pending]="prof.status === 'false' || !prof.status"
+          [class.badge-rejected]="prof.status === 'reject'">
+          <i class="fa"
+            [class.fa-check-circle]="prof.status === 'accept'"
+            [class.fa-clock]="prof.status === 'false' || !prof.status"
+            [class.fa-times-circle]="prof.status === 'reject'"></i>
+          {{ prof.status === 'accept' ? 'Verified Faculty' : (prof.status === 'reject' ? 'Rejected' : 'Under Review') }}
+        </div>
+      </div>
+
+      <div class="faculty-avatar-wrap">
+        <div class="faculty-avatar">
+          <i class="fa fa-user-tie"></i>
+        </div>
+      </div>
+
+      <div class="faculty-body">
+        <h3 class="faculty-name">{{ prof.professorname }}</h3>
+        <div class="faculty-degree">{{ prof.degreecompleted }} &bull; {{ prof.department }}</div>
+        <div class="faculty-inst"><i class="fa fa-university"></i> {{ prof.institutionname }}</div>
+
+        <div class="faculty-details">
+          <div class="detail-row">
+            <span class="detail-label"><i class="fa fa-envelope"></i> Email:</span>
+            <span class="detail-val">{{ prof.email }}</span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label"><i class="fa fa-phone"></i> Mobile:</span>
+            <span class="detail-val">{{ prof.mobile }}</span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label"><i class="fa fa-history"></i> Experience:</span>
+            <span class="detail-val">{{ prof.experience }} years</span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label"><i class="fa fa-id-badge"></i> Faculty ID:</span>
+            <span class="detail-val badge-id">#{{ prof.professorid }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
 </div>
-<br><br><br>
+
 <app-footer></app-footer>
