@@ -49,6 +49,10 @@ export class LoginComponent implements OnInit {
     this.msg = '';
   }
 
+  forgotPassword(): void {
+    this.msg = 'Please contact support@skillforge.com or your administrator to reset credentials.';
+  }
+
   loginUser(): void {
     if (!this.userEmail || !this.userPassword) {
       this.msg = 'Please enter email and password.';

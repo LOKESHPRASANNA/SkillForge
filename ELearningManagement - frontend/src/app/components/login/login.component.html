@@ -1,163 +1,216 @@
 <div class="login-page">
-  <!-- Animated background particles -->
-  <div class="bg-animation">
-    <div class="particle" *ngFor="let p of [1,2,3,4,5,6,7,8]"></div>
-  </div>
+  <div class="ambient-glow"></div>
 
-  <div class="login-container">
+  <div class="login-card">
     <!-- Brand -->
-    <div class="brand">
-      <div class="brand-icon">
+    <div class="brand-section">
+      <div class="brand-badge">
         <i class="fa fa-graduation-cap"></i>
       </div>
-      <h1 class="brand-name">SkillForge</h1>
-      <p class="brand-tagline">Elevate Your Learning Journey</p>
+      <h1 class="brand-title">SkillForge</h1>
+      <p class="brand-subtitle">Sign in to your learning account</p>
     </div>
 
-    <!-- Tab Switcher -->
-    <div class="tab-switcher">
+    <!-- Role Tab Switcher -->
+    <div class="tab-switcher" role="tablist">
       <button
+        type="button"
         class="tab-btn"
         [class.active]="activeTab === 'user'"
         (click)="setTab('user')"
-        id="tab-user">
+        id="tab-user"
+        role="tab">
         <i class="fa fa-user"></i> Student
       </button>
       <button
+        type="button"
         class="tab-btn"
         [class.active]="activeTab === 'professor'"
         (click)="setTab('professor')"
-        id="tab-professor">
+        id="tab-professor"
+        role="tab">
         <i class="fa fa-chalkboard-teacher"></i> Professor
       </button>
       <button
+        type="button"
         class="tab-btn"
         [class.active]="activeTab === 'admin'"
         (click)="setTab('admin')"
-        id="tab-admin">
+        id="tab-admin"
+        role="tab">
         <i class="fa fa-shield"></i> Admin
       </button>
     </div>
 
-    <!-- Error Message -->
-    <div class="alert-msg" *ngIf="msg" id="login-error-msg">
-      <i class="fa fa-exclamation-circle"></i> {{ msg }}
+    <!-- Error Alert Message -->
+    <div class="alert-box" *ngIf="msg" id="login-error-msg" role="alert">
+      <i class="fa fa-exclamation-circle"></i>
+      <span>{{ msg }}</span>
     </div>
 
-    <!-- User Login Form -->
-    <form class="login-form" *ngIf="activeTab === 'user'" (ngSubmit)="loginUser()" id="user-login-form">
-      <h2 class="form-title">Student Login</h2>
-      <div class="input-group">
-        <i class="fa fa-envelope input-icon"></i>
-        <input
-          type="email"
-          id="user-email"
-          class="input-field"
-          placeholder="Email Address"
-          [(ngModel)]="userEmail"
-          name="userEmail"
-          required
-          autocomplete="email">
+    <!-- Student Login Form -->
+    <form class="auth-form" *ngIf="activeTab === 'user'" (ngSubmit)="loginUser()" id="user-login-form">
+      <div class="form-group">
+        <label for="user-email" class="form-label">Email Address</label>
+        <div class="input-container">
+          <i class="fa fa-envelope input-prefix-icon"></i>
+          <input
+            type="email"
+            id="user-email"
+            class="form-input"
+            placeholder="name@example.com"
+            [(ngModel)]="userEmail"
+            name="userEmail"
+            required
+            autocomplete="email">
+        </div>
       </div>
-      <div class="input-group">
-        <i class="fa fa-lock input-icon"></i>
-        <input
-          [type]="showUserPassword ? 'text' : 'password'"
-          id="user-password"
-          class="input-field"
-          placeholder="Password"
-          [(ngModel)]="userPassword"
-          name="userPassword"
-          required
-          autocomplete="current-password">
-        <button type="button" class="toggle-pwd" (click)="showUserPassword = !showUserPassword">
-          <i class="fa" [class.fa-eye]="!showUserPassword" [class.fa-eye-slash]="showUserPassword"></i>
-        </button>
+
+      <div class="form-group">
+        <div class="label-row">
+          <label for="user-password" class="form-label">Password</label>
+          <a href="javascript:void(0)" (click)="forgotPassword()" class="purple-link forgot-link">Forgot password?</a>
+        </div>
+        <div class="input-container">
+          <i class="fa fa-lock input-prefix-icon"></i>
+          <input
+            [type]="showUserPassword ? 'text' : 'password'"
+            id="user-password"
+            class="form-input has-toggle"
+            placeholder="Enter your password"
+            [(ngModel)]="userPassword"
+            name="userPassword"
+            required
+            autocomplete="current-password">
+          <button
+            type="button"
+            class="pwd-toggle-btn"
+            (click)="showUserPassword = !showUserPassword"
+            [attr.aria-label]="showUserPassword ? 'Hide password' : 'Show password'">
+            <i class="fa" [class.fa-eye]="!showUserPassword" [class.fa-eye-slash]="showUserPassword"></i>
+          </button>
+        </div>
       </div>
-      <button type="submit" class="submit-btn" [disabled]="isLoading" id="user-login-btn">
-        <span *ngIf="!isLoading"><i class="fa fa-sign-in"></i> Sign In</span>
-        <span *ngIf="isLoading"><i class="fa fa-spinner fa-spin"></i> Signing in...</span>
+
+      <button type="submit" class="primary-btn" [disabled]="isLoading" id="user-login-btn">
+        <span *ngIf="!isLoading">Sign In</span>
+        <span *ngIf="isLoading"><i class="fa fa-spinner fa-spin"></i> Signing In...</span>
       </button>
-      <div class="form-footer">
+
+      <div class="form-bottom-link">
         Don't have an account?
-        <a [routerLink]="['/registration']" class="link-btn">Create Account</a>
+        <a [routerLink]="['/registration']" class="purple-link signup-link">Sign up</a>
       </div>
     </form>
 
     <!-- Professor Login Form -->
-    <form class="login-form" *ngIf="activeTab === 'professor'" (ngSubmit)="loginProfessor()" id="professor-login-form">
-      <h2 class="form-title">Professor Login</h2>
-      <div class="input-group">
-        <i class="fa fa-envelope input-icon"></i>
-        <input
-          type="email"
-          id="prof-email"
-          class="input-field"
-          placeholder="Email Address"
-          [(ngModel)]="professorEmail"
-          name="professorEmail"
-          required
-          autocomplete="email">
+    <form class="auth-form" *ngIf="activeTab === 'professor'" (ngSubmit)="loginProfessor()" id="professor-login-form">
+      <div class="form-group">
+        <label for="prof-email" class="form-label">Professor Email</label>
+        <div class="input-container">
+          <i class="fa fa-envelope input-prefix-icon"></i>
+          <input
+            type="email"
+            id="prof-email"
+            class="form-input"
+            placeholder="professor@university.edu"
+            [(ngModel)]="professorEmail"
+            name="professorEmail"
+            required
+            autocomplete="email">
+        </div>
       </div>
-      <div class="input-group">
-        <i class="fa fa-lock input-icon"></i>
-        <input
-          [type]="showProfPassword ? 'text' : 'password'"
-          id="prof-password"
-          class="input-field"
-          placeholder="Password"
-          [(ngModel)]="professorPassword"
-          name="professorPassword"
-          required
-          autocomplete="current-password">
-        <button type="button" class="toggle-pwd" (click)="showProfPassword = !showProfPassword">
-          <i class="fa" [class.fa-eye]="!showProfPassword" [class.fa-eye-slash]="showProfPassword"></i>
-        </button>
+
+      <div class="form-group">
+        <div class="label-row">
+          <label for="prof-password" class="form-label">Password</label>
+          <a href="javascript:void(0)" (click)="forgotPassword()" class="purple-link forgot-link">Forgot password?</a>
+        </div>
+        <div class="input-container">
+          <i class="fa fa-lock input-prefix-icon"></i>
+          <input
+            [type]="showProfPassword ? 'text' : 'password'"
+            id="prof-password"
+            class="form-input has-toggle"
+            placeholder="Enter your password"
+            [(ngModel)]="professorPassword"
+            name="professorPassword"
+            required
+            autocomplete="current-password">
+          <button
+            type="button"
+            class="pwd-toggle-btn"
+            (click)="showProfPassword = !showProfPassword"
+            [attr.aria-label]="showProfPassword ? 'Hide password' : 'Show password'">
+            <i class="fa" [class.fa-eye]="!showProfPassword" [class.fa-eye-slash]="showProfPassword"></i>
+          </button>
+        </div>
       </div>
-      <button type="submit" class="submit-btn" [disabled]="isLoading" id="prof-login-btn">
-        <span *ngIf="!isLoading"><i class="fa fa-sign-in"></i> Sign In</span>
-        <span *ngIf="isLoading"><i class="fa fa-spinner fa-spin"></i> Signing in...</span>
+
+      <button type="submit" class="primary-btn" [disabled]="isLoading" id="prof-login-btn">
+        <span *ngIf="!isLoading">Sign In as Professor</span>
+        <span *ngIf="isLoading"><i class="fa fa-spinner fa-spin"></i> Signing In...</span>
       </button>
-      <div class="form-footer">
-        New professor?
-        <a [routerLink]="['/registration']" class="link-btn">Apply Here</a>
+
+      <div class="form-bottom-link">
+        Want to teach on SkillForge?
+        <a [routerLink]="['/registration']" class="purple-link signup-link">Sign up</a>
       </div>
     </form>
 
     <!-- Admin Login Form -->
-    <form class="login-form" *ngIf="activeTab === 'admin'" (ngSubmit)="adminLogin()" id="admin-login-form">
-      <h2 class="form-title">Admin Login</h2>
-      <div class="input-group">
-        <i class="fa fa-envelope input-icon"></i>
-        <input
-          type="email"
-          id="admin-email"
-          class="input-field"
-          placeholder="Admin Email"
-          [(ngModel)]="adminEmail"
-          name="adminEmail"
-          required
-          autocomplete="email">
+    <form class="auth-form" *ngIf="activeTab === 'admin'" (ngSubmit)="adminLogin()" id="admin-login-form">
+      <div class="form-group">
+        <label for="admin-email" class="form-label">Admin Email</label>
+        <div class="input-container">
+          <i class="fa fa-envelope input-prefix-icon"></i>
+          <input
+            type="email"
+            id="admin-email"
+            class="form-input"
+            placeholder="admin@skillforge.com"
+            [(ngModel)]="adminEmail"
+            name="adminEmail"
+            required
+            autocomplete="email">
+        </div>
       </div>
-      <div class="input-group">
-        <i class="fa fa-lock input-icon"></i>
-        <input
-          [type]="showAdminPassword ? 'text' : 'password'"
-          id="admin-password"
-          class="input-field"
-          placeholder="Admin Password"
-          [(ngModel)]="adminPassword"
-          name="adminPassword"
-          required
-          autocomplete="current-password">
-        <button type="button" class="toggle-pwd" (click)="showAdminPassword = !showAdminPassword">
-          <i class="fa" [class.fa-eye]="!showAdminPassword" [class.fa-eye-slash]="showAdminPassword"></i>
-        </button>
+
+      <div class="form-group">
+        <div class="label-row">
+          <label for="admin-password" class="form-label">Admin Password</label>
+          <a href="javascript:void(0)" (click)="forgotPassword()" class="purple-link forgot-link">Forgot password?</a>
+        </div>
+        <div class="input-container">
+          <i class="fa fa-lock input-prefix-icon"></i>
+          <input
+            [type]="showAdminPassword ? 'text' : 'password'"
+            id="admin-password"
+            class="form-input has-toggle"
+            placeholder="Enter admin password"
+            [(ngModel)]="adminPassword"
+            name="adminPassword"
+            required
+            autocomplete="current-password">
+          <button
+            type="button"
+            class="pwd-toggle-btn"
+            (click)="showAdminPassword = !showAdminPassword"
+            [attr.aria-label]="showAdminPassword ? 'Hide password' : 'Show password'">
+            <i class="fa" [class.fa-eye]="!showAdminPassword" [class.fa-eye-slash]="showAdminPassword"></i>
+          </button>
+        </div>
       </div>
-      <button type="submit" class="submit-btn admin-submit" [disabled]="isLoading" id="admin-login-btn">
-        <span *ngIf="!isLoading"><i class="fa fa-sign-in"></i> Admin Sign In</span>
+
+      <button type="submit" class="primary-btn" [disabled]="isLoading" id="admin-login-btn">
+        <span *ngIf="!isLoading">Sign In to Admin Portal</span>
         <span *ngIf="isLoading"><i class="fa fa-spinner fa-spin"></i> Authenticating...</span>
       </button>
+
+      <div class="form-bottom-link">
+        Need administrative access?
+        <a [routerLink]="['/welcomepage']" class="purple-link signup-link">Back to Home</a>
+      </div>
     </form>
   </div>
 </div>
